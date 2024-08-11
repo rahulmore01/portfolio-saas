@@ -1,24 +1,19 @@
-import SignInOrOutToggle from "@/components/auth/sign-in-or-out-toggle";
+import type { PropsWithChildren } from "react";
 import { Protect } from "@clerk/nextjs";
+import { checkRole } from "@/utils/auth/roles";
 
-export default function CMSLayout({
-    children, // will be a page or nested layout
-}: {
-    children: React.ReactNode
-}) {
-    return (
-        <Protect
-            role="portfolio-admin:org:admin"
-            fallback={<p>You are not authorised to see this page.</p>}
-        >
+export default function CMSLayout(props: PropsWithChildren) {
 
-            <section>
-                  <SignInOrOutToggle/>
-                {/* Include shared UI here e.g. a header or sidebar */}
-                {/* <nav></nav> */}
 
-                {children}
-            </section>
-    </Protect>
-    )
+  return (
+    <div className="w-screen h-screen ">
+      <h1>i am sidebar</h1>
+      <Protect
+        condition={() => checkRole("admin")} // Check if user has the "org:admin" role
+        fallback={<p className="w-screen mx-auto mt-20">Only an Admin can access this page.</p>}
+      >
+        {props.children}
+      </Protect>
+    </div>
+  );
 }

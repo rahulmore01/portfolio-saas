@@ -9,6 +9,8 @@ import {
   CompletedProjectsGrid,
   CurrentProjectsGrid,
 } from "../_components/projects-grid";
+import TechStackPage from "../tech-stack/page";
+import TechStackCard from "../_components/tech-stack-card";
 
 const blogsData = [
   {
@@ -68,6 +70,13 @@ const currentProjectsData = [
     thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
   },
 ];
+const techStack = {
+  favourite: [
+    { techName: "Next.js", techImgLink: "https://path-to-icons/nextjs.svg" },
+    { techName: "MongoDB", techImgLink: "https://path-to-icons/mongodb.svg" },
+    { techName: "Node.js", techImgLink: "https://path-to-icons/nodejs.svg" },
+  ],
+};
 export default function Profile() {
   return (
     <div className="w-full h-full flex flex-col mx-auto">
@@ -95,8 +104,16 @@ export default function Profile() {
       <div>
         <BlogsGrid blogsData={blogsData} />
       </div>
-      <div>
-        <TechStack />
+      <div className="p-6 bg-gray-100 rounded-lg shadow-md">
+        <header className="mb-6">
+          <h2 className="text-2xl font-bold">Favourite Stack</h2>
+          <h5 className="text-gray-600">
+            Programming tech stack for building web apps that I use
+          </h5>
+        </header>
+        <div className="flex flex-col">
+          <TechStackCard title="Favourite" techArray={techStack.favourite} />
+        </div>
       </div>
       <div>
         <Recommendations />

@@ -8,7 +8,15 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export default function BlogsGrid({ blogsData }) {
+interface BlogsData {
+  title: string;
+  description: string;
+  tags: string[];
+  views: number;
+  publishingDate: string;
+}
+
+export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
   return (
     <div className="w-full h-screen flex flex-col mx-auto">
       <div className="border-b pb-4">

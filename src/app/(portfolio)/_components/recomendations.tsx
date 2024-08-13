@@ -45,7 +45,7 @@ export function Recommendations() {
       <div className="border-b pb-4">
         <h3 className="text-sm">What People Say About Me</h3>
         <p className="text-lg">
-          Here are some recommendations from people I've worked with.
+          Here are some recommendations from people Ive worked with.
         </p>
       </div>
 

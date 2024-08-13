@@ -17,6 +17,9 @@ export default function ProjectCard({
   demoVideoLink,
   likes,
   thumbnailLink,
+  paid,
+  oldPrice,
+  newPrice,
 }: {
   projectName: string;
   projectDesc: string;
@@ -26,6 +29,9 @@ export default function ProjectCard({
   demoVideoLink: string;
   likes: number;
   thumbnailLink: string;
+  paid: boolean;
+  oldPrice: number;
+  newPrice: number;
 }) {
   return (
     <Card>
@@ -58,6 +64,15 @@ export default function ProjectCard({
           </a>
         </div>
         <div>{likes} Likes</div>
+        <div>
+          {paid && (
+            <div>
+              <button>By now</button>
+              <p>{oldPrice}</p>
+              <p>{newPrice}</p>
+            </div>
+          )}
+        </div>
       </CardFooter>
     </Card>
   );

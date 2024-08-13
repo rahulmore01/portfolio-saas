@@ -11,6 +11,7 @@
   "dependencies": {
     "@clerk/nextjs": "^5.3.0",
     "@hookform/resolvers": "^3.9.0",
+    "@prisma/client": "^5.18.0",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-avatar": "^1.1.0",
     "@radix-ui/react-label": "^2.1.0",
@@ -23,6 +24,7 @@
     "cobe": "^0.6.3",
     "framer-motion": "^11.3.24",
     "lucide-react": "^0.427.0",
+    "mongodb": "^6.8.0",
     "mongoose": "^8.5.2",
     "next": "15.0.0-rc.0",
     "react": "19.0.0-rc-f994737d14-20240522",
@@ -42,6 +44,7 @@
     "eslint": "^8",
     "eslint-config-next": "15.0.0-rc.0",
     "postcss": "^8",
+    "prisma": "^5.18.0",
     "tailwindcss": "^3.4.9",
     "typescript": "^5"
   }

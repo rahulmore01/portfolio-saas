@@ -10,10 +10,9 @@ interface ProjectData {
   liveLink: string;
   likes: number;
   thumbnailLink: string;
-  paid: boolean;
-  oldPrice: number;
-  newPrice: number;
-  // Add other properties as needed
+  paid?: boolean; // Add the `?` if these fields are optional
+  oldPrice?: number;
+  newPrice?: number;
 }
 export function CompletedProjectsGrid({
   completedProjectsData,

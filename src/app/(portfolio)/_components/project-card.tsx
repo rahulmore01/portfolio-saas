@@ -29,9 +29,9 @@ export default function ProjectCard({
   demoVideoLink: string;
   likes: number;
   thumbnailLink: string;
-  paid: boolean;
-  oldPrice: number;
-  newPrice: number;
+  paid?: boolean; // Add the `?` if these fields are optional
+  oldPrice?: number;
+  newPrice?: number;
 }) {
   return (
     <Card>

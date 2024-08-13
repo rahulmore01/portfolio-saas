@@ -1,16 +1,12 @@
 import React from "react";
-import { Badge } from "@/components/ui/badge"; // ShadCN badge component
 import BlogsGrid from "../_components/blogs-grid";
-import TechStack from "../_components/tech-stach";
-
 import { Recommendations } from "../_components/recomendations";
 import { CTA } from "../_components/cta";
+import TechStackCard from "../_components/tech-stack-card";
 import {
   CompletedProjectsGrid,
   CurrentProjectsGrid,
 } from "../_components/projects-grid";
-import TechStackPage from "../tech-stack/page";
-import TechStackCard from "../_components/tech-stack-card";
 
 const blogsData = [
   {

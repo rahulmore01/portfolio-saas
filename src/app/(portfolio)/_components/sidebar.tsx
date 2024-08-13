@@ -5,7 +5,7 @@ import { Twitter, X } from "lucide-react";
 const navLinks = [
   {
     linkName: "Profile",
-    path: "/profile",
+    path: "/",
   },
 
   {

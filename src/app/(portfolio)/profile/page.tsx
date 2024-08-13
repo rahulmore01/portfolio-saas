@@ -2,12 +2,13 @@ import React from "react";
 import { Badge } from "@/components/ui/badge"; // ShadCN badge component
 import BlogsGrid from "../_components/blogs-grid";
 import TechStack from "../_components/tech-stach";
+
+import { Recommendations } from "../_components/recomendations";
+import { CTA } from "../_components/cta";
 import {
   CompletedProjectsGrid,
   CurrentProjectsGrid,
 } from "../_components/projects-grid";
-import { Recommendations } from "../_components/recomendations";
-import { CTA } from "../_components/cta";
 
 const blogsData = [
   {
@@ -27,6 +28,46 @@ const blogsData = [
     publishingDate: "2024-07-20",
   },
 ];
+const completedProjectsData = [
+  {
+    projectName: "Portfolio Website",
+    projectDesc:
+      "A personal portfolio website to showcase my projects and skills.",
+    tags: ["Next.js", "Tailwind CSS", "React", "JavaScript"],
+    createdAt: "2024-07-15",
+    demoVideoLink: "https://www.youtube.com/watch?v=portfolio_demo",
+    githubLink: "https://github.com/username/portfolio-website",
+    liveLink: "https://portfolio-username.vercel.app/",
+    likes: 150,
+    thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+  },
+  {
+    projectName: "Task Manager App",
+    projectDesc:
+      "A task management app with features like task creation, deadlines, and priority setting.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    createdAt: "2024-06-20",
+    demoVideoLink: "https://www.youtube.com/watch?v=task_manager_demo",
+    githubLink: "https://github.com/username/task-manager-app",
+    liveLink: "https://taskmanager-username.vercel.app/",
+    likes: 230,
+    thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+  },
+];
+const currentProjectsData = [
+  {
+    projectName: "Portfolio Website",
+    projectDesc:
+      "A personal portfolio website to showcase my projects and skills.",
+    tags: ["Next.js", "Tailwind CSS", "React", "JavaScript"],
+    createdAt: "2024-07-15",
+    demoVideoLink: "https://www.youtube.com/watch?v=portfolio_demo",
+    githubLink: "https://github.com/username/portfolio-website",
+    liveLink: "https://portfolio-username.vercel.app/",
+    likes: 150,
+    thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+  },
+];
 export default function Profile() {
   return (
     <div className="w-full h-full flex flex-col mx-auto">
@@ -39,22 +80,16 @@ export default function Profile() {
       </div>
 
       <div className="flex flex-col my-8">
-        <h2 className="text-xl font-semibold">Currently Building</h2>
-        <h6 className="text-sm text-gray-600">
-          Subtitle goes here one line, Lorem ipsum dolor sit amet.
-        </h6>
         <div className="grid grid-cols-2 gap-4 mt-4">
-          <CurrentProjectsGrid />
+          <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
         </div>
       </div>
 
       <div className="flex flex-col mb-8">
-        <h2 className="text-xl font-semibold">Completed Projects</h2>
-        <h6 className="text-sm text-gray-600">
-          Subtitle goes here one line, Lorem ipsum dolor sit amet.
-        </h6>
         <div className="grid grid-cols-2 gap-4 mt-4">
-          <CompletedProjectsGrid />
+          <CompletedProjectsGrid
+            completedProjectsData={completedProjectsData}
+          />
         </div>
       </div>
       <div>

@@ -8,6 +8,7 @@ import {
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import Sidebar from "./(portfolio)/_components/sidebar";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -32,7 +33,15 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable}`}>
-          {children}
+          <section className="overflow-y-auto px-8 w-full">{children}</section>
+          {/* <div className="w-full flex  justify-center text-black">
+            <main className="flex w-full h-screen max-w-[1400px]">
+              <Sidebar />
+              <section className="overflow-y-auto px-8 w-full">
+                {children}
+              </section>
+            </main>
+          </div> */}
         </body>
       </html>
     </ClerkProvider>

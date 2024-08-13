@@ -1,4 +1,3 @@
-import ProjectCard from "../_components/project-card";
 import { CompletedProjectsGrid } from "../_components/projects-grid";
 
 const completedProjectsData = [

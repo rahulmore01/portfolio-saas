@@ -1,14 +1,7 @@
-import {
-  ClerkProvider,
-  SignInButton,
-  SignedIn,
-  SignedOut,
-  UserButton,
-} from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Sidebar from "./(portfolio)/_components/sidebar";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -25,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-  children, // will be a page or nested layout
+  children,
 }: {
   children: React.ReactNode;
 }) {
@@ -34,14 +27,6 @@ export default function RootLayout({
       <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable}`}>
           <section className="overflow-y-auto px-8 w-full">{children}</section>
-          {/* <div className="w-full flex  justify-center text-black">
-            <main className="flex w-full h-screen max-w-[1400px]">
-              <Sidebar />
-              <section className="overflow-y-auto px-8 w-full">
-                {children}
-              </section>
-            </main>
-          </div> */}
         </body>
       </html>
     </ClerkProvider>

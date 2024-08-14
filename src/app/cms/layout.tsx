@@ -1,14 +1,10 @@
 import { Protect } from "@clerk/nextjs";
 import { checkRole } from "@/utils/auth/roles";
+import CMSSidebar from "./_components/cms-sidebar";
 
-export default function CMSLayout({
-  children, // will be a page or nested layout
-}: {
-  children: React.ReactNode;
-}) {
+export default function CMSLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-screen h-screen ">
-      <h1>i am sidebar</h1>
+    <>
       <Protect
         condition={() => checkRole("admin")} // Check if user has the "org:admin" role
         fallback={
@@ -17,8 +13,15 @@ export default function CMSLayout({
           </p>
         }
       >
-        {children}
+        <div className="w-full flex  justify-center text-black">
+          <main className="flex w-full h-screen max-w-[1400px]">
+            <CMSSidebar />
+            <section className="overflow-y-auto px-8 w-full">
+              {children}
+            </section>
+          </main>
+        </div>
       </Protect>
-    </div>
+    </>
   );
 }

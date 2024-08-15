@@ -1,19 +1,14 @@
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import BlogCard from "./blog-card";
 
 interface BlogsData {
+  id: string;
   title: string;
   description: string;
   tags: string[];
-  views: number;
-  publishingDate: string;
+  views?: string | null; // Allow null or undefined
+  articleLink: string;
+  publishingDate: Date; // assuming you're formatting this as a string
+  isPublished: boolean;
 }
 
 export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
@@ -28,51 +23,20 @@ export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
       </div>
 
       <div className="w-full grid grid-cols-1 gap-4">
-        {blogsData.map((blog, index) => (
+        {blogsData.map((blog) => (
           <BlogCard
-            key={index}
+            key={blog.id} // Pass the id for unique identification
+            id={blog.id} // Ensure all required props are passed
             title={blog.title}
             description={blog.description}
             tags={blog.tags}
-            views={blog.views}
+            views={blog?.views || "No views available"} // Provide a default value for views
+            articleLink={blog.articleLink}
             publishingDate={blog.publishingDate}
+            isPublished={blog.isPublished}
           />
         ))}
       </div>
     </div>
-  );
-}
-
-function BlogCard({
-  title,
-  description,
-  tags,
-  views,
-  publishingDate,
-}: {
-  title: string;
-  description: string;
-  tags: string[];
-  views: number;
-  publishingDate: string;
-}) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="flex flex-wrap gap-2 my-2">
-          {tags.map((tag, index) => (
-            <Badge key={index}>{tag}</Badge>
-          ))}
-        </div>
-      </CardContent>
-      <CardFooter className="flex justify-between items-center">
-        <div>{views} Views</div>
-        <div>{publishingDate}</div>
-      </CardFooter>
-    </Card>
   );
 }

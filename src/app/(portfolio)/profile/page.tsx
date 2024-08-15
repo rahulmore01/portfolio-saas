@@ -7,25 +7,8 @@ import {
   CompletedProjectsGrid,
   CurrentProjectsGrid,
 } from "../_components/projects-grid";
+import { getAllBlogs } from "@/utils/queries/portfolio/getAllBlogs";
 
-const blogsData = [
-  {
-    title: "Understanding React Hooks",
-    description:
-      "An in-depth guide to understanding and using React hooks effectively in your applications.",
-    tags: ["React", "JavaScript", "Web Development"],
-    views: 1500,
-    publishingDate: "2024-08-01",
-  },
-  {
-    title: "Mastering Next.js",
-    description:
-      "A comprehensive tutorial on building server-rendered React applications with Next.js.",
-    tags: ["Next.js", "React", "SSR", "JavaScript"],
-    views: 2000,
-    publishingDate: "2024-07-20",
-  },
-];
 const completedProjectsData = [
   {
     projectName: "Portfolio Website",
@@ -73,7 +56,10 @@ const techStack = {
     { techName: "Node.js", techImgLink: "https://path-to-icons/nodejs.svg" },
   ],
 };
-export default function Profile() {
+export default async function Profile() {
+  const blogsData = await getAllBlogs();
+  const firstTwoBlogsData = blogsData ? blogsData.slice(0, 2) : [];
+
   return (
     <div className="w-full h-full flex flex-col mx-auto">
       <div className="border-b pb-4">
@@ -97,8 +83,19 @@ export default function Profile() {
           />
         </div>
       </div>
-      <div>
-        <BlogsGrid blogsData={blogsData} />
+      <div className="flex flex-col items-center text-center">
+        {!blogsData?.length ? (
+          <>
+            <h3 className="text-2xl font-bold tracking-tight">
+              You have no documents
+            </h3>
+            <p className="text-sm text-muted-foreground mb-3">
+              Documents will show here once you&apos;ve created documents
+            </p>
+          </>
+        ) : (
+          <BlogsGrid blogsData={firstTwoBlogsData} />
+        )}
       </div>
       <div className="p-6 bg-gray-100 rounded-lg shadow-md">
         <header className="mb-6">

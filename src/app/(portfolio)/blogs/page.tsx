@@ -1,60 +1,34 @@
-import React from "react";
+import { checkRole } from "@/utils/auth/roles";
+import { getAllBlogs } from "@/utils/queries/portfolio/getAllBlogs";
 import BlogsGrid from "../_components/blogs-grid";
-const blogsData = [
-  {
-    title: "Understanding React Hooks",
-    description:
-      "An in-depth guide to understanding and using React hooks effectively in your applications.",
-    tags: ["React", "JavaScript", "Web Development"],
-    views: 1500,
-    publishingDate: "2024-08-01",
-  },
-  {
-    title: "Mastering Next.js",
-    description:
-      "A comprehensive tutorial on building server-rendered React applications with Next.js.",
-    tags: ["Next.js", "React", "SSR", "JavaScript"],
-    views: 2000,
-    publishingDate: "2024-07-20",
-  },
-  {
-    title: "Understanding React Hooks",
-    description:
-      "An in-depth guide to understanding and using React hooks effectively in your applications.",
-    tags: ["React", "JavaScript", "Web Development"],
-    views: 1500,
-    publishingDate: "2024-08-01",
-  },
-  {
-    title: "Mastering Next.js",
-    description:
-      "A comprehensive tutorial on building server-rendered React applications with Next.js.",
-    tags: ["Next.js", "React", "SSR", "JavaScript"],
-    views: 2000,
-    publishingDate: "2024-07-20",
-  },
-  {
-    title: "Understanding React Hooks",
-    description:
-      "An in-depth guide to understanding and using React hooks effectively in your applications.",
-    tags: ["React", "JavaScript", "Web Development"],
-    views: 1500,
-    publishingDate: "2024-08-01",
-  },
-  {
-    title: "Mastering Next.js",
-    description:
-      "A comprehensive tutorial on building server-rendered React applications with Next.js.",
-    tags: ["Next.js", "React", "SSR", "JavaScript"],
-    views: 2000,
-    publishingDate: "2024-07-20",
-  },
-];
 
-export default function BlogsPage() {
+export default async function BlogsPage() {
+  const blogsData = await getAllBlogs();
+  console.log("🚀 ~ BlogsPage ~ blogsData:", blogsData);
+
   return (
     <section>
-      <BlogsGrid blogsData={blogsData} />
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed shadow-sm">
+        <div>
+          {checkRole("admin") && (
+            <button className="text-red-500 bg-yellow-500">create blogs</button>
+          )}
+        </div>
+        <div className="flex flex-col items-center text-center">
+          {!blogsData?.length ? (
+            <>
+              <h3 className="text-2xl font-bold tracking-tight">
+                You have no documents
+              </h3>
+              <p className="text-sm text-muted-foreground mb-3">
+                Documents will show here once you&apos;ve created documents
+              </p>
+            </>
+          ) : (
+            <BlogsGrid blogsData={blogsData} />
+          )}
+        </div>
+      </div>
     </section>
   );
 }

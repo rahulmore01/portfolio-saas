@@ -27,7 +27,7 @@ in client comp- at top add a client side auth check + at the end form.reset()
 
 <!-- -------------------------------------------------------------------------- -->
 
-In our proj, we will user tenstack query + server actions more in (portfolio) folder as we are fetching data there.
+In our proj, we will use tenstack query + server fetching functions more in (portfolio) folder as we are fetching data there.
 
 WHY TENSTACK QUERY-- so after mutating data ui doesnt get refreshed as its cashed, so for revalidating the ui we use "revalidatePath(/)".
 

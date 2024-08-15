@@ -14,7 +14,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { CreateBlogAction } from "./actions";
+import { createBlogAction } from "./_actions";
+import { useToast } from "@/components/ui/use-toast";
+import { useRouter } from "next/navigation";
 
 const blogSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -23,44 +25,14 @@ const blogSchema = z.object({
     .array(z.string().min(1, "Tag is required"))
     .min(1, "At least one tag is required"),
   views: z.string(),
-  publishingDate: z.string().nonempty("Publishing Date is required"),
-  published: z.boolean(),
+  articleLink: z.string().url("Please enter a valid URL"),
+  publishingDate: z.string().transform((date) => `${date}T00:00:00Z`),
+  isPublished: z.boolean(),
 });
 
 type BlogFormProps = {
   defaultValues?: Partial<z.infer<typeof blogSchema>>;
 };
-
-// we are hitting server action inside client component
-async function onSubmit(values: z.infer<typeof blogSchema>) {
-  console.log(values);
-  await CreateBlogAction(values);
-  // Do something with the form values.
-  // ✅ This will be type-safe and validated.
-  // async function onSubmit(data: z.infer<typeof FormSchema>) {
-  //     try {
-
-  //       const response = await storeArticles(
-  //         data?.title,
-  //         data?.subtitle,
-  //         data?.slug,
-  //         data?.article,
-  //         data?.author,
-  //         data?.category,
-  //         data?.keywords,
-  //         imageUploadUrl,
-  //         data?.image_alt,
-  //         params?.site_id
-  //       );
-  //       toast("Article is published");
-  //       form.reset();
-  //       return response;
-  //     } catch (error) {
-  //       console.log("error", error);
-  //       return error;
-  //     }
-  //   }
-}
 
 export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
   const form = useForm<z.infer<typeof blogSchema>>({
@@ -70,16 +42,55 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
       description: "",
       tags: [],
       views: "",
+      articleLink: "",
       publishingDate: "",
-      published: false,
+      isPublished: false,
     },
   });
+  const { toast } = useToast();
+  const router = useRouter();
 
+  // we are hitting server action inside client component
+  async function onSubmit(values: z.infer<typeof blogSchema>) {
+    // console.log(values);
+    try {
+      const response = await createBlogAction(
+        values.title,
+        values.description,
+        values.tags,
+        values.views,
+        values.articleLink,
+        values.publishingDate,
+        values.isPublished
+      );
+      if (!response) {
+        toast({
+          title: "🚨 Blog creation failed",
+          description: "Friday, February 10, 2023 at 5:57 PM",
+        });
+        return;
+      }
+      toast({
+        title: "✅ New blog created successfully!",
+      });
+
+      router.push("/cms/blogs");
+      // return response;
+    } catch (error) {
+      form.reset();
+      console.log("error", error);
+      return error;
+    }
+  }
+
+  // for tags[]
   const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const tagsArray = e.target.value
+    const inputValue = e.target.value;
+    const tagsArray = inputValue
       .split(",")
       .map((tag) => tag.trim())
-      .filter((tag) => tag !== "");
+      .filter((tag) => tag.length > 0);
+
     form.setValue("tags", tagsArray);
   };
 
@@ -128,8 +139,9 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
               <FormLabel>Tags</FormLabel>
               <FormControl>
                 <Input
+                  type="text"
                   placeholder="Tags (comma-separated)"
-                  value={field.value.join(", ")} // Display tags as comma-separated string
+                  // value={field.value.join(",")} // Display tags as comma-separated string
                   onChange={handleTagInputChange}
                 />
               </FormControl>
@@ -159,6 +171,20 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
             </FormItem>
           )}
         />
+        <FormField
+          control={form.control}
+          name="articleLink"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Article Link</FormLabel>
+              <FormControl>
+                <Input type="url" placeholder="Enter Medium link" {...field} />
+              </FormControl>
+              <FormDescription>Provide the article link.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
         <FormField
           control={form.control}
@@ -177,10 +203,10 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
 
         <FormField
           control={form.control}
-          name="published"
+          name="isPublished"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Published</FormLabel>
+              <FormLabel>isPublished</FormLabel>
               <FormControl>
                 <Checkbox
                   checked={field.value}
@@ -194,8 +220,7 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
             </FormItem>
           )}
         />
-
-        <Button type="submit">Save Changes</Button>
+        <Button type="submit">Create Blog</Button>
       </form>
     </Form>
   );

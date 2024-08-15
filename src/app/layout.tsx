@@ -2,6 +2,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Toaster } from "@/components/ui/toaster";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -26,7 +27,10 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable}`}>
-          <section className="overflow-y-auto px-8 w-full">{children}</section>
+          <section className="overflow-y-auto px-8 w-full">
+            {children}
+            <Toaster />
+          </section>
         </body>
       </html>
     </ClerkProvider>

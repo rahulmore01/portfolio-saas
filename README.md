@@ -18,7 +18,14 @@ server action is a function, server comp is function with jsx
 
 5- u can call server action in client comp. making onSubmit/onClick function as async.
 
----
+<!-- ------------------------------------------------------------------------------------- -->
+
+while making a server action call in client compo.
+
+in server action- at top add a auth check + at the end revalidate path.
+in client comp- at top add a client side auth check + at the end form.reset()
+
+<!-- -------------------------------------------------------------------------- -->
 
 In our proj, we will user tenstack query + server actions more in (portfolio) folder as we are fetching data there.
 

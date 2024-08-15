@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { UpdateBlogAction } from "./actions";
+import { updateBlogAction } from "./_actions";
 
 const blogSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -23,8 +23,9 @@ const blogSchema = z.object({
     .array(z.string().min(1, "Tag is required"))
     .min(1, "At least one tag is required"),
   views: z.string(),
-  publishingDate: z.string().nonempty("Publishing Date is required"),
-  published: z.boolean(),
+  articleLink: z.string().url("Please enter a valid URL"),
+  publishingDate: z.string().transform((date) => `${date}T00:00:00Z`),
+  isPublished: z.boolean(),
 });
 
 type BlogFormProps = {
@@ -33,7 +34,15 @@ type BlogFormProps = {
 
 async function onSubmit(values: z.infer<typeof blogSchema>) {
   console.log(values);
-  await UpdateBlogAction(values);
+  await updateBlogAction(
+    values.title,
+    values.description,
+    values.tags,
+    values.views,
+    values.articleLink,
+    values.publishingDate,
+    values.isPublished
+  );
 }
 
 export default function BlogForm({ defaultValues }: BlogFormProps) {
@@ -44,16 +53,20 @@ export default function BlogForm({ defaultValues }: BlogFormProps) {
       description: "",
       tags: [],
       views: "",
+      articleLink: "",
       publishingDate: "",
-      published: false,
+      isPublished: false,
     },
   });
 
+  // for tags[]
   const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const tagsArray = e.target.value
+    const inputValue = e.target.value;
+    const tagsArray = inputValue
       .split(",")
       .map((tag) => tag.trim())
-      .filter((tag) => tag !== "");
+      .filter((tag) => tag.length > 0);
+
     form.setValue("tags", tagsArray);
   };
 
@@ -102,8 +115,9 @@ export default function BlogForm({ defaultValues }: BlogFormProps) {
               <FormLabel>Tags</FormLabel>
               <FormControl>
                 <Input
+                  type="text"
                   placeholder="Tags (comma-separated)"
-                  value={field.value.join(", ")}
+                  // value={field.value.join(",")} // Display tags as comma-separated string
                   onChange={handleTagInputChange}
                 />
               </FormControl>
@@ -129,7 +143,20 @@ export default function BlogForm({ defaultValues }: BlogFormProps) {
             </FormItem>
           )}
         />
-
+        <FormField
+          control={form.control}
+          name="articleLink"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Article Link</FormLabel>
+              <FormControl>
+                <Input type="url" placeholder="Enter Medium link" {...field} />
+              </FormControl>
+              <FormDescription>Provide the article link.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="publishingDate"
@@ -147,10 +174,10 @@ export default function BlogForm({ defaultValues }: BlogFormProps) {
 
         <FormField
           control={form.control}
-          name="published"
+          name="isPublished"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Published</FormLabel>
+              <FormLabel>isPublished</FormLabel>
               <FormControl>
                 <Checkbox
                   checked={field.value}

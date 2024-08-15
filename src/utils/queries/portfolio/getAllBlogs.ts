@@ -1,4 +1,4 @@
-"server-only";
+// "server-only";
 
 import { checkRole } from "@/utils/auth/roles";
 import { db } from "@/lib/db";

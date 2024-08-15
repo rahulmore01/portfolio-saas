@@ -24,7 +24,7 @@ const blogSchema = z.object({
   tags: z
     .array(z.string().min(1, "Tag is required"))
     .min(1, "At least one tag is required"),
-  views: z.string(),
+  views: z.string().min(1, "Views are required"),
   articleLink: z.string().url("Please enter a valid URL"),
   publishingDate: z.string().transform((date) => `${date}T00:00:00Z`),
   isPublished: z.boolean(),

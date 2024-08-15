@@ -160,13 +160,9 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
             <FormItem>
               <FormLabel>Views</FormLabel>
               <FormControl>
-                <Input
-                  type="text" // Changed to text
-                  placeholder="Number of Views"
-                  {...field}
-                />
+                <Input placeholder="Total Views" {...field} />
               </FormControl>
-              <FormDescription>Enter the number of views.</FormDescription>
+              <FormDescription>Enter the total views.</FormDescription>
               <FormMessage />
             </FormItem>
           )}

@@ -20,6 +20,7 @@ export default function ProjectCard({
   paid,
   oldPrice,
   newPrice,
+  isCompleted,
 }: {
   projectName: string;
   projectDesc: string;
@@ -32,6 +33,7 @@ export default function ProjectCard({
   paid?: boolean; // Add the `?` if these fields are optional
   oldPrice?: number;
   newPrice?: number;
+  isCompleted: boolean;
 }) {
   return (
     <Card>

@@ -1,3 +1,4 @@
+"use server";
 import { Roles } from "@/utils/types/globals";
 import { auth } from "@clerk/nextjs/server";
 

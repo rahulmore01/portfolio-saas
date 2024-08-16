@@ -13,6 +13,7 @@ interface ProjectData {
   paid?: boolean; // Add the `?` if these fields are optional
   oldPrice?: number;
   newPrice?: number;
+  isCompleted: boolean;
 }
 export function CompletedProjectsGrid({
   completedProjectsData,
@@ -42,6 +43,7 @@ export function CompletedProjectsGrid({
             paid={project.paid}
             oldPrice={project.oldPrice}
             newPrice={project.newPrice}
+            isCompleted={project.isCompleted}
           />
         ))}
       </div>
@@ -77,6 +79,7 @@ export function CurrentProjectsGrid({
             paid={project.paid}
             oldPrice={project.oldPrice}
             newPrice={project.newPrice}
+            isCompleted={project.isCompleted}
           />
         ))}
       </div>
@@ -92,7 +95,7 @@ export function PremiumProjectsGrid({
   return (
     <div className="flex flex-col">
       <div className="my-10">
-        <h2 className="text-xl font-semibold">Completed Projects</h2>
+        <h2 className="text-xl font-semibold">Buy a project</h2>
         <h6 className="text-sm text-gray-600">
           Subtitle goes here one line, Lorem ipsum dolor sit amet.
         </h6>
@@ -112,6 +115,7 @@ export function PremiumProjectsGrid({
             paid={project.paid}
             oldPrice={project.oldPrice}
             newPrice={project.newPrice}
+            isCompleted={project.isCompleted}
           />
         ))}
       </div>

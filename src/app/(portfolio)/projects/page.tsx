@@ -12,6 +12,7 @@ const completedProjectsData = [
     liveLink: "https://portfolio-username.vercel.app/",
     likes: 150,
     thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+    isCompleted: true,
   },
   {
     projectName: "Task Manager App",
@@ -24,6 +25,7 @@ const completedProjectsData = [
     liveLink: "https://taskmanager-username.vercel.app/",
     likes: 230,
     thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+    isCompleted: true,
   },
   {
     projectName: "Portfolio Website",
@@ -36,6 +38,7 @@ const completedProjectsData = [
     liveLink: "https://portfolio-username.vercel.app/",
     likes: 150,
     thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+    isCompleted: true,
   },
   {
     projectName: "Task Manager App",
@@ -48,6 +51,7 @@ const completedProjectsData = [
     liveLink: "https://taskmanager-username.vercel.app/",
     likes: 230,
     thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+    isCompleted: true,
   },
 ];
 

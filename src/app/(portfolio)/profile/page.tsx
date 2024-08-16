@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import BlogsGrid from "../_components/blogs-grid";
 import { Recommendations } from "../_components/recomendations";
@@ -7,7 +8,7 @@ import {
   CompletedProjectsGrid,
   CurrentProjectsGrid,
 } from "../_components/projects-grid";
-import { getAllBlogs } from "@/utils/queries/portfolio/getAllBlogs";
+import { useGetAllBlogs } from "@/hooks/useGetAllBlogs";
 
 const completedProjectsData = [
   {
@@ -20,7 +21,8 @@ const completedProjectsData = [
     githubLink: "https://github.com/username/portfolio-website",
     liveLink: "https://portfolio-username.vercel.app/",
     likes: 150,
-    thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+    thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link,
+    isCompleted: true,
   },
   {
     projectName: "Task Manager App",
@@ -33,6 +35,7 @@ const completedProjectsData = [
     liveLink: "https://taskmanager-username.vercel.app/",
     likes: 230,
     thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+    isCompleted: true,
   },
 ];
 const currentProjectsData = [
@@ -47,6 +50,7 @@ const currentProjectsData = [
     liveLink: "https://portfolio-username.vercel.app/",
     likes: 150,
     thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
+    isCompleted: true,
   },
 ];
 const techStack = {
@@ -56,8 +60,9 @@ const techStack = {
     { techName: "Node.js", techImgLink: "https://path-to-icons/nodejs.svg" },
   ],
 };
-export default async function Profile() {
-  const blogsData = await getAllBlogs();
+export default function Profile() {
+  const { data: blogsData } = useGetAllBlogs();
+
   const firstTwoBlogsData = blogsData ? blogsData.slice(0, 2) : [];
 
   return (

@@ -1,10 +1,10 @@
+"use client";
 import { checkRole } from "@/utils/auth/roles";
-import { getAllBlogs } from "@/utils/queries/portfolio/getAllBlogs";
 import BlogsGrid from "../_components/blogs-grid";
+import { useGetAllBlogs } from "@/hooks/useGetAllBlogs";
 
-export default async function BlogsPage() {
-  const blogsData = await getAllBlogs();
-  console.log("🚀 ~ BlogsPage ~ blogsData:", blogsData);
+export default function BlogsPage() {
+  const { data: blogsData } = useGetAllBlogs();
 
   return (
     <section>

@@ -1,7 +1,4 @@
-import {
-  CompletedProjectsGrid,
-  PremiumProjectsGrid,
-} from "../_components/projects-grid";
+import { PremiumProjectsGrid } from "../_components/projects-grid";
 
 const premiumProjectsData = [
   {
@@ -18,6 +15,7 @@ const premiumProjectsData = [
     paid: true,
     oldPrice: 100,
     newPrice: 49,
+    isCompleted: true,
   },
 ];
 

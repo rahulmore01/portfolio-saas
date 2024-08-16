@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { formatDate } from "@/utils/functions/common/format-date";
 
 export default function BlogCard({
   id,
@@ -28,15 +29,6 @@ export default function BlogCard({
   isPublished: boolean;
 }) {
   // Format the publishing date manually
-  const formatDate = (date: Date) => {
-    const options: Intl.DateTimeFormatOptions = {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    };
-    return date.toLocaleDateString("en-US", options);
-  };
-
   const formattedDate = formatDate(publishingDate);
 
   return (

@@ -17,6 +17,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { createBlogAction } from "./_actions";
 import { useToast } from "@/components/ui/use-toast";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { handleRemoveTag } from "@/utils/functions/cms/handle-remove-tag";
+import TagBadge from "../../_components/tag-badge";
 
 const blogSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -50,9 +53,11 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
   const { toast } = useToast();
   const router = useRouter();
 
+  const [tags, setTags] = useState<string[]>([]);
+  const [inputValue, setInputValue] = useState<string>("");
+
   // we are hitting server action inside client component
   async function onSubmit(values: z.infer<typeof blogSchema>) {
-    // console.log(values);
     try {
       const response = await createBlogAction(
         values.title,
@@ -66,7 +71,6 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
       if (!response) {
         toast({
           title: "🚨 Blog creation failed",
-          description: "Friday, February 10, 2023 at 5:57 PM",
         });
         return;
       }
@@ -75,7 +79,6 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
       });
 
       router.push("/cms/blogs");
-      // return response;
     } catch (error) {
       form.reset();
       console.log("error", error);
@@ -83,15 +86,21 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
     }
   }
 
-  // for tags[]
   const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const inputValue = e.target.value;
-    const tagsArray = inputValue
-      .split(",")
-      .map((tag) => tag.trim())
-      .filter((tag) => tag.length > 0);
+    setInputValue(e.target.value);
+  };
 
-    form.setValue("tags", tagsArray);
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && inputValue.trim()) {
+      e.preventDefault(); // Prevent form submission on Enter key
+      const newTag = inputValue.trim();
+      if (newTag) {
+        const updatedTags = [...tags, newTag];
+        setTags(updatedTags);
+        form.setValue("tags", updatedTags); // Update form's tags field
+      }
+      setInputValue("");
+    }
   };
 
   return (
@@ -131,27 +140,42 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="tags"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Tags</FormLabel>
-              <FormControl>
-                <Input
-                  type="text"
-                  placeholder="Tags (comma-separated)"
-                  // value={field.value.join(",")} // Display tags as comma-separated string
-                  onChange={handleTagInputChange}
-                />
-              </FormControl>
-              <FormDescription>
-                Add relevant tags to the blog post.
-              </FormDescription>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div>
+          <FormField
+            control={form.control}
+            name="tags"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Tags</FormLabel>
+                {/* Render Tags as Badges with a removable cross icon */}
+                <div className="mb-2 flex flex-wrap gap-1">
+                  {tags.map((tag, index) => (
+                    <TagBadge
+                      key={index}
+                      tag={tag}
+                      onRemove={() =>
+                        handleRemoveTag(tags, setTags, form, index)
+                      }
+                    />
+                  ))}
+                </div>
+                <FormControl>
+                  <Input
+                    type="text"
+                    placeholder="Tags (comma-separated)"
+                    value={inputValue}
+                    onChange={handleTagInputChange}
+                    onKeyDown={handleKeyDown}
+                  />
+                </FormControl>
+                <FormDescription>
+                  Add relevant tags to the blog post.
+                </FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
         <FormField
           control={form.control}

@@ -1,4 +1,4 @@
-import BlogForm from "./edit-blog-form";
+import UpdateBlogForm from "./update-blog-form";
 
 export default function EditBlogForm({
   params,
@@ -7,8 +7,7 @@ export default function EditBlogForm({
 }) {
   return (
     <div className="p-4">
-      <h1>Edit Blog Post: {params.blogid}</h1>
-      <BlogForm />
+      <UpdateBlogForm blogid={params.blogid} />
     </div>
   );
 }

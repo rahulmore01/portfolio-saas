@@ -18,3 +18,107 @@ model Blog {
   publishingDate DateTime @db.Date
   isPublished    Boolean
 }
+
+model Project {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  projectName    String
+  projectDesc    String
+  tags           String[]
+  publishingDate DateTime @db.Date
+
+  demoVideoLink String  @db.String
+  githubLink    String  @db.String
+  liveLink      String  @db.String
+  likes         Int
+  thumbnailLink String  @db.String
+  isCompleted   Boolean
+  isPublished   Boolean
+  isPaid        Boolean
+}
+
+model TechStack {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  techStackName String
+  techStackImg  String
+  techStackTags String[]
+  isPublished   Boolean
+}
+
+model AdminProfile {
+  id              String         @id @default(auto()) @map("_id") @db.ObjectId
+  adminName       String
+  adminBio        String
+  adminLocation   String
+  adminImg        String
+  adminStatus     Boolean
+  adminSocials    AdminSocials[] @relation("ProfileSocials")
+  adminOccupation String
+  adminResume     String
+}
+
+model AdminSocials {
+  id               String       @id @default(auto()) @map("_id") @db.ObjectId
+  socialHandleName String
+  socialHandleImg  String
+  isPublished      Boolean
+  socialHandleLink String       @db.String // Assuming this is a URL
+  adminProfileId   String       @db.ObjectId
+  adminProfile     AdminProfile @relation("ProfileSocials", fields: [adminProfileId], references: [id])
+}
+
+model ProfessionalCareer {
+  id            String  @id @default(auto()) @map("_id") @db.ObjectId
+  orgName       String
+  positionInOrg String
+  duration      String
+  workLocation  String
+  isPublished   Boolean
+}
+
+model Education {
+  id             String  @id @default(auto()) @map("_id") @db.ObjectId
+  universityLogo String  @db.String
+  qualification  String
+  collegeName    String
+  duration       String
+  gpa            String
+  achievement    String
+  isPublished    Boolean
+}
+
+model Quality {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  qualityName String
+  qualityDesc String
+  isPublished Boolean
+}
+
+model DeskSetup {
+  id            String  @id @default(auto()) @map("_id") @db.ObjectId
+  accessoryName String
+  accessoryImg  String  @db.String
+  isPublished   Boolean
+}
+
+model Apps {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  appName     String
+  appDesc     String
+  appImg      String  @db.String
+  isPublished Boolean
+}
+
+model Resource {
+  id        String         @id @default(auto()) @map("_id") @db.ObjectId
+  tagName   String
+  tagImg    String         @db.String
+  resources ResourceLink[] @relation("ResourceLinks") // Define relation
+}
+
+model ResourceLink {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  resourceName String
+  resourceLink String   @db.String
+  resourceId   String   @db.ObjectId
+  resource     Resource @relation("ResourceLinks", fields: [resourceId], references: [id])
+}

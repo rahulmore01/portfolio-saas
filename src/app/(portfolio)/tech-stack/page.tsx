@@ -1,5 +1,6 @@
 import React from "react";
 import TechStackCard from "../_components/tech-stack-card";
+// const { data: techStackData } = useGetAllTechStacks();
 
 const techStack = {
   favourite: [

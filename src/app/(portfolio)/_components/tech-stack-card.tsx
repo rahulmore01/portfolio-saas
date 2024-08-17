@@ -1,28 +1,43 @@
 import React from "react";
 
-interface TechDetail {
-  techName: string;
-  techImgLink: string;
-}
-
 interface TechStackCardProps {
-  title: string;
-  techArray: TechDetail[];
+  id: string;
+  techStackName: string;
+  techStackImg: string;
+  techStackTags: string[];
+  isPublished: boolean;
 }
 
-const TechStackCard: React.FC<TechStackCardProps> = ({ title, techArray }) => {
+const TechStackCard: React.FC<TechStackCardProps> = ({
+  techStackName,
+  techStackImg,
+  techStackTags,
+  isPublished,
+}) => {
   return (
-    <div className="flex items-center mb-4">
-      <span className="font-semibold">{title}:</span>
-      <div className="flex ml-4">
-        {techArray.map(({ techName, techImgLink }) => (
-          <img
-            key={techName}
-            src={techImgLink}
-            alt={techName}
-            className="h-8 w-8 m-2"
-          />
-        ))}
+    <div className="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+      <div className="flex flex-col items-center">
+        <img
+          src={techStackImg}
+          alt={`${techStackName} logo`}
+          className="w-20 h-20 object-contain mb-4"
+        />
+        <h3 className="text-xl font-semibold">{techStackName}</h3>
+        <div className="mt-2 flex flex-wrap justify-center space-x-2">
+          {techStackTags.map((tag) => (
+            <span
+              key={tag}
+              className="bg-gray-200 text-gray-700 text-xs font-medium mr-2 px-2.5 py-0.5 rounded"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        {isPublished && (
+          <span className="mt-2 text-green-500 text-sm font-medium">
+            Published
+          </span>
+        )}
       </div>
     </div>
   );

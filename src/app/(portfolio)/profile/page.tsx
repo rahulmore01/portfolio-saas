@@ -9,6 +9,7 @@ import {
   CurrentProjectsGrid,
 } from "../_components/projects-grid";
 import { useGetAllBlogs } from "@/hooks/useGetAllBlogs";
+import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 
 const completedProjectsData = [
   {
@@ -38,6 +39,7 @@ const completedProjectsData = [
     isCompleted: true,
   },
 ];
+
 const currentProjectsData = [
   {
     projectName: "Portfolio Website",
@@ -53,17 +55,16 @@ const currentProjectsData = [
     isCompleted: true,
   },
 ];
-const techStack = {
-  favourite: [
-    { techName: "Next.js", techImgLink: "https://path-to-icons/nextjs.svg" },
-    { techName: "MongoDB", techImgLink: "https://path-to-icons/mongodb.svg" },
-    { techName: "Node.js", techImgLink: "https://path-to-icons/nodejs.svg" },
-  ],
-};
+
 export default function Profile() {
   const { data: blogsData } = useGetAllBlogs();
+  const { data: techStackData } = useGetAllTechStacks();
 
   const firstTwoBlogsData = blogsData ? blogsData.slice(0, 2) : [];
+
+  // Filter tech stack data to include only items with 'favourite' tag
+  const favouriteTechStacks =
+    techStackData?.filter((ts) => ts.techStackTags.includes("favourite")) || [];
 
   return (
     <div className="w-full h-full flex flex-col mx-auto">
@@ -110,7 +111,17 @@ export default function Profile() {
           </h5>
         </header>
         <div className="flex flex-col">
-          <TechStackCard title="Favourite" techArray={techStack.favourite} />
+          {favouriteTechStacks.length ? (
+            <div className="grid sm:grid-cols-3 gap-4">
+              {favouriteTechStacks.map((ts) => (
+                <TechStackCard key={ts.id} {...ts} />
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              No favourite tech stacks found.
+            </p>
+          )}
         </div>
       </div>
       <div>

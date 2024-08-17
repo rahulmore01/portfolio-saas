@@ -10,7 +10,7 @@ export default function TechStackPage() {
   return (
     <div className="w-full">
       <div className="w-full flex justify-end mt-20">
-        <Link href="/cms/blogs/create">Create</Link>
+        <Link href="/cms/tech-stack/create">Create</Link>
       </div>
       <div className="flex flex-col items-center justify-center rounded-lg border border-dashed shadow-sm">
         <div>

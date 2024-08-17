@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { IconUpload } from "@tabler/icons-react";
 import { useDropzone } from "react-dropzone";
 import Image from "next/image";
+import VideoPlayer from "../common/video-player";
 
 const mainVariant = {
   initial: {
@@ -25,13 +26,17 @@ const secondaryVariant = {
     opacity: 1,
   },
 };
-// alreadyUploadedImg is only for all the update routes eg- update blog ,here we have to show preview of the img
+
 export const FileUpload = ({
   onChange,
   alreadyUploadedImg,
-}: {
+  alreadyUploadedGif,
+}: // alreadyUploadedVideo,
+{
   onChange?: (files: File[]) => void;
   alreadyUploadedImg?: string;
+  alreadyUploadedGif?: string;
+  // alreadyUploadedVideo?: string;
 }) => {
   const [files, setFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -73,29 +78,65 @@ export const FileUpload = ({
         </div>
         <div className="flex flex-col items-center justify-center">
           <p className="relative z-20 font-sans font-bold text-neutral-700 dark:text-neutral-300 text-base">
-            {alreadyUploadedImg ? "Update file" : "Upload file"}
+            {alreadyUploadedImg || alreadyUploadedGif
+              ? // {alreadyUploadedImg || alreadyUploadedVideo
+                "Update file"
+              : "Upload file"}
           </p>
           <p className="relative z-20 font-sans font-normal text-neutral-400 dark:text-neutral-400 text-base mt-2">
-            {alreadyUploadedImg
-              ? "Drag or drop your files here or click to upload"
+            {alreadyUploadedImg || alreadyUploadedGif
+              ? // {alreadyUploadedImg || alreadyUploadedVideo
+                "Drag or drop your files here or click to upload"
               : "Drag or drop your files here or click to Update"}
           </p>
 
           {alreadyUploadedImg && (
             <div className="w-full max-w-40 z-50 bg-background border rounded-sm p-3 mt-4">
               <h4 className="text-[12px] text-opacity-80 text-neutral-700 dark:text-neutral-300 tracking-tight text-center leading-3 mb-2">
-                Uploaded File Preview
+                Uploaded Image Preview
               </h4>
-              <div className="w-full max-w-10 mx-auto ">
+              <div className="w-full max-w-10 h-10 mx-auto">
                 <Image
                   width={100}
                   height={100}
                   src={`${alreadyUploadedImg}`}
                   alt="preview img"
-                ></Image>
+                  className="h-full w-full object-cover"
+                />
               </div>
             </div>
           )}
+          {alreadyUploadedGif && (
+            <div className="w-full max-w-40 z-50 bg-background border rounded-sm p-3 mt-4">
+              <h4 className="text-[12px] text-opacity-80 text-neutral-700 dark:text-neutral-300 tracking-tight text-center leading-3 mb-2">
+                Uploaded Image Preview
+              </h4>
+              <div className="w-full max-w-10 h-10 mx-auto">
+                <Image
+                  width={100}
+                  height={100}
+                  src={`${alreadyUploadedGif}`}
+                  unoptimized={true}
+                  alt="preview img"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* video uploading implementation */}
+          {/* 
+          {alreadyUploadedVideo && (
+            <div className="w-full max-w-40 z-50 bg-background border rounded-sm p-3 mt-4">
+              <h4 className="text-[12px] text-opacity-80 text-neutral-700 dark:text-neutral-300 tracking-tight text-center leading-3 mb-2">
+                Uploaded Video Preview
+              </h4>
+              <div className="w-full max-w-10 mx-auto">
+                <VideoPlayer videosrc={`${alreadyUploadedVideo}`} />
+              </div>
+            </div>
+          )} */}
+
           <div className="relative w-full mt-6 max-w-xl mx-auto">
             {files.length > 0 &&
               files.map((file, idx) => (
@@ -193,7 +234,7 @@ export function GridPattern() {
   const columns = 41;
   const rows = 11;
   return (
-    <div className="flex bg-gray-100 dark:bg-neutral-900 flex-shrink-0 flex-wrap justify-center items-center gap-x-px gap-y-px  scale-105">
+    <div className="flex bg-gray-100 dark:bg-neutral-900 flex-shrink-0 flex-wrap justify-center items-center gap-x-px gap-y-px scale-105">
       {Array.from({ length: rows }).map((_, row) =>
         Array.from({ length: columns }).map((_, col) => {
           const index = row * columns + col;

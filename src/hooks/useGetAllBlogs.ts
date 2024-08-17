@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { allBlogs } from "@/utils/queries/get-all-blogs";
+import { allBlogs } from "@/utils/queries/public/get-all-blogs";
 
 export const useGetAllBlogs = () => {
   return useQuery({

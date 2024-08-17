@@ -7,17 +7,22 @@ import { useUploadThing } from "@/lib/uploadthing";
 
 type FileUploadWrapperProps = {
   onFileUpload: (fileUrl: string) => void; // Callback to handle the uploaded file URL
-  alreadyUploadedImg: string;
+  alreadyUploadedImg?: string;
+  alreadyUploadedGif?: string;
+  // alreadyUploadedVideo?: string;
 };
 
 export default function FileUploadWrapper({
   onFileUpload,
   alreadyUploadedImg,
-}: FileUploadWrapperProps) {
+  alreadyUploadedGif,
+}: // alreadyUploadedVideo,
+FileUploadWrapperProps) {
   const [uploadProgress, setUploadProgress] = useState<number>(0);
   const { toast } = useToast();
 
-  const { startUpload } = useUploadThing("imageUploader", {
+  // Image uploader setup
+  const { startUpload: startImageUpload } = useUploadThing("imageUploader", {
     onClientUploadComplete: (data) => {
       if (data && data.length > 0) {
         const uploadedFileUrl = data[0].url;
@@ -25,7 +30,24 @@ export default function FileUploadWrapper({
         toast({
           title: "✅ Image uploaded successfully!",
         });
-        setUploadProgress(0); // Reset progress after successful upload
+        setUploadProgress(0);
+      }
+    },
+    onUploadProgress: (progress) => {
+      setUploadProgress(progress * 100);
+    },
+  });
+
+  // GIF uploader setup
+  const { startUpload: startGifUpload } = useUploadThing("gifUploader", {
+    onClientUploadComplete: (data) => {
+      if (data && data.length > 0) {
+        const uploadedFileUrl = data[0].url;
+        onFileUpload(uploadedFileUrl);
+        toast({
+          title: "✅ GIF uploaded successfully!",
+        });
+        setUploadProgress(0);
       }
     },
     onUploadProgress: (progress) => {
@@ -35,10 +57,30 @@ export default function FileUploadWrapper({
 
   const handleFileUpload = async (files: File[]) => {
     try {
-      await startUpload(files);
+      console.log("1 🚀 ~ handleFileUpload ~ files:", files);
+
+      for (const file of files) {
+        const fileType = file.type;
+
+        if (fileType.startsWith("image/")) {
+          if (fileType === "image/gif") {
+            await startGifUpload([file]);
+          } else {
+            await startImageUpload([file]);
+          }
+        } else {
+          toast({
+            title: "🚨 Unsupported file type",
+            description: `The file type ${fileType} is not supported.`,
+            variant: "destructive",
+          });
+          setUploadProgress(0); // Reset progress on unsupported file type
+          return;
+        }
+      }
     } catch (error) {
       toast({
-        title: "🚨 Img upload failed",
+        title: "🚨 Upload failed",
         description: "Please try again later.",
         variant: "destructive",
       });
@@ -51,6 +93,8 @@ export default function FileUploadWrapper({
       <FileUpload
         onChange={handleFileUpload}
         alreadyUploadedImg={alreadyUploadedImg}
+        alreadyUploadedGif={alreadyUploadedGif}
+        // alreadyUploadedVideo={alreadyUploadedVideo}
       />
       {uploadProgress > 0 && (
         <Progress value={uploadProgress} className="mt-4" />

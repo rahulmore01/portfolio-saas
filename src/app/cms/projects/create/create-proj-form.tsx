@@ -25,29 +25,8 @@ import { useUploadThing } from "@/lib/uploadthing";
 import { Progress } from "@/components/ui/progress";
 import { handleKeyDown } from "@/utils/functions/cms/handle-key-down";
 import { createProjectAction } from "./_actions";
-
-const projectSchema = z.object({
-  projectName: z.string().min(1, "Project name is required"),
-  projectDesc: z
-    .string()
-    .min(10, "Project description must be at least 10 characters"),
-  tags: z.array(z.string()).min(1, "At least one tag is required"),
-  githubLink: z.string().url("Must be a valid URL"),
-  liveLink: z.string().url("Must be a valid URL"),
-  demoVideoLink: z.string(),
-  likes: z.number().nonnegative(),
-  thumbnailLink: z.string(),
-  isPaid: z.boolean(),
-  oldPrice: z.string().refine((val) => /^\d+$/.test(val), {
-    message: "oldPrice must contain only numbers",
-  }),
-  newPrice: z.string().refine((val) => /^\d+$/.test(val), {
-    message: "newPrice must contain only numbers",
-  }),
-  isCompleted: z.boolean(),
-  isPublished: z.boolean(),
-  publishingDate: z.string(),
-});
+import { projectSchema } from "../../_validations/validations";
+import FileUploadWrapper from "../../_components/file-upload-wrapper";
 
 export default function CreateProjectForm() {
   const form = useForm<z.infer<typeof projectSchema>>({
@@ -62,10 +41,10 @@ export default function CreateProjectForm() {
       likes: 0,
       thumbnailLink: "",
       isPaid: false,
-      oldPrice: "",
-      newPrice: "",
+      oldPrice: "0",
+      newPrice: "0",
       isCompleted: false,
-      isPublished: false,
+      isPublished: true,
       publishingDate: new Date().toISOString().split("T")[0],
     },
   });
@@ -74,70 +53,17 @@ export default function CreateProjectForm() {
   const router = useRouter();
   const [tags, setTags] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>("");
-  const [uploadProgress, setUploadProgress] = useState<number>(0);
-  const [videoUploadProgress, setVideoUploadProgress] = useState<number>(0);
 
-  const { startUpload } = useUploadThing("imageUploader", {
-    onClientUploadComplete: (data) => {
-      if (data && data.length > 0) {
-        const uploadedFileUrl = data[0].url;
-        form.setValue("thumbnailLink", uploadedFileUrl);
-        toast({
-          title: "✅ Thumbnail uploaded successfully!",
-        });
-        setUploadProgress(0);
-      }
-    },
-    onUploadProgress: (progress) => {
-      setUploadProgress(progress * 100);
-    },
-  });
-
-  const { startUpload: startVideoUpload } = useUploadThing("videoUploader", {
-    onClientUploadComplete: (data) => {
-      if (data && data.length > 0) {
-        const uploadedVideoUrl = data[0].url;
-        form.setValue("demoVideoLink", uploadedVideoUrl);
-        toast({
-          title: "✅ Demo video uploaded successfully!",
-        });
-        setVideoUploadProgress(0);
-      }
-    },
-    onUploadProgress: (progress) => {
-      setVideoUploadProgress(progress * 100);
-    },
-  });
-
-  const handleFileUpload = async (files: File[]) => {
-    try {
-      await startUpload(files);
-    } catch (error) {
-      toast({
-        title: "🚨 Thumbnail upload failed",
-        description: "Please try again later.",
-        variant: "destructive",
-      });
-      setUploadProgress(0);
-    }
+  // to save file to db, setting the file urls to form values
+  const handleFileUpload = (fileUrl: string) => {
+    form.setValue("thumbnailLink", fileUrl || "");
   };
-
-  const handleVideoUpload = async (files: File[]) => {
-    try {
-      await startVideoUpload(files);
-    } catch (error) {
-      toast({
-        title: "🚨 Demo video upload failed",
-        description: "Please try again later.",
-        variant: "destructive",
-      });
-      setVideoUploadProgress(0);
-    }
+  const handleGifUpload = (fileUrl: string) => {
+    form.setValue("demoVideoLink", fileUrl || "");
   };
 
   async function onSubmit(values: z.infer<typeof projectSchema>) {
     console.log("🚀 ~ onSubmit ~ values:", values);
-    // Implement your project creation logic here
     try {
       const response = await createProjectAction(values);
       if (!response) {
@@ -266,17 +192,13 @@ export default function CreateProjectForm() {
 
         <FormField
           control={form.control}
+          //   we are using demovideo link, because its a string so doesnt matter to change name, other wise we will have to change schema
           name="demoVideoLink"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Demo Video</FormLabel>
               <FormControl>
-                <div className="w-full max-w-4xl mx-auto min-h-96 border border-dashed bg-white dark:bg-black border-neutral-200 dark:border-neutral-800 rounded-lg">
-                  <FileUpload onChange={handleVideoUpload} />
-                  {videoUploadProgress > 0 && (
-                    <Progress value={videoUploadProgress} className="mt-4" />
-                  )}
-                </div>
+                <FileUploadWrapper onFileUpload={handleGifUpload} />
               </FormControl>
               <FormDescription>Upload your demo video here.</FormDescription>
               <FormMessage />
@@ -290,12 +212,7 @@ export default function CreateProjectForm() {
             <FormItem>
               <FormLabel>Upload thumbnail</FormLabel>
               <FormControl>
-                <div className="w-full max-w-4xl mx-auto min-h-96 border border-dashed bg-white dark:bg-black border-neutral-200 dark:border-neutral-800 rounded-lg">
-                  <FileUpload onChange={handleFileUpload} />
-                  {uploadProgress > 0 && (
-                    <Progress value={uploadProgress} className="mt-4" />
-                  )}
-                </div>
+                <FileUploadWrapper onFileUpload={handleFileUpload} />
               </FormControl>
               <FormDescription>Upload your thumbnail here.</FormDescription>
               <FormMessage />

@@ -2,7 +2,7 @@
 
 import { db } from "@/lib/db";
 import { checkRole } from "@/utils/auth/roles";
-import { getBlogById } from "@/utils/queries/get-blog-by-id";
+import { getBlogById } from "@/utils/queries/protected/get-blog-by-id";
 import { BlogData } from "@/utils/types/globals";
 
 export const updateBlogAction = async (blogid: string, values: BlogData) => {

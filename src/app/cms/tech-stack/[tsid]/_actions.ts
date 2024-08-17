@@ -2,7 +2,7 @@
 
 import { db } from "@/lib/db";
 import { checkRole } from "@/utils/auth/roles";
-import { getTechStackById } from "@/utils/queries/get-tech-stack-by-id";
+import { getTechStackById } from "@/utils/queries/protected/get-tech-stack-by-id";
 import { TeckStack } from "@/utils/types/globals";
 import { revalidatePath } from "next/cache";
 

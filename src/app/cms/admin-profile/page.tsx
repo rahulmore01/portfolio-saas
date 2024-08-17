@@ -1,7 +1,7 @@
 import React from "react";
 
-const page = () => {
+const ProfilePage = () => {
   return <div>profile in cms</div>;
 };
 
-export default page;
+export default ProfilePage;

@@ -2,18 +2,7 @@
 import React from "react";
 import TechStackCard from "../_components/tech-stack-card";
 import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
-
-// Define a type for the valid tags including the new 'auth' tag
-type Tag = "frontend" | "backend" | "favourite" | "other" | "auth";
-
-// Define the structure of the tech stack item
-interface TechStackItem {
-  id: string;
-  isPublished: boolean;
-  techStackImg: string;
-  techStackName: string;
-  techStackTags: string[];
-}
+import { Tag, TechStackItem } from "@/utils/types/globals";
 
 export default function TechStackPage() {
   const { data: techStackData } = useGetAllTechStacks();

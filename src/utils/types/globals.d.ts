@@ -27,3 +27,15 @@ export interface TeckStack {
   techStackTags: string[];
   isPublished: boolean;
 }
+// Define a type for the valid tags including the new 'auth' tag
+export type Tag = "frontend" | "backend" | "favourite" | "other" | "auth";
+
+// Define the structure of the tech stack item
+
+export interface TechStackItem {
+  id: string;
+  isPublished: boolean;
+  techStackImg: string;
+  techStackName: string;
+  techStackTags: string[];
+}

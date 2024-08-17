@@ -5,12 +5,12 @@ import { Twitter, X } from "lucide-react";
 const navLinks = [
   {
     linkName: "Profile",
-    path: "/",
+    path: "/cms/profile",
   },
 
   {
     linkName: "Projects",
-    path: "/projects",
+    path: "/cms/projects",
   },
   {
     linkName: "blogs",
@@ -22,7 +22,7 @@ const navLinks = [
   },
   {
     linkName: "tech stack",
-    path: "/tech-stack",
+    path: "/cms/tech-stack",
   },
   {
     linkName: "about",

@@ -34,6 +34,7 @@ export default function ProjectCard({
   oldPrice?: number;
   newPrice?: number;
   isCompleted: boolean;
+  // publishingDate: string;
 }) {
   return (
     <Card>

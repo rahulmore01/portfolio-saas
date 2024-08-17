@@ -25,15 +25,16 @@ model Project {
   projectDesc    String
   tags           String[]
   publishingDate DateTime @db.Date
-
-  demoVideoLink String  @db.String
-  githubLink    String  @db.String
-  liveLink      String  @db.String
-  likes         Int
-  thumbnailLink String  @db.String
-  isCompleted   Boolean
-  isPublished   Boolean
-  isPaid        Boolean
+  demoVideoLink  String   @db.String
+  githubLink     String   @db.String
+  liveLink       String   @db.String
+  likes          Int
+  thumbnailLink  String   @db.String
+  isCompleted    Boolean
+  isPublished    Boolean
+  isPaid         Boolean
+  oldPrice       String
+  newPrice       String
 }
 
 model TechStack {

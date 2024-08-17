@@ -39,3 +39,20 @@ export interface TechStackItem {
   techStackName: string;
   techStackTags: string[];
 }
+
+export interface ProjectData {
+  projectName: string;
+  projectDesc: string;
+  tags: string[];
+  githubLink: string;
+  liveLink: string;
+  demoVideoLink: string;
+  likes: number;
+  thumbnailLink: string;
+  isPaid: boolean;
+  oldPrice: string;
+  newPrice: string;
+  isCompleted: boolean;
+  isPublished: boolean;
+  publishingDate: string;
+}

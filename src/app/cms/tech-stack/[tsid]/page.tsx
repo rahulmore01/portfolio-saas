@@ -1,4 +1,6 @@
-export default function EditTechStackForm({
+import UpdateTechStackForm from "./update-ts-form";
+
+export default function UpdateTechStackPage({
   params,
 }: {
   params: { tsid: string };
@@ -6,7 +8,7 @@ export default function EditTechStackForm({
   return (
     <div className="p-4">
       <h1>{params.tsid}</h1>
-      {/* <UpdateBlogForm blogid={params.blogid} /> */}
+      <UpdateTechStackForm tsid={params.tsid} />
     </div>
   );
 }

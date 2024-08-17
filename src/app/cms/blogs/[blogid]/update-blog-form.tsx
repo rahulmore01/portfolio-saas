@@ -84,7 +84,7 @@ export default function UpdateBlogForm({ blogid }: BlogFormProps) {
   }, [data, form]);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div>Loading... but fix this later please</div>;
   }
 
   const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {

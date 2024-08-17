@@ -20,3 +20,10 @@ export interface BlogData {
   publishingDate: string;
   isPublished: boolean;
 }
+
+export interface TeckStack {
+  techStackName: string;
+  techStackImg: string;
+  techStackTags: string[];
+  isPublished: boolean;
+}

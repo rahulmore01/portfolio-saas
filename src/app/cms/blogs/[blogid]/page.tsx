@@ -1,6 +1,6 @@
 import UpdateBlogForm from "./update-blog-form";
 
-export default function EditBlogForm({
+export default function UpdateBlogPage({
   params,
 }: {
   params: { blogid: string };

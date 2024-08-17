@@ -3,6 +3,7 @@ import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { IconUpload } from "@tabler/icons-react";
 import { useDropzone } from "react-dropzone";
+import Image from "next/image";
 
 const mainVariant = {
   initial: {
@@ -24,11 +25,13 @@ const secondaryVariant = {
     opacity: 1,
   },
 };
-
+// alreadyUploadedImg is only for all the update routes eg- update blog ,here we have to show preview of the img
 export const FileUpload = ({
   onChange,
+  alreadyUploadedImg,
 }: {
   onChange?: (files: File[]) => void;
+  alreadyUploadedImg?: string;
 }) => {
   const [files, setFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -70,12 +73,30 @@ export const FileUpload = ({
         </div>
         <div className="flex flex-col items-center justify-center">
           <p className="relative z-20 font-sans font-bold text-neutral-700 dark:text-neutral-300 text-base">
-            Upload file
+            {alreadyUploadedImg ? "Update file" : "Upload file"}
           </p>
           <p className="relative z-20 font-sans font-normal text-neutral-400 dark:text-neutral-400 text-base mt-2">
-            Drag or drop your files here or click to upload
+            {alreadyUploadedImg
+              ? "Drag or drop your files here or click to upload"
+              : "Drag or drop your files here or click to Update"}
           </p>
-          <div className="relative w-full mt-10 max-w-xl mx-auto">
+
+          {alreadyUploadedImg && (
+            <div className="w-full max-w-40 z-50 bg-background border rounded-sm p-3 mt-4">
+              <h4 className="text-[12px] text-opacity-80 text-neutral-700 dark:text-neutral-300 tracking-tight text-center leading-3 mb-2">
+                Uploaded File Preview
+              </h4>
+              <div className="w-full max-w-10 mx-auto ">
+                <Image
+                  width={100}
+                  height={100}
+                  src={`${alreadyUploadedImg}`}
+                  alt="preview img"
+                ></Image>
+              </div>
+            </div>
+          )}
+          <div className="relative w-full mt-6 max-w-xl mx-auto">
             {files.length > 0 &&
               files.map((file, idx) => (
                 <motion.div

@@ -47,7 +47,7 @@ export default function CreateBlogForm({ defaultValues }: BlogFormProps) {
       views: "",
       articleLink: "",
       publishingDate: "",
-      isPublished: false,
+      isPublished: true,
     },
   });
   const { toast } = useToast();

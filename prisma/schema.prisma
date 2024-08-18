@@ -101,7 +101,7 @@ model DeskSetup {
   isPublished   Boolean
 }
 
-model Apps {
+model App {
   id          String  @id @default(auto()) @map("_id") @db.ObjectId
   appName     String
   appDesc     String

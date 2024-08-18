@@ -49,3 +49,17 @@ export const adminProfileSchema = z.object({
     })
   ),
 });
+
+export const appSchema = z.object({
+  appName: z.string(),
+  appDesc: z.string(),
+  appImg: z.string().url("Invalid image URL"),
+  isPublished: z.boolean(),
+});
+
+// Define the schema for the DeskSetup model
+export const deskItemSchema = z.object({
+  accessoryName: z.string().min(1, "Accessory name is required"),
+  accessoryImg: z.string(),
+  isPublished: z.boolean(),
+});

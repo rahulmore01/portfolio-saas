@@ -125,7 +125,7 @@ export default function CreateAdminProfileForm({
       adminBio: "",
       adminLocation: "",
       adminImg: "",
-      adminStatus: false,
+      adminStatus: true,
       adminOccupation: "",
       adminResume: "",
       adminSocials: [
@@ -133,7 +133,7 @@ export default function CreateAdminProfileForm({
           socialHandleName: "",
           socialHandleImg: "",
           socialHandleLink: "",
-          isPublished: false,
+          isPublished: true,
         },
       ],
     },
@@ -202,7 +202,7 @@ export default function CreateAdminProfileForm({
       socialHandleName: "",
       socialHandleImg: "",
       socialHandleLink: "",
-      isPublished: false,
+      isPublished: true,
     });
   }, [append]);
 

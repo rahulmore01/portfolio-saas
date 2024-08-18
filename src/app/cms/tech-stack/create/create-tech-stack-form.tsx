@@ -48,7 +48,7 @@ export default function CreateTechStackForm({
       techStackName: "",
       techStackImg: "",
       techStackTags: [],
-      isPublished: false,
+      isPublished: true,
     },
   });
 
@@ -56,7 +56,6 @@ export default function CreateTechStackForm({
   const router = useRouter();
   const [tags, setTags] = useState<string[]>([]);
   const [inputValue, setInputValue] = useState<string>("");
-  const [uploadProgress, setUploadProgress] = useState<number>(0); // State to manage upload progress
 
   const handleFileUpload = useCallback(
     (index: number, fileUrl: string) => {

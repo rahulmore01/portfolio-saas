@@ -57,7 +57,7 @@ export default function UpdateBlogForm({ blogid }: BlogFormProps) {
       views: "",
       articleLink: "",
       publishingDate: "",
-      isPublished: false,
+      isPublished: true,
     },
   });
 

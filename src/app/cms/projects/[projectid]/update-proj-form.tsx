@@ -45,11 +45,11 @@ export default function UpdateProjectForm({
       demoVideoLink: "",
       likes: 0,
       thumbnailLink: "",
-      isPaid: false,
+      isPaid: true,
       oldPrice: "",
       newPrice: "",
-      isCompleted: false,
-      isPublished: false,
+      isCompleted: true,
+      isPublished: true,
       publishingDate: "",
     },
   });
@@ -90,10 +90,6 @@ export default function UpdateProjectForm({
       setTags(data.tags || []);
     }
   }, [data, form]);
-
-  if (isLoading) {
-    return <div>Loading... but fix this later please</div>;
-  }
 
   const handleFileUpload = useCallback(
     (index: number, fileUrl: string) => {
@@ -136,7 +132,9 @@ export default function UpdateProjectForm({
   const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
   };
-
+  if (isLoading) {
+    return <div>Loading... but fix this later please</div>;
+  }
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">

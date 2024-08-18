@@ -31,6 +31,11 @@ type TechStackFormProps = {
 };
 
 export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
+  const { toast } = useToast();
+  const router = useRouter();
+  const [tags, setTags] = useState<string[]>([]);
+  const [inputValue, setInputValue] = useState<string>("");
+
   const form = useForm<z.infer<typeof techStackSchema>>({
     resolver: zodResolver(techStackSchema),
     defaultValues: {
@@ -41,17 +46,11 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
     },
   });
 
-  const { toast } = useToast();
-  const router = useRouter();
-  const [tags, setTags] = useState<string[]>([]);
-  const [inputValue, setInputValue] = useState<string>("");
-
   const { data, isLoading } = useQuery({
     queryKey: ["get-tech-stack", tsid],
     queryFn: () => techStackByIdAction(tsid),
   });
 
-  // Update form values when data is fetched
   useEffect(() => {
     if (data) {
       form.reset({
@@ -65,44 +64,50 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
     }
   }, [data, form]);
 
-  if (isLoading) {
-    return <div>Loading... but fix this later please</div>;
-  }
-
   const handleFileUpload = useCallback(
     (index: number, fileUrl: string) => {
-      form.setValue("techStackImg", fileUrl || ""); // Ensure techStackImg is always a string
+      form.setValue("techStackImg", fileUrl || "");
     },
     [form]
   );
 
-  async function onSubmit(values: z.infer<typeof techStackSchema>) {
-    try {
-      const response = await updateTechStackAction(tsid, {
-        ...values,
-        techStackImg: values.techStackImg || "", // Ensure techStackImg is always a string
-      });
-
-      if (!response) {
-        toast({
-          title: "🚨 Tech Stack update failed",
+  const onSubmit = useCallback(
+    async (values: z.infer<typeof techStackSchema>) => {
+      try {
+        const response = await updateTechStackAction(tsid, {
+          ...values,
+          techStackImg: values.techStackImg || "",
         });
-        return;
+
+        if (!response) {
+          toast({
+            title: "🚨 Tech Stack update failed",
+          });
+          return;
+        }
+
+        toast({
+          title: "✅ Tech Stack updated successfully!",
+        });
+        router.push("/cms/tech-stack");
+      } catch (error) {
+        form.reset();
+        console.error("Error updating tech stack:", error);
       }
+    },
+    [tsid, toast, router, form]
+  );
 
-      toast({
-        title: "✅ Tech Stack updated successfully!",
-      });
-      router.push("/cms/tech-stack");
-    } catch (error) {
-      form.reset();
-      console.error("Error updating tech stack:", error);
-    }
+  const handleTagInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setInputValue(e.target.value);
+    },
+    []
+  );
+
+  if (isLoading) {
+    return <div>Loading... but fix this later please</div>;
   }
-
-  const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValue(e.target.value);
-  };
 
   return (
     <Form {...form}>

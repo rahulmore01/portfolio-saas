@@ -7,7 +7,6 @@ import ProjectCard from "../_components/project-card";
 
 export default function ProjectPage() {
   const { data: projectsData } = useGetAllProjects();
-  console.log("🚀 ~ ProjectPage ~ projectsData:", projectsData);
 
   return (
     <div className="w-full">

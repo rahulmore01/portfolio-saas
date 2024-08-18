@@ -44,7 +44,7 @@ export default function CreateProjectForm() {
       oldPrice: "0",
       newPrice: "0",
       isCompleted: false,
-      isPublished: true,
+      isPublished: false,
       publishingDate: new Date().toISOString().split("T")[0],
     },
   });
@@ -288,6 +288,26 @@ export default function CreateProjectForm() {
                 <FormLabel>Project Completed</FormLabel>
                 <FormDescription>
                   Check if the project is completed.
+                </FormDescription>
+              </div>
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="isPublished"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              </FormControl>
+              <div className="space-y-1 leading-none">
+                <FormLabel>Project Published</FormLabel>
+                <FormDescription>
+                  Check if the project is published.
                 </FormDescription>
               </div>
             </FormItem>

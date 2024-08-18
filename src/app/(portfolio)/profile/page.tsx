@@ -10,55 +10,20 @@ import {
 } from "../_components/projects-grid";
 import { useGetAllBlogs } from "@/hooks/useGetAllBlogs";
 import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
-
-const completedProjectsData = [
-  {
-    projectName: "Portfolio Website",
-    projectDesc:
-      "A personal portfolio website to showcase my projects and skills.",
-    tags: ["Next.js", "Tailwind CSS", "React", "JavaScript"],
-    createdAt: "2024-07-15",
-    demoVideoLink: "https://www.youtube.com/watch?v=portfolio_demo",
-    githubLink: "https://github.com/username/portfolio-website",
-    liveLink: "https://portfolio-username.vercel.app/",
-    likes: 150,
-    thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link,
-    isCompleted: true,
-  },
-  {
-    projectName: "Task Manager App",
-    projectDesc:
-      "A task management app with features like task creation, deadlines, and priority setting.",
-    tags: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-    createdAt: "2024-06-20",
-    demoVideoLink: "https://www.youtube.com/watch?v=task_manager_demo",
-    githubLink: "https://github.com/username/task-manager-app",
-    liveLink: "https://taskmanager-username.vercel.app/",
-    likes: 230,
-    thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
-    isCompleted: true,
-  },
-];
-
-const currentProjectsData = [
-  {
-    projectName: "Portfolio Website",
-    projectDesc:
-      "A personal portfolio website to showcase my projects and skills.",
-    tags: ["Next.js", "Tailwind CSS", "React", "JavaScript"],
-    createdAt: "2024-07-15",
-    demoVideoLink: "https://www.youtube.com/watch?v=portfolio_demo",
-    githubLink: "https://github.com/username/portfolio-website",
-    liveLink: "https://portfolio-username.vercel.app/",
-    likes: 150,
-    thumbnailLink: "https://via.placeholder.com/150", // Thumbnail link
-    isCompleted: true,
-  },
-];
+import { useGetAllProjects } from "@/hooks/useGetAllProjects";
 
 export default function Profile() {
+  const { data: projectsData } = useGetAllProjects();
   const { data: blogsData } = useGetAllBlogs();
   const { data: techStackData } = useGetAllTechStacks();
+
+  // Filter projects into current and completed based on `isCompleted`
+  const currentProjectsData =
+    projectsData?.filter((project) => !project.isCompleted) || [];
+  console.log("🚀 ~ Profile ~ currentProjectsData:", projectsData);
+
+  const completedProjectsData =
+    projectsData?.filter((project) => project.isCompleted) || [];
 
   const firstTwoBlogsData = blogsData ? blogsData.slice(0, 2) : [];
 
@@ -77,18 +42,32 @@ export default function Profile() {
       </div>
 
       <div className="flex flex-col my-8">
+        <h2 className="text-xl font-semibold">Current Projects</h2>
         <div className="grid grid-cols-2 gap-4 mt-4">
-          <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
+          {currentProjectsData.length ? (
+            <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              No current projects found.
+            </p>
+          )}
         </div>
       </div>
 
       <div className="flex flex-col mb-8">
         <div className="grid grid-cols-2 gap-4 mt-4">
-          <CompletedProjectsGrid
-            completedProjectsData={completedProjectsData}
-          />
+          {completedProjectsData.length ? (
+            <CompletedProjectsGrid
+              completedProjectsData={completedProjectsData}
+            />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              No completed projects found.
+            </p>
+          )}
         </div>
       </div>
+
       <div className="flex flex-col items-center text-center">
         {!blogsData?.length ? (
           <>
@@ -103,6 +82,7 @@ export default function Profile() {
           <BlogsGrid blogsData={firstTwoBlogsData} />
         )}
       </div>
+
       <div className="p-6 bg-gray-100 rounded-lg shadow-md">
         <header className="mb-6">
           <h2 className="text-2xl font-bold">Favourite Stack</h2>
@@ -124,9 +104,11 @@ export default function Profile() {
           )}
         </div>
       </div>
+
       <div>
         <Recommendations />
       </div>
+
       <div>
         <CTA />
       </div>

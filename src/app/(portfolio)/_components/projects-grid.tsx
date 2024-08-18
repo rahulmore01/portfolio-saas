@@ -1,20 +1,22 @@
 import ProjectCard from "./project-card";
 
 interface ProjectData {
+  id: string;
   projectName: string;
   projectDesc: string;
   tags: string[];
-  createdAt: string;
-  demoVideoLink: string;
   githubLink: string;
   liveLink: string;
+  demoVideoLink: string;
   likes: number;
   thumbnailLink: string;
-  paid?: boolean; // Add the `?` if these fields are optional
-  oldPrice?: number;
-  newPrice?: number;
+  isPaid: boolean;
+  oldPrice: string;
+  newPrice: string;
   isCompleted: boolean;
+  publishingDate: Date;
 }
+
 export function CompletedProjectsGrid({
   completedProjectsData,
 }: {
@@ -29,9 +31,10 @@ export function CompletedProjectsGrid({
         </h6>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        {completedProjectsData.map((project, index) => (
+        {completedProjectsData.map((project) => (
           <ProjectCard
-            key={index}
+            key={project.id}
+            id={project.id}
             projectName={project.projectName}
             projectDesc={project.projectDesc}
             tags={project.tags}
@@ -40,10 +43,11 @@ export function CompletedProjectsGrid({
             demoVideoLink={project.demoVideoLink}
             likes={project.likes}
             thumbnailLink={project.thumbnailLink}
-            paid={project.paid}
+            isPaid={project.isPaid}
             oldPrice={project.oldPrice}
             newPrice={project.newPrice}
             isCompleted={project.isCompleted}
+            publishingDate={project.publishingDate}
           />
         ))}
       </div>
@@ -59,15 +63,16 @@ export function CurrentProjectsGrid({
   return (
     <div className="flex flex-col">
       <div className="my-10">
-        <h2 className="text-xl font-semibold">Completed Projects</h2>
+        <h2 className="text-xl font-semibold">Current Projects</h2>
         <h6 className="text-sm text-gray-600">
           Subtitle goes here one line, Lorem ipsum dolor sit amet.
         </h6>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        {currentProjectsData.map((project, index) => (
+        {currentProjectsData.map((project) => (
           <ProjectCard
-            key={index}
+            key={project.id}
+            id={project.id}
             projectName={project.projectName}
             projectDesc={project.projectDesc}
             tags={project.tags}
@@ -76,17 +81,18 @@ export function CurrentProjectsGrid({
             demoVideoLink={project.demoVideoLink}
             likes={project.likes}
             thumbnailLink={project.thumbnailLink}
-            paid={project.paid}
+            isPaid={project.isPaid}
             oldPrice={project.oldPrice}
             newPrice={project.newPrice}
             isCompleted={project.isCompleted}
+            publishingDate={project.publishingDate}
           />
         ))}
       </div>
     </div>
   );
 }
-// paid project for sell in shop
+
 export function PremiumProjectsGrid({
   premiumProjectsData,
 }: {
@@ -95,15 +101,16 @@ export function PremiumProjectsGrid({
   return (
     <div className="flex flex-col">
       <div className="my-10">
-        <h2 className="text-xl font-semibold">Buy a project</h2>
+        <h2 className="text-xl font-semibold">Buy a Project</h2>
         <h6 className="text-sm text-gray-600">
           Subtitle goes here one line, Lorem ipsum dolor sit amet.
         </h6>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        {premiumProjectsData.map((project, index) => (
+        {premiumProjectsData.map((project) => (
           <ProjectCard
-            key={index}
+            key={project.id}
+            id={project.id}
             projectName={project.projectName}
             projectDesc={project.projectDesc}
             tags={project.tags}
@@ -112,10 +119,11 @@ export function PremiumProjectsGrid({
             demoVideoLink={project.demoVideoLink}
             likes={project.likes}
             thumbnailLink={project.thumbnailLink}
-            paid={project.paid}
+            isPaid={project.isPaid}
             oldPrice={project.oldPrice}
             newPrice={project.newPrice}
             isCompleted={project.isCompleted}
+            publishingDate={project.publishingDate}
           />
         ))}
       </div>

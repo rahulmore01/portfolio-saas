@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/components/ui/use-toast";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { handleRemoveTag } from "@/utils/functions/cms/handle-remove-tag";
 import TagBadge from "../../_components/tag-badge";
 import { FileUpload } from "@/components/ui/file-upload";
@@ -24,6 +24,7 @@ import { useUploadThing } from "@/lib/uploadthing";
 import { Progress } from "@/components/ui/progress"; // Import Progress component
 import { handleKeyDown } from "@/utils/functions/cms/handle-key-down";
 import { createTechStackAction } from "./_actions";
+import FileUploadWrapper from "../../_components/file-upload-wrapper";
 
 const techStackSchema = z.object({
   techStackName: z.string().min(1, "Technology name is required"),
@@ -57,37 +58,12 @@ export default function CreateTechStackForm({
   const [inputValue, setInputValue] = useState<string>("");
   const [uploadProgress, setUploadProgress] = useState<number>(0); // State to manage upload progress
 
-  const { startUpload } = useUploadThing("imageUploader", {
-    onClientUploadComplete: (data) => {
-      if (data && data.length > 0) {
-        console.log("🚀 ~ data:", data);
-        const uploadedFileUrl = data[0].url;
-        console.log("🚀 ~ uploadedFileUrl:", uploadedFileUrl);
-
-        form.setValue("techStackImg", uploadedFileUrl);
-        toast({
-          title: "✅ Image uploaded successfully!",
-        });
-        setUploadProgress(0);
-      }
+  const handleFileUpload = useCallback(
+    (index: number, fileUrl: string) => {
+      form.setValue("techStackImg", fileUrl || ""); // Ensure techStackImg is always a string
     },
-    onUploadProgress: (progress) => {
-      setUploadProgress(progress * 100); // Update progress bar
-    },
-  });
-
-  const handleFileUpload = async (files: File[]) => {
-    try {
-      await startUpload(files);
-    } catch (error) {
-      toast({
-        title: "🚨 Img upload failed",
-        description: "Please try again later.",
-        variant: "destructive",
-      });
-      setUploadProgress(0); // Reset progress on failure
-    }
-  };
+    [form]
+  );
 
   async function onSubmit(values: z.infer<typeof techStackSchema>) {
     console.log("🚀 ~ onSubmit ~ values:", values);
@@ -140,12 +116,20 @@ export default function CreateTechStackForm({
           )}
         />
 
-        <div className="w-full max-w-4xl mx-auto min-h-96 border border-dashed bg-white dark:bg-black border-neutral-200 dark:border-neutral-800 rounded-lg">
-          <FileUpload onChange={handleFileUpload} />
-          {uploadProgress > 0 && (
-            <Progress value={uploadProgress} className="mt-4" />
+        <FormField
+          control={form.control}
+          name="techStackImg"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Upload thumbnail</FormLabel>
+              <FormControl>
+                <FileUploadWrapper onFileUpload={handleFileUpload} />
+              </FormControl>
+              <FormDescription>Upload your thumbnail here.</FormDescription>
+              <FormMessage />
+            </FormItem>
           )}
-        </div>
+        />
 
         <div>
           <FormField

@@ -13,8 +13,8 @@ export default function CMSLayout({ children }: { children: React.ReactNode }) {
           </p>
         }
       >
-        <div className="w-full flex  justify-center text-black">
-          <main className="flex w-full h-screen max-w-[1400px]">
+        <div className="w-full h-screen  flex  justify-center text-black">
+          <main className="flex w-full h-full max-w-[1400px]">
             <CMSSidebar />
             <section className="overflow-y-auto px-8 w-full">
               {children}

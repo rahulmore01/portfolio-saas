@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/components/ui/use-toast";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { handleRemoveTag } from "@/utils/functions/cms/handle-remove-tag";
 import TagBadge from "../../_components/tag-badge";
 import { handleKeyDown } from "@/utils/functions/cms/handle-key-down";
@@ -53,7 +53,6 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
 
   // Update form values when data is fetched
   useEffect(() => {
-    console.log("🚀 ~ UpdateTechStackForm ~ data:", data?.techStackImg);
     if (data) {
       form.reset({
         techStackName: data.techStackName || "",
@@ -70,10 +69,12 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
     return <div>Loading... but fix this later please</div>;
   }
 
-  const handleFileUpload = (fileUrl: string) => {
-    console.log("🚀 ~ handleFileUpload ~ fileUrl:", fileUrl);
-    form.setValue("techStackImg", fileUrl || ""); // Ensure techStackImg is always a string
-  };
+  const handleFileUpload = useCallback(
+    (index: number, fileUrl: string) => {
+      form.setValue("techStackImg", fileUrl || ""); // Ensure techStackImg is always a string
+    },
+    [form]
+  );
 
   async function onSubmit(values: z.infer<typeof techStackSchema>) {
     try {
@@ -122,9 +123,22 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
             </FormItem>
           )}
         />
-        <FileUploadWrapper
-          onFileUpload={handleFileUpload}
-          alreadyUploadedImg={`${data?.techStackImg}`}
+        <FormField
+          control={form.control}
+          name="techStackImg"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Upload thumbnail</FormLabel>
+              <FormControl>
+                <FileUploadWrapper
+                  onFileUpload={handleFileUpload}
+                  alreadyUploadedImg={`${data?.techStackImg}`}
+                />
+              </FormControl>
+              <FormDescription>Upload your thumbnail here.</FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
         />
 
         <FormField

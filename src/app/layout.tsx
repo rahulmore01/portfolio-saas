@@ -28,7 +28,7 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable}`}>
-          <section className="overflow-y-auto px-8 w-full">
+          <section className="overflow-y-auto w-full">
             <Provider>{children}</Provider>
             <Toaster />
           </section>

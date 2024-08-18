@@ -31,3 +31,21 @@ export const projectSchema = z.object({
   isPublished: z.boolean(),
   publishingDate: z.string(),
 });
+
+export const adminProfileSchema = z.object({
+  adminName: z.string().min(1, "Admin name is required"),
+  adminBio: z.string().min(1, "Admin bio is required"),
+  adminLocation: z.string().min(1, "Admin location is required"),
+  adminImg: z.string().optional(),
+  adminStatus: z.boolean(),
+  adminOccupation: z.string().min(1, "Admin occupation is required"),
+  adminResume: z.string(),
+  adminSocials: z.array(
+    z.object({
+      socialHandleName: z.string().min(1, "Social handle name is required"),
+      socialHandleImg: z.string(),
+      socialHandleLink: z.string().url("Invalid URL").min(1, "URL is required"),
+      isPublished: z.boolean(),
+    })
+  ),
+});

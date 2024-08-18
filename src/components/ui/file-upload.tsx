@@ -5,6 +5,7 @@ import { IconUpload } from "@tabler/icons-react";
 import { useDropzone } from "react-dropzone";
 import Image from "next/image";
 import VideoPlayer from "../common/video-player";
+import { FileText } from "lucide-react";
 
 const mainVariant = {
   initial: {
@@ -29,13 +30,16 @@ const secondaryVariant = {
 
 export const FileUpload = ({
   onChange,
+  //props for img preview which are comming from db
   alreadyUploadedImg,
   alreadyUploadedGif,
+  alreadyUploadedPDF,
 }: // alreadyUploadedVideo,
 {
   onChange?: (files: File[]) => void;
   alreadyUploadedImg?: string;
   alreadyUploadedGif?: string;
+  alreadyUploadedPDF?: string;
   // alreadyUploadedVideo?: string;
 }) => {
   const [files, setFiles] = useState<File[]>([]);
@@ -78,13 +82,13 @@ export const FileUpload = ({
         </div>
         <div className="flex flex-col items-center justify-center">
           <p className="relative z-20 font-sans font-bold text-neutral-700 dark:text-neutral-300 text-base">
-            {alreadyUploadedImg || alreadyUploadedGif
+            {alreadyUploadedImg || alreadyUploadedGif || alreadyUploadedPDF
               ? // {alreadyUploadedImg || alreadyUploadedVideo
                 "Update file"
               : "Upload file"}
           </p>
           <p className="relative z-20 font-sans font-normal text-neutral-400 dark:text-neutral-400 text-base mt-2">
-            {alreadyUploadedImg || alreadyUploadedGif
+            {alreadyUploadedImg || alreadyUploadedGif || alreadyUploadedPDF
               ? // {alreadyUploadedImg || alreadyUploadedVideo
                 "Drag or drop your files here or click to upload"
               : "Drag or drop your files here or click to Update"}
@@ -120,6 +124,17 @@ export const FileUpload = ({
                   alt="preview img"
                   className="h-full w-full object-cover"
                 />
+              </div>
+            </div>
+          )}
+          {alreadyUploadedPDF && (
+            <div className="w-full max-w-40 z-50 bg-background border rounded-sm p-3 mt-4">
+              <h4 className="text-[12px] text-opacity-80 text-neutral-700 dark:text-neutral-300 tracking-tight text-center leading-3 mb-2">
+                Uploaded Image Preview
+              </h4>
+              <div className="w-full max-w-10 h-10 mx-auto">
+                {/* we cant preview pdf like imges simply and we dont need that too as we are downloading the pdf on client side portfolio */}
+                <FileText />
               </div>
             </div>
           )}

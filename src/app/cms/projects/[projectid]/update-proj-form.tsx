@@ -18,7 +18,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { handleRemoveTag } from "@/utils/functions/cms/handle-remove-tag";
 import TagBadge from "../../_components/tag-badge";
 import { handleKeyDown } from "@/utils/functions/cms/handle-key-down";
@@ -95,21 +95,19 @@ export default function UpdateProjectForm({
     return <div>Loading... but fix this later please</div>;
   }
 
-  const handleFileUpload = (fileUrl: string) => {
-    console.log("🚀 ~ handleimageUpload ~ fileUrl:", fileUrl);
-
-    form.setValue("thumbnailLink", fileUrl || "");
-  };
-  const handleGifUpload = (fileUrl: string) => {
-    //   we are using demovideolink, because its a string so doesnt matter to change name, other wise we will have to change schema and add a field called demogiflink
-    console.log("🚀 ~ handleGifUpload ~ fileUrl:", fileUrl);
-
-    form.setValue("demoVideoLink", fileUrl || "");
-  };
-
-  //   const handleVideoUpload = (fileUrl: string) => {
-  //     form.setValue("demoVideoLink", fileUrl || "");
-  //   };
+  const handleFileUpload = useCallback(
+    (index: number, fileUrl: string) => {
+      form.setValue("thumbnailLink", fileUrl || "");
+    },
+    [form]
+  );
+  const handleGifUpload = useCallback(
+    (index: number, fileUrl: string) => {
+      //   we are using demovideolink, because its a string so doesnt matter to change name, other wise we will have to change schema and add a field called demogiflink
+      form.setValue("demoVideoLink", fileUrl || "");
+    },
+    [form]
+  );
 
   async function onSubmit(values: z.infer<typeof projectSchema>) {
     try {

@@ -34,19 +34,3 @@ export const createProjectAction = async (values: ProjectData) => {
     throw new Error("Failed to create project: " + error.message);
   }
 };
-
-// export const getProjectByIdAction = async (projectId: string) => {
-//   try {
-//     const projectData = await db.project.findUnique({
-//       where: { id: projectId },
-//     });
-
-//     if (!projectData) {
-//       throw new Error("Project not found");
-//     }
-
-//     return projectData;
-//   } catch (error: any) {
-//     throw new Error("Failed to fetch project: " + error.message);
-//   }
-// };

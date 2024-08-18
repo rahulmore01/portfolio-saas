@@ -27,6 +27,17 @@ export const ourFileRouter = {
       // console.log("Upload complete for userId:", metadata);
       console.log("upload complete --> gif url:", file.url);
     }),
+  // for pdf uploads
+  pdfUploader: f({ pdf: { maxFileSize: "4MB" } })
+    .middleware(async ({ req }) => {
+      const user = checkRole("admin");
+      if (!user) throw new UploadThingError("Unauthorized");
+      return {};
+    })
+    .onUploadComplete(async ({ file }) => {
+      // console.log("Upload complete for userId:", metadata);
+      console.log("upload complete --> pdf url:", file.url);
+    }),
   // // for video uploads
   // videoUploader: f({ video: { maxFileSize: "32MB" } })
   //   .middleware(async ({ req }) => {

@@ -6,9 +6,12 @@ import { useToast } from "@/components/ui/use-toast";
 import { useUploadThing } from "@/lib/uploadthing";
 
 type FileUploadWrapperProps = {
-  onFileUpload: (fileUrl: string) => void; // Callback to handle the uploaded file URL
+  // Callback to handle the uploaded file URL with index
+  onFileUpload: (index: number, fileUrl: string) => void;
+  // Props to see the preview of images coming through DB link
   alreadyUploadedImg?: string;
   alreadyUploadedGif?: string;
+  alreadyUploadedPDF?: string;
   // alreadyUploadedVideo?: string;
 };
 
@@ -16,8 +19,8 @@ export default function FileUploadWrapper({
   onFileUpload,
   alreadyUploadedImg,
   alreadyUploadedGif,
-}: // alreadyUploadedVideo,
-FileUploadWrapperProps) {
+  alreadyUploadedPDF,
+}: FileUploadWrapperProps) {
   const [uploadProgress, setUploadProgress] = useState<number>(0);
   const { toast } = useToast();
 
@@ -26,7 +29,7 @@ FileUploadWrapperProps) {
     onClientUploadComplete: (data) => {
       if (data && data.length > 0) {
         const uploadedFileUrl = data[0].url;
-        onFileUpload(uploadedFileUrl);
+        onFileUpload(0, uploadedFileUrl); // Replace 0 with actual index
         toast({
           title: "✅ Image uploaded successfully!",
         });
@@ -43,7 +46,7 @@ FileUploadWrapperProps) {
     onClientUploadComplete: (data) => {
       if (data && data.length > 0) {
         const uploadedFileUrl = data[0].url;
-        onFileUpload(uploadedFileUrl);
+        onFileUpload(0, uploadedFileUrl); // Replace 0 with actual index
         toast({
           title: "✅ GIF uploaded successfully!",
         });
@@ -55,10 +58,26 @@ FileUploadWrapperProps) {
     },
   });
 
+  // PDF uploader setup
+  const { startUpload: startPDFUpload } = useUploadThing("pdfUploader", {
+    onClientUploadComplete: (data) => {
+      if (data && data.length > 0) {
+        const uploadedFileUrl = data[0].url;
+        onFileUpload(0, uploadedFileUrl); // Replace 0 with actual index
+        toast({
+          title: "✅ PDF uploaded successfully!",
+        });
+        setUploadProgress(0);
+      }
+    },
+    onUploadProgress: (progress) => {
+      setUploadProgress(progress * 100);
+    },
+  });
+
   const handleFileUpload = async (files: File[]) => {
     try {
-      console.log("1 🚀 ~ handleFileUpload ~ files:", files);
-
+      console.log("🚀 ~ handleFileUpload ~ files:", files);
       for (const file of files) {
         const fileType = file.type;
 
@@ -68,6 +87,8 @@ FileUploadWrapperProps) {
           } else {
             await startImageUpload([file]);
           }
+        } else if (fileType === "application/pdf") {
+          await startPDFUpload([file]);
         } else {
           toast({
             title: "🚨 Unsupported file type",
@@ -94,6 +115,7 @@ FileUploadWrapperProps) {
         onChange={handleFileUpload}
         alreadyUploadedImg={alreadyUploadedImg}
         alreadyUploadedGif={alreadyUploadedGif}
+        alreadyUploadedPDF={alreadyUploadedPDF}
         // alreadyUploadedVideo={alreadyUploadedVideo}
       />
       {uploadProgress > 0 && (

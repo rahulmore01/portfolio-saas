@@ -56,3 +56,22 @@ export interface ProjectData {
   isPublished: boolean;
   publishingDate: string;
 }
+export type AdminProfile = {
+  id?: string;
+  adminName: string;
+  adminBio: string;
+  adminLocation: string;
+  adminImg?: string;
+  adminStatus: boolean;
+  adminOccupation: string;
+  adminResume: string;
+  adminSocials?: AdminSocials[];
+};
+export type AdminSocials = {
+  id?: string;
+  socialHandleName: string;
+  socialHandleImg: string;
+  isPublished: boolean;
+  socialHandleLink: string;
+  adminProfileId?: string;
+};

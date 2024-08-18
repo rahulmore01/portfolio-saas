@@ -17,7 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { handleRemoveTag } from "@/utils/functions/cms/handle-remove-tag";
 import TagBadge from "../../_components/tag-badge";
 import { FileUpload } from "@/components/ui/file-upload";
@@ -55,12 +55,19 @@ export default function CreateProjectForm() {
   const [inputValue, setInputValue] = useState<string>("");
 
   // to save file to db, setting the file urls to form values
-  const handleFileUpload = (fileUrl: string) => {
-    form.setValue("thumbnailLink", fileUrl || "");
-  };
-  const handleGifUpload = (fileUrl: string) => {
-    form.setValue("demoVideoLink", fileUrl || "");
-  };
+  const handleFileUpload = useCallback(
+    (index: number, fileUrl: string) => {
+      form.setValue("thumbnailLink", fileUrl || "");
+    },
+    [form]
+  );
+  const handleGifUpload = useCallback(
+    (index: number, fileUrl: string) => {
+      //   we are using demovideolink, because its a string so doesnt matter to change name, other wise we will have to change schema and add a field called demogiflink
+      form.setValue("demoVideoLink", fileUrl || "");
+    },
+    [form]
+  );
 
   async function onSubmit(values: z.infer<typeof projectSchema>) {
     console.log("🚀 ~ onSubmit ~ values:", values);

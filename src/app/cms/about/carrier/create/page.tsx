@@ -1,5 +1,10 @@
 import React from "react";
+import CreateCarrierForm from "./create-carrier-form";
 
-export default function page() {
-  return <div>page</div>;
+export default function CreateCarrier() {
+  return (
+    <div>
+      <CreateCarrierForm />
+    </div>
+  );
 }

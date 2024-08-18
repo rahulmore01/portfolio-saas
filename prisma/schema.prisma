@@ -77,14 +77,13 @@ model ProfessionalCareer {
 }
 
 model Education {
-  id             String  @id @default(auto()) @map("_id") @db.ObjectId
-  universityLogo String  @db.String
-  qualification  String
-  collegeName    String
-  duration       String
-  gpa            String
-  achievement    String
-  isPublished    Boolean
+  id            String  @id @default(auto()) @map("_id") @db.ObjectId
+  qualification String
+  collegeName   String
+  duration      String
+  gpa           String
+  achievement   String
+  isPublished   Boolean
 }
 
 model Quality {

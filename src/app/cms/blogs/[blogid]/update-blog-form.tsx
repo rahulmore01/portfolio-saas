@@ -83,10 +83,6 @@ export default function UpdateBlogForm({ blogid }: BlogFormProps) {
     }
   }, [data, form]);
 
-  if (isLoading) {
-    return <div>Loading... but fix this later please</div>;
-  }
-
   const handleTagInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInputValue(e.target.value);
   };
@@ -122,7 +118,9 @@ export default function UpdateBlogForm({ blogid }: BlogFormProps) {
       toast({ title: " ❌ Failed to update blog.", variant: "destructive" });
     }
   }
-
+  if (isLoading) {
+    return <div>Loading... but fix this later please</div>;
+  }
   return (
     <>
       <h1 className="text-red-400">Blog ID: {blogid}</h1>

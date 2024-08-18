@@ -63,3 +63,26 @@ export const deskItemSchema = z.object({
   accessoryImg: z.string(),
   isPublished: z.boolean(),
 });
+
+export const careerSchema = z.object({
+  orgName: z.string().min(1, "Organization Name is required"),
+  positionInOrg: z.string().min(1, "Position in Organization is required"),
+  duration: z.string().min(1, "Duration is required"),
+  workLocation: z.string().min(1, "Work Location is required"),
+  isPublished: z.boolean(),
+});
+
+export const educationSchema = z.object({
+  qualification: z.string().min(1, "Qualification is required"),
+  collegeName: z.string().min(1, "College Name is required"),
+  duration: z.string().min(1, "Duration is required"),
+  gpa: z.string().min(1, "GPA is required"),
+  achievement: z.string(),
+  isPublished: z.boolean(),
+});
+
+export const qualitySchema = z.object({
+  qualityName: z.string().min(1, "Quality Name is required"),
+  qualityDesc: z.string().min(1, "Quality Description is required"),
+  isPublished: z.boolean(),
+});

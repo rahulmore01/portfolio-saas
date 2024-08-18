@@ -1,5 +1,5 @@
 import React from "react";
 
-export default function Qualities() {
+export default function Quality() {
   return <div>Qualities</div>;
 }

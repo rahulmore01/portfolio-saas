@@ -31,7 +31,6 @@ export const updateBlogAction = async (blogid: string, values: BlogData) => {
 };
 
 export const blogByIdAction = async (blogid: string) => {
-  // we are reusing the action here instead of rewriting
   const blogData = await getBlogById(blogid);
   return blogData;
 };

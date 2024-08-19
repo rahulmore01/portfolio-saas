@@ -18,6 +18,8 @@ server action is a function, server comp is function with jsx
 
 5- u can call server action in client comp. making onSubmit/onClick function as async.
 
+6- "if action is not working", not getting hit try adding server side type checking, and first check client side type checking using zod
+
 <!-- ------------------------------------------------------------------------------------- -->
 
 while making a server action call in client compo.

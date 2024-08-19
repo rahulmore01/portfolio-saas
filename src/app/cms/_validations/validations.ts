@@ -86,3 +86,39 @@ export const qualitySchema = z.object({
   qualityDesc: z.string().min(1, "Quality Description is required"),
   isPublished: z.boolean(),
 });
+
+const resourceLinkSchema = z.object({
+  id: z.string(),
+  resourceName: z.string().nonempty("Resource Name is required"),
+  resourceLink: z
+    .string()
+    .nonempty("Resource Link is required")
+    .url("Invalid URL"),
+});
+
+export const createResourceSchema = z.object({
+  tagName: z.string().nonempty("Tag Name is required"),
+  tagImg: z.string().nonempty("Tag Image URL is required").url("Invalid URL"),
+  resourceLinks: z
+    .array(resourceLinkSchema)
+    .min(1, "At least one resource link is required"),
+});
+// createResourceSchema = updateResourceSchema, both are same
+
+export const updateResourceSchema = z.object({
+  tagName: z.string().nonempty("Tag Name is required"),
+  tagImg: z.string().nonempty("Tag Image URL is required"),
+  resourceLinks: z.array(resourceLinkSchema),
+});
+
+export const blogSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  description: z.string().min(1, "Description is required"),
+  tags: z
+    .array(z.string().min(1, "Tag is required"))
+    .min(1, "At least one tag is required"),
+  views: z.string().min(1, "Views are required"),
+  articleLink: z.string().url("Please enter a valid URL"),
+  publishingDate: z.string().transform((date) => `${date}T00:00:00Z`),
+  isPublished: z.boolean(),
+});

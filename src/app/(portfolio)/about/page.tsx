@@ -1,196 +1,111 @@
 "use client";
-
 import React from "react";
-import { GlobeWrapper } from "../_components/globe-wrapper";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { useGetAllCarriers } from "@/hooks/useGetAllCarriers";
+import { useGetAllEducation } from "@/hooks/useGetAllEducation";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useGetAllQulities } from "@/hooks/useGetAllQualities";
 
-interface ProfessionalCareer {
-  name: string;
-  position: string;
-  duration: string;
-  location: string;
-}
-
-interface Education {
-  universityLogo: string;
-  qualification: string;
-  collegeName: string;
-  years: string;
-  gpa: string;
-  achievement: string;
-}
-
-interface Quality {
-  type: "speaker" | "leader";
-  details: string;
-}
-
-interface AboutData {
-  aboutDescription?: string;
-  resumeLink?: string;
-  professionalCareer?: ProfessionalCareer[];
-  education?: Education[];
-  qualities?: Quality[];
-}
-
-const aboutData: AboutData[] = [
-  {
-    aboutDescription:
-      "I am a passionate software developer with a strong background in building scalable web applications. My expertise includes front-end development, back-end services, and API integrations. I am committed to continuous learning and applying best practices to create impactful software solutions.",
-  },
-  {
-    resumeLink: "https://www.example.com/resume.pdf",
-  },
-  {
-    professionalCareer: [
-      {
-        name: "Zap Pvt Ltd",
-        position: "Software Engineer",
-        duration: "Jan 2021 - Present",
-        location: "baner,pune",
-      },
-      {
-        name: "Tech Innovations",
-        position: "Junior Developer",
-        duration: "Jun 2019 - Dec 2020",
-        location: "baner,pune",
-      },
-    ],
-  },
-  {
-    education: [
-      {
-        universityLogo: "https://www.example.com/university-logo.png",
-        qualification: "Bachelor of Science in Computer Science",
-        collegeName: "ABC University",
-        years: "2015-2019",
-        gpa: "3.8",
-        achievement: "Graduated with Honors",
-      },
-      {
-        universityLogo: "https://www.example.com/college-logo.png",
-        qualification: "Master of Science in Software Engineering",
-        collegeName: "XYZ Institute",
-        years: "2019-2021",
-        gpa: "3.9",
-        achievement: "Top of the Class",
-      },
-    ],
-  },
-  {
-    qualities: [
-      {
-        type: "speaker",
-        details:
-          "Presented a research paper on 'Advanced Algorithms for Data Sorting' at the International Conference on Computer Science, 2022.",
-      },
-      {
-        type: "leader",
-        details:
-          "Led a team of developers to deliver a major software project ahead of schedule.",
-      },
-    ],
-  },
-];
-
-export default function About() {
-  const about = aboutData.reduce((acc, cur) => ({ ...acc, ...cur }), {});
+export default function AboutPage() {
+  const { data: careersData } = useGetAllCarriers();
+  const { data: educationsData } = useGetAllEducation();
+  const { data: qualitiesData } = useGetAllQulities();
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 p-8">
-      {/* About Description */}
-      {about.aboutDescription && (
-        <section>
-          <h2 className="text-3xl font-bold text-center mb-4">
-            Here is My Story
-          </h2>
-          <h6 className="text-xl text-center mb-6">
-            Journey Lorem ipsum dolor sit amet, consectetur adipisicing elit.
-            At, fugit?
-          </h6>
-          <p className="text-lg">{about.aboutDescription}</p>
-        </section>
-      )}
+    <div className="container mx-auto p-6">
+      <h1 className="text-3xl font-bold text-center mb-8">About Me</h1>
+      <Tabs defaultValue="career" className="w-full">
+        <TabsList className="justify-center">
+          <TabsTrigger value="career">Professional Career</TabsTrigger>
+          <TabsTrigger value="education">Education</TabsTrigger>
+          <TabsTrigger value="qualities">Qualities</TabsTrigger>
+        </TabsList>
 
-      {/* Globe Wrapper - Uncomment if needed */}
-      {/* <GlobeWrapper /> */}
+        <TabsContent value="career">
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold mb-4">Professional Career</h2>
+            <ul className="list-disc list-inside">
+              {careersData?.map((career) => (
+                <li key={career.id}>
+                  <div className="p-4 border rounded-lg shadow-sm">
+                    <h3 className="text-xl font-semibold">
+                      {career.positionInOrg} at {career.orgName}
+                    </h3>
+                    <p className="text-gray-600">{career.duration}</p>
+                    <p className="text-gray-600">
+                      Location: {career.workLocation}
+                    </p>
+                    <p
+                      className={`text-sm ${
+                        career.isPublished ? "text-green-600" : "text-red-600"
+                      }`}
+                    >
+                      {career.isPublished ? "Published" : "Unpublished"}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </TabsContent>
 
-      {/* Resume Button */}
-      {about.resumeLink && (
-        <section className="text-center mb-6">
-          <Link
-            href={about.resumeLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span className="mr-2">📄</span> Download Resume
-          </Link>
-        </section>
-      )}
+        <TabsContent value="education">
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold mb-4">Education</h2>
+            <ul className="list-disc list-inside">
+              {educationsData?.map((education) => (
+                <li key={education.id}>
+                  <div className="p-4 border rounded-lg shadow-sm">
+                    <h3 className="text-xl font-semibold">
+                      {education.qualification} from {education.collegeName}
+                    </h3>
+                    <p className="text-gray-600">{education.duration}</p>
+                    <p className="text-gray-600">GPA: {education.gpa}</p>
+                    {education.achievement && (
+                      <p className="text-gray-600">
+                        Achievement: {education.achievement}
+                      </p>
+                    )}
+                    <p
+                      className={`text-sm ${
+                        education.isPublished
+                          ? "text-green-600"
+                          : "text-red-600"
+                      }`}
+                    >
+                      {education.isPublished ? "Published" : "Unpublished"}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </TabsContent>
 
-      {/* Professional Career */}
-
-      {about.professionalCareer && (
-        <div>
-          <h3 className="text-2xl font-semibold">Professional Career</h3>
-          <ul className="list-disc ml-6">
-            {about.professionalCareer.map((job, index) => (
-              <li key={index} className="flex flex-col rounded-lg border ">
-                <div className="flex">
-                  <h5>{job.name}</h5>
-                  <p>{job.duration}</p>
-                </div>
-                <h3>{job.position}</h3>
-                <p>{job.location}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* Education */}
-      {about.education && (
-        <section>
-          <h3 className="text-2xl font-semibold mb-4">Education</h3>
-          <ul className="space-y-4">
-            {about.education.map((edu, index) => (
-              <li
-                key={index}
-                className="flex items-center p-4 border rounded-lg shadow-md"
-              >
-                <img
-                  src={edu.universityLogo}
-                  alt={`${edu.collegeName} Logo`}
-                  className="h-16 w-16 object-cover mr-4"
-                />
-                <div>
-                  <h4 className="text-lg font-semibold">{edu.qualification}</h4>
-                  <p className="text-gray-700">{edu.collegeName}</p>
-                  <p className="text-gray-500">{edu.years}</p>
-                  <p className="text-gray-700">GPA: {edu.gpa}</p>
-                  <p className="text-gray-600">{edu.achievement}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* Qualities */}
-      {about.qualities && (
-        <section>
-          <h3 className="text-2xl font-semibold mb-4">Qualities</h3>
-          <ul className="space-y-4">
-            {about.qualities.map((quality, index) => (
-              <li key={index} className="p-4 border rounded-lg shadow-md">
-                <h4 className="text-lg font-semibold">{quality.type}</h4>
-                <p className="text-gray-700">{quality.details}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+        <TabsContent value="qualities">
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold mb-4">Qualities</h2>
+            <ul className="list-disc list-inside">
+              {qualitiesData?.map((quality) => (
+                <li key={quality.id}>
+                  <div className="p-4 border rounded-lg shadow-sm">
+                    <h3 className="text-xl font-semibold">
+                      {quality.qualityName}
+                    </h3>
+                    <p className="text-gray-600">{quality.qualityDesc}</p>
+                    <p
+                      className={`text-sm ${
+                        quality.isPublished ? "text-green-600" : "text-red-600"
+                      }`}
+                    >
+                      {quality.isPublished ? "Published" : "Unpublished"}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

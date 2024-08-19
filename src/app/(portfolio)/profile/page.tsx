@@ -20,7 +20,7 @@ export default function Profile() {
   // Filter projects into current and completed based on `isCompleted`
   const currentProjectsData =
     projectsData?.filter((project) => !project.isCompleted) || [];
-  console.log("🚀 ~ Profile ~ currentProjectsData:", projectsData);
+  // console.log("🚀 ~ Profile ~ currentProjectsData:", projectsData);
 
   const completedProjectsData =
     projectsData?.filter((project) => project.isCompleted) || [];

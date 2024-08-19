@@ -122,3 +122,13 @@ model ResourceLink {
   resourceId   String   @db.ObjectId
   resource     Resource @relation("ResourceLinks", fields: [resourceId], references: [id])
 }
+
+model Recommendation {
+  id                     String   @id @default(auto()) @map("_id") @db.ObjectId
+  recommendersName       String
+  recommendersImg        String
+  recommendersPosition   String
+  recommendersSocialLink String
+  recommendersReview     String
+  date                   DateTime @default(now())
+}

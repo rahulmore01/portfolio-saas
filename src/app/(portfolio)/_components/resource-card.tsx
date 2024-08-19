@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 interface ResourceCardProps {
   categoryImg: string;
   categoryName: string;
-  categoryId: number;
+  categoryId: string;
 }
 
 const ResourceCard: React.FC<ResourceCardProps> = ({
@@ -31,4 +31,5 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
     </div>
   );
 };
+
 export default ResourceCard;

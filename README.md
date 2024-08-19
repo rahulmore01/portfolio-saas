@@ -20,6 +20,27 @@ server action is a function, server comp is function with jsx
 
 6- "if action is not working", not getting hit try adding server side type checking, and first check client side type checking using zod
 
+7- Warning: A component is changing an uncontrolled input to be controlled. this happens if u dont have default values initilised.
+
+<!-- UNCONTROLLED -->
+
+  <!-- const form = useForm<z.infer<typeof recommendationSchema>>({
+    resolver: zodResolver(recommendationSchema),
+  }); -->
+
+  <!-- CONTROLLED AND RECOMMENDED -->
+
+  <!-- const form = useForm<z.infer<typeof recommendationSchema>>({
+     resolver: zodResolver(recommendationSchema),
+     defaultValues: {
+       recommendersName: "",
+       recommendersImg: "",
+       recommendersPosition: "",
+       recommendersSocialLink: "",
+       recommendersReview: "",
+    },
+   }); -->
+
 <!-- ------------------------------------------------------------------------------------- -->
 
 while making a server action call in client compo.

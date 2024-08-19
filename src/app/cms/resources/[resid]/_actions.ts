@@ -5,6 +5,7 @@ import { checkRole } from "@/utils/auth/roles";
 import { updateResourceSchema } from "../../_validations/validations";
 import { z } from "zod";
 import { getResourceById } from "@/utils/queries/protected/get-resource-by-id";
+import { getRecommendationById } from "@/utils/queries/protected/get-recom-by-id";
 
 export async function updateResourceAction(
   resourceId: string,
@@ -62,6 +63,6 @@ export async function updateResourceAction(
 }
 
 export const resourceByIdAction = async (resourceId: string) => {
-  const resourceData = await getResourceById(resourceId);
+  const resourceData = await getRecommendationById(resourceId);
   return resourceData;
 };

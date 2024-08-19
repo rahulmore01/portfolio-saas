@@ -122,3 +122,12 @@ export const blogSchema = z.object({
   publishingDate: z.string().transform((date) => `${date}T00:00:00Z`),
   isPublished: z.boolean(),
 });
+
+export const recommendationSchema = z.object({
+  recommendersName: z.string(),
+  recommendersImg: z.string().url("Must be a valid image URL"),
+  recommendersPosition: z.string(),
+  recommendersSocialLink: z.string().url("Must be a valid URL"),
+  recommendersReview: z.string(),
+  date: z.date().optional(),
+});

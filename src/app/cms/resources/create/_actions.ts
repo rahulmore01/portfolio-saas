@@ -1,12 +1,16 @@
 "use server";
 
 import { db } from "@/lib/db";
+import { checkRole } from "@/utils/auth/roles";
 
 export async function createResourceAction(values: {
   tagName: string;
   tagImg: string;
   resourceLinks: Array<{ resourceName: string; resourceLink: string }>;
 }) {
+  if (!checkRole("admin")) {
+    return null;
+  }
   try {
     const newResource = await db.resource.create({
       data: {

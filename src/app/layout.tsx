@@ -4,6 +4,7 @@ import "@/app/styles/globals.css";
 import "@/app/styles/fonts.css";
 import { Toaster } from "@/components/ui/toaster";
 import Provider from "@/utils/provider";
+import { ThemeProvider } from "@/components/ui/theme-provider";
 
 export const metadata: Metadata = {
   title: "Rahul More",
@@ -18,8 +19,17 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en">
         <body>
-          <section className="overflow-y-auto w-full">
-            <Provider>{children}</Provider>
+          <section className="w-full overflow-y-auto">
+            <Provider>
+              <ThemeProvider
+                attribute="class"
+                defaultTheme="system"
+                enableSystem
+                disableTransitionOnChange
+              >
+                {children}
+              </ThemeProvider>
+            </Provider>
             <Toaster />
           </section>
         </body>

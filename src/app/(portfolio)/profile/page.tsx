@@ -42,7 +42,7 @@ export default function Profile() {
         </p>
       </div>
 
-      <div className="my-8 flex flex-col">
+      <div className="my-8 flex flex-col overflow-y-auto">
         <h2 className="text-xl font-semibold">Current Projects</h2>
         <div className="me mt-4 grid grid-cols-2 gap-4">
           {currentProjectsData.length ? (

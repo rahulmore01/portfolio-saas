@@ -1,4 +1,5 @@
-import Sidebar from "./_components/sidebar";
+import { DarkModeSwitch } from "@/components/ui/dark-mode-switch";
+import { FloatingDockWrapper } from "./_components/floating-doc-wrapper";
 
 export default function DashboardLayout({
   children,
@@ -6,11 +7,10 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="w-full flex  justify-center text-black">
-      <main className="flex w-full h-screen max-w-[1400px]">
-        <Sidebar />
-        <section className="overflow-y-auto px-8 w-full">{children}</section>
-      </main>
-    </div>
+    <main className="flex h-screen w-full max-w-[1400px] flex-col">
+      <FloatingDockWrapper />
+      <DarkModeSwitch />
+      <section className="w-full overflow-y-auto px-8">{children}</section>
+    </main>
   );
 }

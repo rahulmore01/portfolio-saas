@@ -56,6 +56,11 @@ WHY TENSTACK QUERY-- so after mutating data ui doesnt get refreshed as its cashe
 
 PROBLEM- but when there is an update in db by other user, supose there were 2 blogs and other user added 1 now total 3 blogs in db but you have cashed result of 2 , u cant get 3rd blog until u refresh page. and as other user create the blog his ui path will be revalidated to he'll se the 3 blogs. but u cant untill u refresh page, as nextjs cashed ur result as 2 blog. But tenstack query can help refetch that data and update ui by update cache.
 
+---
+
+crediting--
+<a href="https://www.flaticon.com/free-icons/letter-r" title="letter r icons">Letter r icons created by Shuvo.Das - Flaticon</a>
+
 =======================================================update blog form with mutiselect
 
 <!-- "use client";

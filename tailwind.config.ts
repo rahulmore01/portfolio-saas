@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config = {
   darkMode: ["class"],
@@ -18,6 +19,10 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        script: ["Dancing Script", "cursive"],
+        mukta: ["Mukta", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -79,7 +84,22 @@ const config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    plugin(function ({ addBase, theme }) {
+      addBase({
+        h1: { fontFamily: theme("fontFamily.satoshi"), fontWeight: "800" },
+        h2: { fontFamily: theme("fontFamily.satoshi"), fontWeight: "700" },
+        h3: { fontFamily: theme("fontFamily.satoshi"), fontWeight: "600" },
+
+        h4: { fontFamily: theme("fontFamily.script"), fontWeight: "400" },
+
+        p: { fontFamily: theme("fontFamily.mukta"), fontWeight: "400" },
+        h5: { fontFamily: theme("fontFamily.mukta"), fontWeight: "500" },
+        h6: { fontFamily: theme("fontFamily.mukta"), fontWeight: "300" },
+      });
+    }),
+  ],
 } satisfies Config;
 
 export default config;

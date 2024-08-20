@@ -32,18 +32,19 @@ export default function Profile() {
     techStackData?.filter((ts) => ts.techStackTags.includes("favourite")) || [];
 
   return (
-    <div className="w-full h-full flex flex-col mx-auto">
+    <div className="mx-auto flex h-full w-full flex-col">
       <div className="border-b pb-4">
         <h3 className="text-sm">Hi, welcome to my digital space</h3>
+
         <p className="text-lg">
           I am Rahul, I believe in delivering digital experiences with next
           level user experience and ease.
         </p>
       </div>
 
-      <div className="flex flex-col my-8">
+      <div className="my-8 flex flex-col">
         <h2 className="text-xl font-semibold">Current Projects</h2>
-        <div className="grid grid-cols-2 gap-4 mt-4">
+        <div className="me mt-4 grid grid-cols-2 gap-4">
           {currentProjectsData.length ? (
             <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
           ) : (
@@ -54,8 +55,8 @@ export default function Profile() {
         </div>
       </div>
 
-      <div className="flex flex-col mb-8">
-        <div className="grid grid-cols-2 gap-4 mt-4">
+      <div className="mb-8 flex flex-col">
+        <div className="mt-4 grid grid-cols-2 gap-4">
           {completedProjectsData.length ? (
             <CompletedProjectsGrid
               completedProjectsData={completedProjectsData}
@@ -74,7 +75,7 @@ export default function Profile() {
             <h3 className="text-2xl font-bold tracking-tight">
               You have no documents
             </h3>
-            <p className="text-sm text-muted-foreground mb-3">
+            <p className="mb-3 text-sm text-muted-foreground">
               Documents will show here once you&apos;ve created documents
             </p>
           </>
@@ -83,7 +84,7 @@ export default function Profile() {
         )}
       </div>
 
-      <div className="p-6 bg-gray-100 rounded-lg shadow-md">
+      <div className="rounded-lg bg-gray-100 p-6 shadow-md">
         <header className="mb-6">
           <h2 className="text-2xl font-bold">Favourite Stack</h2>
           <h5 className="text-gray-600">
@@ -92,7 +93,7 @@ export default function Profile() {
         </header>
         <div className="flex flex-col">
           {favouriteTechStacks.length ? (
-            <div className="grid sm:grid-cols-3 gap-4">
+            <div className="grid gap-4 sm:grid-cols-3">
               {favouriteTechStacks.map((ts) => (
                 <TechStackCard key={ts.id} {...ts} />
               ))}

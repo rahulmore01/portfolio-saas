@@ -61,9 +61,9 @@ export function CurrentProjectsGrid({
   currentProjectsData: ProjectData[];
 }) {
   return (
-    <div className="flex w-full flex-col gap-10">
+    <div className="flex w-full flex-col gap-14">
       <div className="text-start">
-        <h1 className="font-mukta text-lg font-bold capitalize opacity-80 sm:text-xl">
+        <h1 className="font-mukta text-xl font-bold capitalize opacity-90 sm:text-xl">
           projects in making...
         </h1>
         <h6 className="font-mukta text-base font-thin text-primary">

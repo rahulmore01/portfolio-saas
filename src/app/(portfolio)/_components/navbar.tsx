@@ -4,6 +4,7 @@ import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import Image from "next/image";
 import { IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
 import Link from "next/link";
+import ShimmerButton from "@/components/magicui/shimmer-button";
 
 export default function Navbar() {
   const { data: adminData } = useGetAdminProfile();
@@ -31,14 +32,14 @@ export default function Navbar() {
 
       {/* Right Side: Status and Social Icons */}
       <div className="flex items-center gap-2">
-        {adminData?.adminStatus && (
+        {/* {adminData?.adminStatus && (
           <div className="hidden gap-2 sm:block sm:flex-row sm:items-center">
             <div className="h-2 w-2 rounded-full bg-green-600"></div>
             <h5 className="text-vsm text-primary-foreground">
               Available for work
             </h5>
           </div>
-        )}
+        )} */}
         <div className="vs:flex-row flex flex-col gap-2">
           {adminData?.adminSocials.map(
             (social) =>

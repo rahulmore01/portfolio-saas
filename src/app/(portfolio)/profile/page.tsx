@@ -16,6 +16,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import Link from "next/link";
 import { ArrowBigRight, ChevronRight } from "lucide-react";
+import ShimmerButton from "@/components/magicui/shimmer-button";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
@@ -38,11 +39,20 @@ export default function Profile() {
 
   return (
     <div className="flex h-full w-full flex-col space-y-14">
-      <div className="flex flex-col items-start justify-center gap-4">
-        <AnimatedShinyTextWrapper />
-        <h4 className="relative font-mukta text-base font-thin capitalize opacity-80">
+      <div className="mt-4 flex flex-col items-start justify-center">
+        {/* <AnimatedShinyTextWrapper /> */}
+        <ShimmerButton className="mb-4 shadow-2xl">
+          <span className="text-vsm flex items-center justify-center gap-2 whitespace-pre-wrap text-center font-mukta font-light leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+            <div className="h-2 w-2 rounded-full bg-green-400"></div>
+            Open to Work
+          </span>
+        </ShimmerButton>
+        <h1 className="font-mukta text-xl font-bold capitalize opacity-90 sm:text-xl">
+          welcome to my space
+        </h1>
+        <h6 className="font-mukta text-base font-thin text-primary">
           {adminData?.adminBio}
-        </h4>
+        </h6>
       </div>
 
       <div className="flex flex-col">

@@ -13,7 +13,7 @@ export default async function Home() {
   const queryClient = new QueryClient();
   await queryClient.prefetchQuery({
     queryKey: ["get-admin-profile"],
-    queryFn: adminProfile,
+    queryFn: () => adminProfile(),
   });
 
   return (

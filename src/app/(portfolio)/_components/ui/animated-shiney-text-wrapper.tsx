@@ -1,9 +1,8 @@
-"use client";
 import { cn } from "@/lib/utils";
 import AnimatedShinyText from "@/components/magicui/animated-shiny-text";
 import { ArrowRightIcon } from "lucide-react";
 
-export async function AnimatedShinyTextWrapper() {
+export function AnimatedShinyTextWrapper() {
   return (
     <div className="z-10 flex items-center justify-center">
       <div

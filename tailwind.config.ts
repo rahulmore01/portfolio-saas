@@ -11,10 +11,19 @@ const config = {
   ],
   prefix: "",
   theme: {
-    screens: {
-      vs: "400px",
-    },
     extend: {
+      screens: {
+        vs: "400px",
+      },
+      fontSize: {
+        xl: "34px",
+        lg: "24px",
+        md: "20px",
+        base: "16px",
+        sm: "14px",
+        vsm: "12px",
+        paragraph: "14px",
+      },
       fontFamily: {
         script: ["Dancing Script", "cursive"],
         mukta: ["Mukta", "sans-serif"],

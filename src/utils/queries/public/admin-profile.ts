@@ -22,13 +22,13 @@ export const adminProfile = async () => {
     });
 
     // Attach the adminSocials data to the adminProfileData
-    const completeProfileData = {
+    const adminData = {
       ...adminProfileData,
       adminSocials: adminSocialsData,
     };
 
     revalidatePath("/cms/admin-profile");
-    return completeProfileData;
+    return adminData;
   } catch (error: any) {
     throw new Error("Failed to fetch Admin Profile: " + error.message);
   }

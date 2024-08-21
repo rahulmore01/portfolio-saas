@@ -12,6 +12,7 @@ import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 import { useGetAllProjects } from "@/hooks/useGetAllProjects";
 import Recommendations from "../recommendations/page";
 import { AnimatedShinyTextWrapper } from "../_components/ui/animated-shiney-text-wrapper";
+import { ErrorBoundary } from "react-error-boundary";
 
 export default function Profile() {
   const { data: projectsData } = useGetAllProjects();
@@ -32,12 +33,14 @@ export default function Profile() {
   return (
     <div className="flex h-full w-full flex-col space-y-14">
       <div className="flex flex-col items-start justify-center gap-8">
+        {/* <ErrorBoundary fallback={<div>Something went wrong</div>}> */}
         <AnimatedShinyTextWrapper />
+        {/* </ErrorBoundary> */}
 
-        <p className="text-lg">
+        <h3 className="text-h4 sm:text-h3">
           I am Rahul, I believe in delivering digital experiences with next
           level user experience and ease.
-        </p>
+        </h3>
       </div>
 
       <div className="my-8 flex flex-col overflow-y-auto">

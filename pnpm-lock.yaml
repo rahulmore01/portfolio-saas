@@ -113,6 +113,9 @@ importers:
       react-dropzone:
         specifier: ^14.2.3
         version: 14.2.3(react@19.0.0-rc-f994737d14-20240522)
+      react-error-boundary:
+        specifier: ^4.0.13
+        version: 4.0.13(react@19.0.0-rc-f994737d14-20240522)
       react-hook-form:
         specifier: ^7.52.2
         version: 7.52.2(react@19.0.0-rc-f994737d14-20240522)
@@ -4765,6 +4768,11 @@ packages:
     peerDependencies:
       react: '>=16.4.0'
       react-dom: '>=16.4.0'
+
+  react-error-boundary@4.0.13:
+    resolution: {integrity: sha512-b6PwbdSv8XeOSYvjt8LpgpKrZ0yGdtZokYwkwV2wlcZbxgopHX/hgPl5VgpnoVOWd868n1hktM8Qm4b+02MiLQ==}
+    peerDependencies:
+      react: '>=16.13.1'
 
   react-fast-compare@3.2.2:
     resolution: {integrity: sha512-nsO+KSNgo1SbJqJEYRE9ERzo7YtYbou/OqjSQKxV7jcKox7+usiUVZOAC+XnDOABXggQTno0Y1CpVnuWEc1boQ==}
@@ -10934,6 +10942,11 @@ snapshots:
       react: 19.0.0-rc-f994737d14-20240522
       react-dom: 19.0.0-rc-f994737d14-20240522(react@19.0.0-rc-f994737d14-20240522)
       tslib: 2.0.1
+
+  react-error-boundary@4.0.13(react@19.0.0-rc-f994737d14-20240522):
+    dependencies:
+      '@babel/runtime': 7.25.0
+      react: 19.0.0-rc-f994737d14-20240522
 
   react-fast-compare@3.2.2: {}
 

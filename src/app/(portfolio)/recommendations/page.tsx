@@ -14,17 +14,17 @@ export default function Recommendations() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col space-y-6">
       {recommendationData.map((recommendation) => (
         <div
           key={recommendation.id}
-          className="p-4 border rounded-md shadow-sm"
+          className="rounded-md border p-4 shadow-sm"
         >
           <div className="flex items-center space-x-4">
             <img
               src={recommendation.recommendersImg}
               alt={recommendation.recommendersName}
-              className="w-16 h-16 rounded-full object-cover"
+              className="h-16 w-16 rounded-full object-cover"
             />
             <div>
               <h3 className="text-lg font-semibold">

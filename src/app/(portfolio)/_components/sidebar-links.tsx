@@ -1,5 +1,5 @@
+import { DarkModeSwitch } from "@/components/ui/dark-mode-switch";
 import {
-  IconBrandGithub,
   IconBrandX,
   IconExchange,
   IconHome,
@@ -43,18 +43,6 @@ export const sidebarLinks = [
     ),
     href: "/aceternity-ui",
   },
-  //   {
-  //     title: "Aceternity UI",
-  //     icon: (
-  //       <Image
-  //         src="https://assets.aceternity.com/logo-dark.png"
-  //         width={20}
-  //         height={20}
-  //         alt="Aceternity Logo"
-  //       />
-  //     ),
-  //     href: "/aceternity-ui",
-  //   },
   {
     title: "Changelog",
     icon: (
@@ -70,10 +58,8 @@ export const sidebarLinks = [
     href: "https://twitter.com",
   },
   {
-    title: "GitHub",
-    icon: (
-      <IconBrandGithub className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-    ),
-    href: "https://github.com",
+    title: "Mode",
+    icon: <DarkModeSwitch />,
+    href: "#",
   },
 ];

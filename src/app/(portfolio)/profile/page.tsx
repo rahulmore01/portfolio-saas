@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import BlogsGrid from "../_components/blogs-grid";
-import { Recommendations } from "../_components/recomendations";
 import { CTA } from "../_components/cta";
 import TechStackCard from "../_components/tech-stack-card";
 import {
@@ -11,30 +10,29 @@ import {
 import { useGetAllBlogs } from "@/hooks/useGetAllBlogs";
 import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 import { useGetAllProjects } from "@/hooks/useGetAllProjects";
+import Recommendations from "../recommendations/page";
+import { AnimatedShinyTextWrapper } from "../_components/ui/animated-shiney-text-wrapper";
 
 export default function Profile() {
   const { data: projectsData } = useGetAllProjects();
   const { data: blogsData } = useGetAllBlogs();
   const { data: techStackData } = useGetAllTechStacks();
 
-  // Filter projects into current and completed based on `isCompleted`
   const currentProjectsData =
     projectsData?.filter((project) => !project.isCompleted) || [];
-  // console.log("🚀 ~ Profile ~ currentProjectsData:", projectsData);
 
   const completedProjectsData =
     projectsData?.filter((project) => project.isCompleted) || [];
 
   const firstTwoBlogsData = blogsData ? blogsData.slice(0, 2) : [];
 
-  // Filter tech stack data to include only items with 'favourite' tag
   const favouriteTechStacks =
     techStackData?.filter((ts) => ts.techStackTags.includes("favourite")) || [];
 
   return (
-    <div className="mx-auto flex h-full w-full flex-col">
-      <div className="border-b pb-4">
-        <h3 className="text-sm">Hi, welcome to my digital space</h3>
+    <div className="flex h-full w-full flex-col space-y-14">
+      <div className="flex flex-col items-start justify-center gap-8">
+        <AnimatedShinyTextWrapper />
 
         <p className="text-lg">
           I am Rahul, I believe in delivering digital experiences with next

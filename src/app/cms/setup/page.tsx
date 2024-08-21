@@ -15,14 +15,14 @@ export default function SetupPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold mb-4">Desk Items</h2>
+        <h2 className="mb-4 text-2xl font-bold">Desk Items</h2>
         <ul className="space-y-4">
           {deskItemsData.map((item) => (
-            <li key={item.id} className="border p-4 rounded-md shadow">
+            <li key={item.id} className="rounded-md border p-4 shadow">
               <img
                 src={item.accessoryImg}
                 alt={item.accessoryName}
-                className="w-full  mb-2 rounded-md h-20"
+                className="mb-2 h-20 w-full rounded-md"
               />
               <h3 className="text-xl font-semibold">{item.accessoryName}</h3>
               <p className="text-sm">
@@ -34,14 +34,14 @@ export default function SetupPage() {
       </div>
 
       <div>
-        <h2 className="text-2xl font-bold mb-4">Apps</h2>
+        <h2 className="mb-4 text-2xl font-bold">Apps</h2>
         <ul className="space-y-4">
           {appsData.map((app) => (
-            <li key={app.id} className="border p-4 rounded-md shadow">
+            <li key={app.id} className="rounded-md border p-4 shadow">
               <img
                 src={app.appImg}
                 alt={app.appName}
-                className="w-full mb-2 rounded-md h-20"
+                className="mb-2 h-20 w-full rounded-md"
               />
               <h3 className="text-xl font-semibold">{app.appName}</h3>
               <p className="text-sm">{app.appDesc}</p>

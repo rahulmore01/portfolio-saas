@@ -43,7 +43,7 @@ export default function TechStackPage() {
   }
 
   return (
-    <div className="p-6  rounded-lg shadow-md">
+    <div className="rounded-lg p-6 shadow-md">
       <header className="mb-6">
         <h2 className="text-2xl font-bold">Tech Stack</h2>
         <h5 className="text-gray-600">
@@ -52,7 +52,7 @@ export default function TechStackPage() {
       </header>
 
       <Tabs defaultValue="frontend" className="w-full">
-        <TabsList className="grid grid-cols-5 w-full">
+        <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="favourite">Favourite</TabsTrigger>
           <TabsTrigger value="frontend">Frontend</TabsTrigger>
           <TabsTrigger value="backend">Backend</TabsTrigger>
@@ -75,7 +75,7 @@ export default function TechStackPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 {tss.length ? (
-                  <div className="grid sm:grid-cols-3 gap-4">
+                  <div className="grid gap-4 sm:grid-cols-3">
                     {tss.map((ts) => (
                       <TechStackCard key={ts.id} {...ts} />
                     ))}

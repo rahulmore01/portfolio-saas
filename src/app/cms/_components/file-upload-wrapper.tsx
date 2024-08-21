@@ -6,17 +6,16 @@ import { useToast } from "@/components/ui/use-toast";
 import { useUploadThing } from "@/lib/uploadthing";
 
 type FileUploadWrapperProps = {
-  // Callback to handle the uploaded file URL with index
   onFileUpload: (index: number, fileUrl: string) => void;
-  // Props to see the preview of images coming through DB link
+  index?: number; // Make index required
   alreadyUploadedImg?: string;
   alreadyUploadedGif?: string;
   alreadyUploadedPDF?: string;
-  // alreadyUploadedVideo?: string;
 };
 
 export default function FileUploadWrapper({
   onFileUpload,
+  index, // No default value needed
   alreadyUploadedImg,
   alreadyUploadedGif,
   alreadyUploadedPDF,
@@ -24,12 +23,11 @@ export default function FileUploadWrapper({
   const [uploadProgress, setUploadProgress] = useState<number>(0);
   const { toast } = useToast();
 
-  // Image uploader setup
   const { startUpload: startImageUpload } = useUploadThing("imageUploader", {
     onClientUploadComplete: (data) => {
       if (data && data.length > 0) {
         const uploadedFileUrl = data[0].url;
-        onFileUpload(0, uploadedFileUrl); // Replace 0 with actual index
+        onFileUpload(index || 0, uploadedFileUrl); // Use the passed index
         toast({
           title: "✅ Image uploaded successfully!",
         });
@@ -41,12 +39,11 @@ export default function FileUploadWrapper({
     },
   });
 
-  // GIF uploader setup
   const { startUpload: startGifUpload } = useUploadThing("gifUploader", {
     onClientUploadComplete: (data) => {
       if (data && data.length > 0) {
         const uploadedFileUrl = data[0].url;
-        onFileUpload(0, uploadedFileUrl); // Replace 0 with actual index
+        onFileUpload(index || 0, uploadedFileUrl); // Use the passed index
         toast({
           title: "✅ GIF uploaded successfully!",
         });
@@ -58,12 +55,11 @@ export default function FileUploadWrapper({
     },
   });
 
-  // PDF uploader setup
   const { startUpload: startPDFUpload } = useUploadThing("pdfUploader", {
     onClientUploadComplete: (data) => {
       if (data && data.length > 0) {
         const uploadedFileUrl = data[0].url;
-        onFileUpload(0, uploadedFileUrl); // Replace 0 with actual index
+        onFileUpload(index || 0, uploadedFileUrl); // Use the passed index
         toast({
           title: "✅ PDF uploaded successfully!",
         });
@@ -95,7 +91,7 @@ export default function FileUploadWrapper({
             description: `The file type ${fileType} is not supported.`,
             variant: "destructive",
           });
-          setUploadProgress(0); // Reset progress on unsupported file type
+          setUploadProgress(0);
           return;
         }
       }
@@ -105,18 +101,17 @@ export default function FileUploadWrapper({
         description: "Please try again later.",
         variant: "destructive",
       });
-      setUploadProgress(0); // Reset progress on failure
+      setUploadProgress(0);
     }
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto min-h-96 border border-dashed bg-white dark:bg-black border-neutral-200 dark:border-neutral-800 rounded-lg">
+    <div className="mx-auto min-h-96 w-full max-w-4xl rounded-lg border border-dashed border-neutral-200 bg-white dark:border-neutral-800 dark:bg-black">
       <FileUpload
         onChange={handleFileUpload}
         alreadyUploadedImg={alreadyUploadedImg}
         alreadyUploadedGif={alreadyUploadedGif}
         alreadyUploadedPDF={alreadyUploadedPDF}
-        // alreadyUploadedVideo={alreadyUploadedVideo}
       />
       {uploadProgress > 0 && (
         <Progress value={uploadProgress} className="mt-4" />

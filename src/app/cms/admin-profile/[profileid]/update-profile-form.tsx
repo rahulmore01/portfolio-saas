@@ -81,7 +81,7 @@ export default function UpdateAdminProfileForm({
               socialHandleLink: social.socialHandleLink || "",
               socialHandleImg: social.socialHandleImg || "",
               isPublished: social.isPublished || true,
-            })
+            }),
           ) || [],
       });
     }
@@ -91,24 +91,27 @@ export default function UpdateAdminProfileForm({
     (index: number, fileUrl: string) => {
       form.setValue("adminImg", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   const handlePDFUpload = useCallback(
     (index: number, fileUrl: string) => {
       form.setValue("adminResume", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   const handleSocialFileUpload = useCallback(
     (index: number, fileUrl: string) => {
+      console.log(`Uploading for index ${index}: ${fileUrl}`);
       form.setValue(`adminSocials.${index}.socialHandleImg`, fileUrl || "");
+      console.log("Current form values:", form.getValues());
     },
-    [form]
+    [form],
   );
 
   async function onSubmit(values: z.infer<typeof adminProfileSchema>) {
+    // console.log("🚀 ~ onSubmit ~ values:", values);
     try {
       const response = await updateAdminProfileAction(profileId, values);
       if (!response) {
@@ -260,8 +263,8 @@ export default function UpdateAdminProfileForm({
         />
 
         <div className="space-y-4">
-          {fields.map((item, index) => (
-            <div key={item.id} className="space-y-4">
+          {form.watch("adminSocials").map((item, index) => (
+            <div key={item.socialHandleLink} className="space-y-4">
               <FormField
                 control={form.control}
                 name={`adminSocials.${index}.socialHandleName`}
@@ -289,16 +292,18 @@ export default function UpdateAdminProfileForm({
                   </FormItem>
                 )}
               />
-
               <FormField
                 control={form.control}
                 name={`adminSocials.${index}.socialHandleImg`}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Upload social media logo</FormLabel>
+                    <FormLabel>Upload social media logo {index}</FormLabel>
                     <FormControl>
                       <FileUploadWrapper
-                        onFileUpload={handleSocialFileUpload}
+                        index={index}
+                        onFileUpload={(index: number, fileUrl: string) =>
+                          handleSocialFileUpload(index, fileUrl)
+                        }
                         alreadyUploadedImg={field.value}
                       />
                     </FormControl>
@@ -307,6 +312,28 @@ export default function UpdateAdminProfileForm({
                   </FormItem>
                 )}
               />
+
+              {/* // <FormItem>
+                  //   <FormLabel>Upload social media logo{index}</FormLabel>
+                  //   <FormControl>
+                  //     <FileUploadWrapper
+                  //       onFileUpload={
+                  //         const handleSocialFileUpload = useCallback(
+                  //           (index: number, fileUrl: string) => {
+                  //             console.log(`Uploading for index ${index}: ${fileUrl}`);
+                  //             form.setValue(`adminSocials.${index}.socialHandleImg`, fileUrl || "");
+                  //             console.log("Current form values:", form.getValues());
+                  //           },
+                  //           [form],
+                  //         );
+
+                  //       }
+                  //       alreadyUploadedImg={field.value}
+                  //     />
+                  //   </FormControl>
+                  //   <FormDescription>Upload social media logo.</FormDescription>
+                  //   <FormMessage />
+                  // </FormItem> */}
 
               <FormField
                 control={form.control}

@@ -7,7 +7,7 @@ import { getAdminProfileById } from "@/utils/queries/protected/get-admin-profile
 
 export async function updateAdminProfileAction(
   profileId: string,
-  values: z.infer<typeof adminProfileSchema>
+  values: z.infer<typeof adminProfileSchema>,
 ) {
   try {
     // Update the admin profile in the database
@@ -32,6 +32,7 @@ export async function updateAdminProfileAction(
         },
       },
     });
+    console.log("🚀 ~ updatedProfile:", updatedProfile);
 
     return updatedProfile;
   } catch (error) {

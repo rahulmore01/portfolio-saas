@@ -5,7 +5,7 @@ import { Twitter, X } from "lucide-react";
 const navLinks = [
   {
     linkName: "Profile",
-    path: "/cms/profile",
+    path: "/cms/admin-profile",
   },
 
   {
@@ -49,12 +49,9 @@ const navLinks = [
 
 const CMSSidebar = () => {
   return (
-    <aside
-      className="h-screen flex-shrink-0 sticky top-0 
-      flex flex-col justify-between items-start py-6 border-r"
-    >
-      <nav className="relative w-full h-full flex flex-col justify-start capitalize items-start px-4 my-8 text-[14px] gap-8">
-        <div className="flex flex-col justify-center items-start">
+    <aside className="sticky top-0 flex h-screen flex-shrink-0 flex-col items-start justify-between border-r py-6">
+      <nav className="relative my-8 flex h-full w-full flex-col items-start justify-start gap-8 px-4 text-[14px] capitalize">
+        <div className="flex flex-col items-start justify-center">
           <div>Img</div>
           <div>
             <h4>Rahul More</h4>
@@ -79,7 +76,7 @@ export function NavLinks() {
         <Link
           key={index}
           href={navItem.path}
-          className="py-2 px-4 hover:bg-gray-200 rounded-md"
+          className="rounded-md px-4 py-2 hover:bg-gray-200"
         >
           {navItem.linkName}
         </Link>

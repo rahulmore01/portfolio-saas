@@ -32,12 +32,11 @@ export async function updateAdminProfileAction(
         },
       },
     });
-    console.log("🚀 ~ updatedProfile:", updatedProfile);
 
     return updatedProfile;
   } catch (error) {
     console.error("Error updating admin profile:", error);
-    throw error; // Rethrow the error so it can be caught by the form handler
+    throw error;
   }
 }
 

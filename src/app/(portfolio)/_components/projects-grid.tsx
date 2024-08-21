@@ -25,12 +25,12 @@ export function CompletedProjectsGrid({
   return (
     <div className="flex flex-col">
       <div className="my-10">
-        <h2 className="text-xl font-semibold">Completed Projects</h2>
+        <h2 className="text-lg font-semibold">Completed Projects</h2>
         <h6 className="text-sm text-gray-600">
           Subtitle goes here one line, Lorem ipsum dolor sit amet.
         </h6>
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         {completedProjectsData.map((project) => (
           <ProjectCard
             key={project.id}
@@ -61,14 +61,17 @@ export function CurrentProjectsGrid({
   currentProjectsData: ProjectData[];
 }) {
   return (
-    <div className="flex flex-col">
-      <div className="my-10">
-        <h2 className="text-xl font-semibold">Current Projects</h2>
-        <h6 className="text-sm text-gray-600">
-          Subtitle goes here one line, Lorem ipsum dolor sit amet.
+    <div className="flex w-full flex-col gap-10">
+      <div className="text-start">
+        <h1 className="font-mukta text-lg font-bold capitalize opacity-80 sm:text-xl">
+          projects in making...
+        </h1>
+        <h6 className="font-mukta text-base font-thin text-primary">
+          Working on some cool ideas that i feel can add value to people
+          life.These is also another way to gain knowledge for me.
         </h6>
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="mb-40 grid w-full gap-8 sm:grid-cols-2">
         {currentProjectsData.map((project) => (
           <ProjectCard
             key={project.id}

@@ -1,5 +1,5 @@
 import { FloatingDockWrapper } from "./_components/ui/floating-doc-wrapper";
-
+import "@/app/styles/globals.css";
 export default function DashboardLayout({
   children,
 }: {

@@ -13,14 +13,20 @@ import { useGetAllProjects } from "@/hooks/useGetAllProjects";
 import Recommendations from "../recommendations/page";
 import { AnimatedShinyTextWrapper } from "../_components/ui/animated-shiney-text-wrapper";
 import { ErrorBoundary } from "react-error-boundary";
+import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
+import Link from "next/link";
+import { ArrowBigRight, ChevronRight } from "lucide-react";
 
 export default function Profile() {
+  const { data: adminData } = useGetAdminProfile();
   const { data: projectsData } = useGetAllProjects();
+
   const { data: blogsData } = useGetAllBlogs();
   const { data: techStackData } = useGetAllTechStacks();
 
   const currentProjectsData =
     projectsData?.filter((project) => !project.isCompleted) || [];
+  console.log("🚀 ~ Profile ~ currentProjectsData:", currentProjectsData);
 
   const completedProjectsData =
     projectsData?.filter((project) => project.isCompleted) || [];
@@ -32,29 +38,22 @@ export default function Profile() {
 
   return (
     <div className="flex h-full w-full flex-col space-y-14">
-      <div className="flex flex-col items-start justify-center gap-8">
-        {/* <ErrorBoundary fallback={<div>Something went wrong</div>}> */}
+      <div className="flex flex-col items-start justify-center gap-4">
         <AnimatedShinyTextWrapper />
-        {/* </ErrorBoundary> */}
-
-        <h3 className="text-h4 sm:text-h3">
-          I am Rahul, I believe in delivering digital experiences with next
-          level user experience and ease.
-        </h3>
+        <h4 className="relative font-mukta text-base font-thin capitalize opacity-80">
+          {adminData?.adminBio}
+        </h4>
       </div>
 
-      {/* <div className="my-8 flex flex-col overflow-y-auto">
-        <h2 className="text-xl font-semibold">Current Projects</h2>
-        <div className="me mt-4 grid grid-cols-2 gap-4">
-          {currentProjectsData.length ? (
-            <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              No current projects found.
-            </p>
-          )}
-        </div>
-      </div> */}
+      <div className="flex flex-col">
+        {currentProjectsData.length ? (
+          <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            No current projects found.
+          </p>
+        )}
+      </div>
 
       {/* <div className="mb-8 flex flex-col">
         <div className="mt-4 grid grid-cols-2 gap-4">

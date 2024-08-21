@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 export const useGetAdminProfile = () => {
   return useQuery({
     queryKey: ["get-admin-profile"],
-    queryFn: adminProfile,
+    queryFn: () => adminProfile(),
     refetchOnWindowFocus: false,
     staleTime: 10 * 60 * 1000,
   });

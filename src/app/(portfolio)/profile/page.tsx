@@ -43,7 +43,7 @@ export default function Profile() {
         </h3>
       </div>
 
-      <div className="my-8 flex flex-col overflow-y-auto">
+      {/* <div className="my-8 flex flex-col overflow-y-auto">
         <h2 className="text-xl font-semibold">Current Projects</h2>
         <div className="me mt-4 grid grid-cols-2 gap-4">
           {currentProjectsData.length ? (
@@ -54,9 +54,9 @@ export default function Profile() {
             </p>
           )}
         </div>
-      </div>
+      </div> */}
 
-      <div className="mb-8 flex flex-col">
+      {/* <div className="mb-8 flex flex-col">
         <div className="mt-4 grid grid-cols-2 gap-4">
           {completedProjectsData.length ? (
             <CompletedProjectsGrid
@@ -68,9 +68,9 @@ export default function Profile() {
             </p>
           )}
         </div>
-      </div>
+      </div> */}
 
-      <div className="flex flex-col items-center text-center">
+      {/* <div className="flex flex-col items-center text-center">
         {!blogsData?.length ? (
           <>
             <h3 className="text-2xl font-bold tracking-tight">
@@ -83,9 +83,9 @@ export default function Profile() {
         ) : (
           <BlogsGrid blogsData={firstTwoBlogsData} />
         )}
-      </div>
+      </div> */}
 
-      <div className="rounded-lg bg-gray-100 p-6 shadow-md">
+      {/* <div className="rounded-lg bg-gray-100 p-6 shadow-md">
         <header className="mb-6">
           <h2 className="text-2xl font-bold">Favourite Stack</h2>
           <h5 className="text-gray-600">
@@ -105,15 +105,15 @@ export default function Profile() {
             </p>
           )}
         </div>
-      </div>
+      </div> */}
 
-      <div>
+      {/* <div>
         <Recommendations />
-      </div>
+      </div> */}
 
-      <div>
+      {/* <div>
         <CTA />
-      </div>
+      </div> */}
     </div>
   );
 }

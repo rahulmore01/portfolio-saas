@@ -17,10 +17,10 @@ export default async function Home() {
   });
 
   return (
-    <main className="mx-auto flex h-auto w-full max-w-5xl flex-col py-12">
+    <main className="mx-auto flex h-auto w-full max-w-5xl flex-col py-4 sm:py-8">
       <HydrationBoundary state={dehydrate(queryClient)}>
         <Navbar />
-        {/* <Profile /> */}
+        <Profile />
         <FloatingDockWrapper />
         <div className="fixed bottom-4 right-4">
           <DarkModeSwitch />

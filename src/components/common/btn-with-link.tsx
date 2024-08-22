@@ -27,7 +27,7 @@ const ButtonWithLink: React.FC<ButtonWithLinkProps> = ({
 }) => {
   return (
     <Link
-      className={`${className} ${buttonVariants({ variant })}`}
+      className={`${className} ${buttonVariants({ variant })} rounded-[11px]`}
       href={href}
       target={newTab ? "_blank" : "_self"}
       rel={newTab ? "noopener noreferrer" : undefined}

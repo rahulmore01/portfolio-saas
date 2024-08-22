@@ -3,8 +3,8 @@ import BlogCard from "./blog-card";
 import Link from "next/link";
 import { PiMediumLogoBold } from "react-icons/pi";
 import ButtonWithLink from "@/components/common/btn-with-link";
-import { Plus } from "lucide-react";
 import { TextBlock } from "@/components/common/text-block";
+
 interface BlogsData {
   id: string;
   title: string;
@@ -20,9 +20,8 @@ export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
   return (
     <div className="mt-14 flex w-full flex-col space-y-14">
       <TextBlock
-        title="Viral blogs"
-        description="I share my thoughts and experiences on web development, design, and
-          more."
+        title="Viral Blogs"
+        description="I share my thoughts and experiences on web development, design, and more."
         icon={<PiMediumLogoBold strokeWidth={1.5} />}
         href="/blogs"
         btnText="Blogs"
@@ -38,7 +37,7 @@ export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
             tags={blog.tags}
             views={blog?.views || "No views available"} // Provide a default value for views
             articleLink={blog.articleLink}
-            publishingDate={blog.publishingDate}
+            publishingDate={blog.publishingDate} // Format the date if needed
             isPublished={blog.isPublished}
           />
         ))}

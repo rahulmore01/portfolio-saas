@@ -15,10 +15,11 @@ import { AnimatedShinyTextWrapper } from "../_components/ui/animated-shiney-text
 import { ErrorBoundary } from "react-error-boundary";
 import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import Link from "next/link";
-import { ArrowBigRight, ChevronRight } from "lucide-react";
+import { ArrowBigRight, ChevronRight, Layers } from "lucide-react";
 import ShimmerButton from "@/components/magicui/shimmer-button";
 import { TextBlock } from "@/components/common/text-block";
 import { PiMediumLogoBold } from "react-icons/pi";
+import { FollowingPointerProjectCard } from "../_components/ui/following-pointer-proj-card";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
@@ -29,7 +30,7 @@ export default function Profile() {
 
   const currentProjectsData =
     projectsData?.filter((project) => !project.isCompleted) || [];
-  console.log("🚀 ~ Profile ~ currentProjectsData:", currentProjectsData);
+  // console.log("🚀 ~ Profile ~ currentProjectsData:", currentProjectsData);
 
   const completedProjectsData =
     projectsData?.filter((project) => project.isCompleted) || [];
@@ -48,6 +49,7 @@ export default function Profile() {
             Open to Work
           </span>
         </ShimmerButton> */}
+      <FollowingPointerProjectCard />
       <TextBlock
         title="Welcome to my space"
         description={adminData?.adminBio || ""} // Safely pass the bio as a string
@@ -84,13 +86,14 @@ export default function Profile() {
         )}
       </div>
 
-      {/* <div className="rounded-lg bg-gray-100 p-6 shadow-md">
-        <header className="mb-6">
-          <h2 className="text-2xl font-bold">Favourite Stack</h2>
-          <h5 className="text-gray-600">
-            Programming tech stack for building web apps that I use
-          </h5>
-        </header>
+      <div>
+        <TextBlock
+          title="Favourite Stack"
+          description="Programming tech stack that i mostly use for building web apps with ease."
+          icon={<Layers strokeWidth={1.5} className="h-4 w-4 sm:h-5 sm:w-5" />}
+          href="/tech-stack"
+          btnText="Tech-Stack"
+        />
         <div className="flex flex-col">
           {favouriteTechStacks.length ? (
             <div className="grid gap-4 sm:grid-cols-3">
@@ -104,7 +107,7 @@ export default function Profile() {
             </p>
           )}
         </div>
-      </div> */}
+      </div>
 
       {/* <div>
         <Recommendations />

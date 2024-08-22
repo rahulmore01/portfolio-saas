@@ -16,7 +16,8 @@ const config = {
         vs: "400px",
       },
       fontSize: {
-        xl: "34px",
+        "2xl": "34px",
+        xl: "28px",
         lg: "24px",
         md: "20px",
         base: "16px",

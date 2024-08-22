@@ -1,39 +1,54 @@
 "use client";
 
 import * as React from "react";
-import { Moon, Sun } from "lucide-react";
+import * as SwitchPrimitives from "@radix-ui/react-switch";
 import { useTheme } from "next-themes";
+import { Moon, MoonStar, Sun } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+interface DarkModeSwitchProps
+  extends React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root> {
+  className?: string;
+}
 
-export function DarkModeSwitch() {
-  const { theme, setTheme } = useTheme();
-  const isDark = theme === "dark";
+const DarkModeSwitch = React.forwardRef<
+  React.ElementRef<typeof SwitchPrimitives.Root>,
+  DarkModeSwitchProps
+>(({ className, ...props }, ref) => {
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const [isDarkMode, setIsDarkMode] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
 
-  const toggleTheme = () => {
-    setTheme(isDark ? "light" : "dark");
+  React.useEffect(() => {
+    setMounted(true);
+    setIsDarkMode(resolvedTheme === "dark");
+  }, [resolvedTheme]);
+
+  const handleThemeChange = (checked: boolean) => {
+    setIsDarkMode(checked);
+    setTheme(checked ? "dark" : "light");
   };
 
+  if (!mounted) {
+    return null; // Don't render the switch until the theme is resolved
+  }
+
   return (
-    <Button
-      variant="outline"
-      onClick={toggleTheme}
-      className="relative flex h-8 w-16 items-center rounded-full border-2 border-transparent bg-gray-200 p-1 transition-colors duration-500 dark:bg-gray-600"
+    <SwitchPrimitives.Root
+      checked={isDarkMode}
+      onCheckedChange={handleThemeChange}
+      className={className} // Now className is correctly typed
+      {...props}
+      ref={ref}
     >
-      <div
-        className={`absolute z-10 h-6 w-6 transform rounded-full bg-white shadow-md transition-transform duration-500 ${isDark ? "translate-x-8" : "translate-x-0"}`}
-      />
-      <Sun
-        className={`absolute left-1.5 h-5 w-5 transform text-yellow-500 transition-opacity duration-300 ${
-          isDark ? "opacity-0" : "opacity-100"
-        }`}
-      />
-      <Moon
-        className={`absolute right-1.5 h-5 w-5 transform text-blue-500 transition-opacity duration-300 ${
-          isDark ? "opacity-100" : "opacity-0"
-        }`}
-      />
-      <span className="sr-only">Toggle theme</span>
-    </Button>
+      {isDarkMode ? (
+        <MoonStar className="h-5 w-5 text-primary-foreground" />
+      ) : (
+        <Sun className="h-5 w-5 text-primary-foreground" />
+      )}
+    </SwitchPrimitives.Root>
   );
-}
+});
+
+DarkModeSwitch.displayName = "DarkModeSwitch";
+
+export { DarkModeSwitch };

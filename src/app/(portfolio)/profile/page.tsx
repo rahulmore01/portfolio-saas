@@ -17,6 +17,8 @@ import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import Link from "next/link";
 import { ArrowBigRight, ChevronRight } from "lucide-react";
 import ShimmerButton from "@/components/magicui/shimmer-button";
+import { TextBlock } from "@/components/common/text-block";
+import { PiMediumLogoBold } from "react-icons/pi";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
@@ -39,22 +41,20 @@ export default function Profile() {
 
   return (
     <div className="flex h-full w-full flex-col space-y-14">
-      <div className="mt-4 flex flex-col items-start justify-center">
-        {/* <AnimatedShinyTextWrapper /> */}
-        <ShimmerButton className="mb-4 shadow-2xl">
+      {/* <AnimatedShinyTextWrapper /> */}
+      {/* <ShimmerButton className="mb-4 shadow-2xl">
           <span className="text-vsm flex items-center justify-center gap-2 whitespace-pre-wrap text-center font-mukta font-light leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10">
             <div className="h-2 w-2 rounded-full bg-green-400"></div>
             Open to Work
           </span>
-        </ShimmerButton>
-        <h1 className="font-mukta text-xl font-bold capitalize opacity-90 sm:text-xl">
-          welcome to my space
-        </h1>
-        <h6 className="font-mukta text-base font-thin text-primary">
-          {adminData?.adminBio}
-        </h6>
-      </div>
-
+        </ShimmerButton> */}
+      <TextBlock
+        title="Welcome to my space"
+        description={adminData?.adminBio || ""} // Safely pass the bio as a string
+        icon={<PiMediumLogoBold strokeWidth={1.5} />}
+        href="/about"
+        btnText="About"
+      />
       <div className="flex flex-col">
         {currentProjectsData.length ? (
           <CurrentProjectsGrid currentProjectsData={currentProjectsData} />

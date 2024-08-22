@@ -24,7 +24,7 @@ export default function ProjectCard({
     <Link href={"#"}>
       <div className="group relative max-w-[400px]">
         {/* Blurred background */}
-        <div className="absolute inset-0 z-0 mx-auto w-full max-w-[320px] rounded-full bg-purple-500 opacity-0 blur-2xl transition-opacity duration-1000 group-hover:opacity-100"></div>
+        <div className="absolute inset-0 z-0 mx-auto mt-6 w-full max-w-[320px] rounded-full bg-purple-600 opacity-0 blur-2xl transition-opacity duration-1000 group-hover:opacity-100"></div>
 
         {/* Card content */}
         <div className="relative z-10 flex flex-col gap-40">

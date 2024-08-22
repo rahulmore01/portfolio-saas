@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PiMediumLogoBold } from "react-icons/pi";
 import ButtonWithLink from "@/components/common/btn-with-link";
 import { Plus } from "lucide-react";
+import { TextBlock } from "@/components/common/text-block";
 interface BlogsData {
   id: string;
   title: string;
@@ -18,25 +19,14 @@ interface BlogsData {
 export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
   return (
     <div className="mt-14 flex w-full flex-col space-y-14">
-      <div className="flex w-full flex-col items-start justify-center gap-4 text-start">
-        <PiMediumLogoBold className="text-primary-foreground" />
-
-        <div className="flex w-full items-center justify-between">
-          <h1 className="font-mukta text-xl font-bold capitalize text-primary opacity-90 sm:text-xl">
-            Viral blogs
-          </h1>
-          <ButtonWithLink
-            className="text-vsm flex items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border bg-muted-foreground px-2 py-[6px] font-normal"
-            href={"/blogs"}
-            btnText=" View All"
-            icon={<Plus className="h-3 w-3" strokeWidth={2.5} />}
-          />
-        </div>
-        <h6 className="font-mukta text-base font-thin text-primary-foreground">
-          I share my thoughts and experiences on web development, design, and
-          more.
-        </h6>
-      </div>
+      <TextBlock
+        title="Viral blogs"
+        description="I share my thoughts and experiences on web development, design, and
+          more."
+        icon={<PiMediumLogoBold strokeWidth={1.5} />}
+        href="/blogs"
+        btnText="Blogs"
+      />
 
       <div className="flex w-full flex-col gap-8">
         {blogsData.map((blog) => (

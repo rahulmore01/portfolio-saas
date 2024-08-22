@@ -44,12 +44,15 @@ export default function BlogCard({
         </h6>
       </div>
 
-      <div className="space-y-2">
-        <h1 className="text-md font-bold leading-6 opacity-90">{title}</h1>
+      <div className="max-w-full space-y-2">
+        <h1 className="text-md w-full overflow-hidden truncate text-ellipsis whitespace-nowrap font-bold leading-6 opacity-90">
+          {title}
+        </h1>
         <p className="font-mukta text-sm font-thin text-primary-foreground opacity-80">
           {description}
         </p>
       </div>
+
       <div className="flex gap-2">
         {tags.map((tag, index) => (
           <Badge

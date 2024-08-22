@@ -42,7 +42,7 @@ export default function Profile() {
       <div className="mt-4 flex flex-col items-start justify-center">
         {/* <AnimatedShinyTextWrapper /> */}
         <ShimmerButton className="mb-4 shadow-2xl">
-          <span className="text-vsm flex items-center justify-center gap-2 whitespace-pre-wrap text-center font-mukta font-light leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+          <span className="text-vsm flex items-center justify-center gap-2 whitespace-pre-wrap text-center font-mukta font-light leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10">
             <div className="h-2 w-2 rounded-full bg-green-400"></div>
             Open to Work
           </span>

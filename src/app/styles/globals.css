@@ -2,17 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 @layer base {
   :root {
-    --background: rgb(253, 253, 253);
+    /* for light theme */
+    /* customised */
+    --background: rgb(255, 255, 255); /* white-bg */
+    --primary: rgb(0, 0, 0); /* black -prim text*/
+    --primary-foreground: rgb(51, 51, 51); /* sec text */
+    --secondary: rgb(171, 171, 171); /* grey */
+    --border: rgb(212, 212, 212);
+
+    /* input border */
+    --input: 229 229 229;
+    /* customised ends*/
     --foreground: rgb(10, 10, 10);
     --card: rgb(253, 253, 253);
     --card-foreground: rgb(10, 10, 10);
     --popover: rgb(253, 253, 253);
     --popover-foreground: rgb(10, 10, 10);
-    --primary: rgb(23, 23, 23);
-    --primary-foreground: rgb(250, 250, 250);
-    --secondary: rgb(245, 245, 245);
     --secondary-foreground: rgb(23, 23, 23);
     --muted: rgb(245, 245, 245);
     --muted-foreground: rgb(116, 116, 116);
@@ -20,8 +32,6 @@
     --accent-foreground: rgb(23, 23, 23);
     --destructive: rgb(255, 82, 82);
     --destructive-foreground: rgb(250, 250, 250);
-    --border: rgb(229, 229, 229);
-    --input: rgb(229, 229, 229);
     --ring: rgb(10, 10, 10);
     --chart-1: rgb(242, 104, 69);
     --chart-2: rgb(51, 178, 141);
@@ -31,15 +41,24 @@
   }
 
   .dark {
-    --background: rgb(10, 10, 10);
+    /* for dark theme */
+    /* customised */
+    --background: rgb(0, 0, 0); /* white-bg */
+    --primary: rgb(255, 255, 255); /* white -prim text*/
+    --primary-foreground: rgb(204, 204, 204); /* sec text */
+    --secondary: rgb(138, 138, 138); /* grey */
+    --border: rgb(58, 58, 58);
+    --border-secondary: rgb(58, 58, 58); /* more light */
+
+    /* input border */
+    --input: 229 229 229;
+    /* customised ends*/
+
     --foreground: rgb(250, 250, 250);
     --card: rgb(10, 10, 10);
     --card-foreground: rgb(250, 250, 250);
     --popover: rgb(10, 10, 10);
     --popover-foreground: rgb(250, 250, 250);
-    --primary: rgb(250, 250, 250);
-    --primary-foreground: rgb(23, 23, 23);
-    --secondary: rgb(38, 38, 38);
     --secondary-foreground: rgb(250, 250, 250);
     --muted: rgb(38, 38, 38);
     --muted-foreground: rgb(162, 162, 162);
@@ -47,8 +66,6 @@
     --accent-foreground: rgb(250, 250, 250);
     --destructive: rgb(97, 20, 20);
     --destructive-foreground: rgb(250, 250, 250);
-    --border: rgb(38, 38, 38);
-    --input: rgb(38, 38, 38);
     --ring: rgb(212, 212, 212);
     --chart-1: rgb(56, 112, 230);
     --chart-2: rgb(66, 178, 178);

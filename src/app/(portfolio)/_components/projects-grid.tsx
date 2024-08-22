@@ -1,3 +1,4 @@
+import { PanelsTopLeft } from "lucide-react";
 import ProjectCard from "./project-card";
 
 interface ProjectData {
@@ -64,7 +65,8 @@ export function CurrentProjectsGrid({
     <div className="mb-14 flex w-full flex-col gap-14">
       <div className="text-start">
         <h1 className="font-mukta text-xl font-bold capitalize opacity-90 sm:text-xl">
-          projects in making...
+          <PanelsTopLeft strokeWidth={1.5} className="text-primary" /> projects
+          in making...
         </h1>
         <h6 className="font-mukta text-base font-thin text-primary">
           Working on some cool ideas that i feel can add value to people

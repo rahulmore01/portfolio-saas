@@ -20,6 +20,8 @@ import ShimmerButton from "@/components/magicui/shimmer-button";
 import { TextBlock } from "@/components/common/text-block";
 import { PiMediumLogoBold } from "react-icons/pi";
 import { FollowingPointerProjectCard } from "../_components/ui/following-pointer-proj-card";
+import DashedSaperator from "../_components/ui/dashed-saperator";
+import ShimmerBtnWrapper from "../_components/ui/shimmer-btn";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
@@ -41,22 +43,23 @@ export default function Profile() {
     techStackData?.filter((ts) => ts.techStackTags.includes("favourite")) || [];
 
   return (
-    <div className="flex h-full w-full flex-col space-y-14">
+    <div className="flex h-full w-full flex-col space-y-10">
       {/* <AnimatedShinyTextWrapper /> */}
-      {/* <ShimmerButton className="mb-4 shadow-2xl">
-          <span className="text-vsm flex items-center justify-center gap-2 whitespace-pre-wrap text-center font-mukta font-light leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10">
-            <div className="h-2 w-2 rounded-full bg-green-400"></div>
-            Open to Work
-          </span>
-        </ShimmerButton> */}
-      <FollowingPointerProjectCard />
-      <TextBlock
-        title="Welcome to my space"
-        description={adminData?.adminBio || ""} // Safely pass the bio as a string
-        icon={<PiMediumLogoBold strokeWidth={1.5} />}
-        href="/about"
-        btnText="About"
-      />
+
+      {/* <FollowingPointerProjectCard /> */}
+      <div>
+        <ShimmerBtnWrapper />
+        <TextBlock
+          title="Welcome to my space"
+          description={adminData?.adminBio || ""} // Safely pass the bio as a string
+          icon={null}
+          href="/about"
+          btnText="About"
+        />
+      </div>
+
+      <DashedSaperator />
+
       <div className="flex flex-col">
         {currentProjectsData.length ? (
           <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
@@ -66,6 +69,7 @@ export default function Profile() {
           </p>
         )}
       </div>
+      <DashedSaperator />
 
       <div className="flex flex-col">
         {completedProjectsData.length ? (
@@ -78,6 +82,8 @@ export default function Profile() {
           </p>
         )}
       </div>
+      <DashedSaperator />
+
       <div className="flex flex-col">
         {blogsData?.length ? (
           <BlogsGrid blogsData={firstTwoBlogsData} />
@@ -85,6 +91,7 @@ export default function Profile() {
           <p className="text-sm text-muted-foreground">No blog found.</p>
         )}
       </div>
+      <DashedSaperator />
 
       <div>
         <TextBlock
@@ -94,6 +101,7 @@ export default function Profile() {
           href="/tech-stack"
           btnText="Tech-Stack"
         />
+
         <div className="flex flex-col">
           {favouriteTechStacks.length ? (
             <div className="grid gap-4 sm:grid-cols-3">
@@ -108,10 +116,12 @@ export default function Profile() {
           )}
         </div>
       </div>
+      <DashedSaperator />
 
       {/* <div>
         <Recommendations />
       </div> */}
+      {/* <DashedSaperator/> */}
 
       {/* <div>
         <CTA />

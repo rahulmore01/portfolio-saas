@@ -28,7 +28,7 @@ export function CompletedProjectsGrid({
   completedProjectsData: ProjectData[];
 }) {
   return (
-    <div className="mb-14 flex flex-col">
+    <div className="flex flex-col">
       <TextBlock
         className="my-10"
         title="Completed Projects"
@@ -38,7 +38,7 @@ export function CompletedProjectsGrid({
         btnText="Projects"
       />
 
-      <div className="grid gap-x-10 gap-y-40 sm:grid-cols-2">
+      <div className="grid gap-10 sm:grid-cols-2">
         {completedProjectsData.map((project) => (
           <ProjectCard
             key={project.id}
@@ -69,7 +69,7 @@ export function CurrentProjectsGrid({
   currentProjectsData: ProjectData[];
 }) {
   return (
-    <div className="mb-14 flex w-full flex-col gap-14">
+    <div className="flex w-full flex-col gap-14">
       <TextBlock
         title="Projects in making..."
         description="Working on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
@@ -83,7 +83,7 @@ export function CurrentProjectsGrid({
         btnText="Projects"
       />
 
-      <div className="grid w-full gap-x-10 gap-y-40 sm:grid-cols-2">
+      <div className="grid w-full gap-10 sm:grid-cols-2">
         {currentProjectsData.map((project) => (
           <ProjectCard
             key={project.id}

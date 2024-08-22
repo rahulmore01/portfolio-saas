@@ -75,3 +75,20 @@ export type AdminProfile = {
   adminResume: string;
   adminSocials?: AdminSocials[];
 };
+// Define a reusable type for project
+export type ProjectType = {
+  id: string;
+  projectName: string;
+  projectDesc: string;
+  tags: string[];
+  githubLink: string;
+  liveLink: string;
+  demoVideoLink: string;
+  likes: number;
+  thumbnailLink: string;
+  isPaid?: boolean; // Optional fields marked with `?`
+  oldPrice?: string;
+  newPrice?: string;
+  isCompleted?: boolean;
+  publishingDate: Date;
+};

@@ -8,23 +8,31 @@ import { Button } from "@/components/ui/button";
 
 export function DarkModeSwitch() {
   const { theme, setTheme } = useTheme();
+  const isDark = theme === "dark";
 
   const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+    setTheme(isDark ? "light" : "dark");
   };
 
   return (
     <Button
       variant="outline"
-      size="icon"
       onClick={toggleTheme}
-      className="relative h-6 w-12 rounded-full transition-colors duration-300"
+      className="relative flex h-8 w-16 items-center rounded-full border-2 border-transparent bg-gray-200 p-1 transition-colors duration-500 dark:bg-gray-600"
     >
       <div
-        className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white transition-transform duration-300 ${theme === "dark" ? "translate-x-6" : ""} `}
+        className={`absolute z-10 h-6 w-6 transform rounded-full bg-white shadow-md transition-transform duration-500 ${isDark ? "translate-x-8" : "translate-x-0"}`}
       />
-      <Sun className="absolute left-0.5 h-5 w-5 rotate-0 scale-100 text-yellow-500 transition-all dark:-rotate-90 dark:scale-0" />
-      <Moon className="absolute right-0.5 h-5 w-5 rotate-90 scale-0 text-blue-500 transition-all dark:rotate-0 dark:scale-100" />
+      <Sun
+        className={`absolute left-1.5 h-5 w-5 transform text-yellow-500 transition-opacity duration-300 ${
+          isDark ? "opacity-0" : "opacity-100"
+        }`}
+      />
+      <Moon
+        className={`absolute right-1.5 h-5 w-5 transform text-blue-500 transition-opacity duration-300 ${
+          isDark ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <span className="sr-only">Toggle theme</span>
     </Button>
   );

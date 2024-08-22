@@ -7,70 +7,73 @@
   padding: 0;
   box-sizing: border-box;
 }
+
 @layer base {
   :root {
     /* for light theme */
     /* customised */
-    --background: rgb(255, 255, 255); /* white-bg */
-    --primary: rgb(0, 0, 0); /* black -prim text*/
-    --primary-foreground: rgb(51, 51, 51); /* sec text */
-    --secondary: rgb(171, 171, 171); /* grey */
-    --border: rgb(212, 212, 212);
+    --background: 255, 255, 255; /* white-bg */
+    --muted: 245, 245, 245; /* grey btn-bg */
+    --foreground: 255, 255, 255;
+
+    --primary: 0, 0, 0; /* black -prim text */
+    --primary-foreground: 51, 51, 51; /* sec text */
+    --secondary: 171, 171, 171; /* grey */
+    --border: 212, 212, 212;
+    --muted-foreground: 245, 245, 245; /* sec btn */
 
     /* input border */
-    --input: 229 229 229;
-    /* customised ends*/
-    --foreground: rgb(10, 10, 10);
-    --card: rgb(253, 253, 253);
-    --card-foreground: rgb(10, 10, 10);
-    --popover: rgb(253, 253, 253);
-    --popover-foreground: rgb(10, 10, 10);
-    --secondary-foreground: rgb(23, 23, 23);
-    --muted: rgb(245, 245, 245);
-    --muted-foreground: rgb(116, 116, 116);
-    --accent: rgb(245, 245, 245);
-    --accent-foreground: rgb(23, 23, 23);
-    --destructive: rgb(255, 82, 82);
-    --destructive-foreground: rgb(250, 250, 250);
-    --ring: rgb(10, 10, 10);
-    --chart-1: rgb(242, 104, 69);
-    --chart-2: rgb(51, 178, 141);
-    --chart-3: rgb(85, 129, 163);
-    --chart-4: rgb(178, 242, 85);
-    --chart-5: rgb(255, 212, 55);
+    --input: 229, 229, 229;
+    /* customised ends */
+    --foreground: 10, 10, 10;
+    --card: 253, 253, 253;
+    --card-foreground: 10, 10, 10;
+    --popover: 253, 253, 253;
+    --popover-foreground: 10, 10, 10;
+    --secondary-foreground: 23, 23, 23;
+    --accent: 245, 245, 245;
+    --accent-foreground: 23, 23, 23;
+    --destructive: 255, 82, 82;
+    --destructive-foreground: 250, 250, 250;
+    --ring: 10, 10, 10;
+    --chart-1: 242, 104, 69;
+    --chart-2: 51, 178, 141;
+    --chart-3: 85, 129, 163;
+    --chart-4: 178, 242, 85;
+    --chart-5: 255, 212, 55;
   }
 
   .dark {
     /* for dark theme */
     /* customised */
-    --background: rgb(0, 0, 0); /* white-bg */
-    --primary: rgb(255, 255, 255); /* white -prim text*/
-    --primary-foreground: rgb(204, 204, 204); /* sec text */
-    --secondary: rgb(138, 138, 138); /* grey */
-    --border: rgb(58, 58, 58);
-    --border-secondary: rgb(58, 58, 58); /* more light */
+    --background: 0, 0, 0; /* white-bg */
+    --muted: 28, 28, 28;
+    --foreground: 10, 10, 10;
 
+    --primary: 255, 255, 255; /* white -prim text */
+    --primary-foreground: 204, 204, 204; /* sec text */
+    --secondary: 138, 138, 138; /* grey */
+    --border: 58, 58, 58;
+    --border-secondary: 58, 58, 58; /* more light */
+    --card: 10, 10, 10; /* card-bg */
+    --muted-foreground: 28, 28, 28; /* sec btn */
     /* input border */
-    --input: 229 229 229;
-    /* customised ends*/
+    --input: 229, 229, 229;
+    /* customised ends */
 
-    --foreground: rgb(250, 250, 250);
-    --card: rgb(10, 10, 10);
-    --card-foreground: rgb(250, 250, 250);
-    --popover: rgb(10, 10, 10);
-    --popover-foreground: rgb(250, 250, 250);
-    --secondary-foreground: rgb(250, 250, 250);
-    --muted: rgb(38, 38, 38);
-    --muted-foreground: rgb(162, 162, 162);
-    --accent: rgb(38, 38, 38);
-    --accent-foreground: rgb(250, 250, 250);
-    --destructive: rgb(97, 20, 20);
-    --destructive-foreground: rgb(250, 250, 250);
-    --ring: rgb(212, 212, 212);
-    --chart-1: rgb(56, 112, 230);
-    --chart-2: rgb(66, 178, 178);
-    --chart-3: rgb(230, 66, 66);
-    --chart-4: rgb(155, 99, 242);
-    --chart-5: rgb(242, 102, 178);
+    --card-foreground: 250, 250, 250;
+    --popover: 10, 10, 10;
+    --popover-foreground: 250, 250, 250;
+    --secondary-foreground: 250, 250, 250;
+    --accent: 38, 38, 38;
+    --accent-foreground: 250, 250, 250;
+    --destructive: 97, 20, 20;
+    --destructive-foreground: 250, 250, 250;
+    --ring: 212, 212, 212;
+    --chart-1: 56, 112, 230;
+    --chart-2: 66, 178, 178;
+    --chart-3: 230, 66, 66;
+    --chart-4: 155, 99, 242;
+    --chart-5: 242, 102, 178;
   }
 }

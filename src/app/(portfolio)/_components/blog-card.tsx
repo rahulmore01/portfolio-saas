@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { formatDate } from "@/utils/functions/common/format-date";
+import Link from "next/link";
 
 export default function BlogCard({
   id,
@@ -32,7 +33,10 @@ export default function BlogCard({
   const formattedDate = formatDate(publishingDate);
 
   return (
-    <div className="flex flex-col items-start justify-center gap-2 rounded-[8px] border border-black/10 p-4 font-mukta">
+    <Link
+      href={articleLink}
+      className="flex flex-col items-start justify-center gap-2 rounded-[10px] border border-border p-4 font-mukta"
+    >
       <div className="flex w-full items-center justify-between opacity-60">
         <h6 className="text-sm font-thin">{formattedDate}</h6>
         <h6 className="text-sm font-thin">
@@ -42,20 +46,20 @@ export default function BlogCard({
 
       <div className="space-y-2">
         <h1 className="text-md font-bold leading-6 opacity-90">{title}</h1>
-        <p className="font-mukta text-sm font-medium text-primary opacity-60">
+        <p className="font-mukta text-sm font-thin text-primary-foreground opacity-80">
           {description}
         </p>
       </div>
       <div className="flex gap-2">
         {tags.map((tag, index) => (
           <Badge
-            className="text-vsm rounded-full bg-secondary-foreground p-2 font-thin"
+            className="text-vsm rounded-full bg-muted px-3 py-1 font-thin text-primary-foreground"
             key={index}
           >
             {tag}
           </Badge>
         ))}
       </div>
-    </div>
+    </Link>
   );
 }

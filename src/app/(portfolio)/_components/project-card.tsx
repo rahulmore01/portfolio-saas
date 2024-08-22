@@ -46,15 +46,15 @@ export default function ProjectCard({
   return (
     <Link href={"#"}>
       {/* <Link href={liveLink}> */}
-      <div className="group relative flex max-w-[400px] flex-col gap-4">
-        <div className="relative w-full max-w-[400px] overflow-hidden">
+      <div className="group relative flex max-w-[400px] flex-col gap-40">
+        <div className="relative h-[200px] w-full max-w-[400px] overflow-hidden">
           {/* White blur overlay */}
           <Image
             width={400}
             height={400}
             src={thumbnailLink}
             alt={`${projectName} thumbnail`}
-            className="z-10 mx-auto mb-2 h-auto w-full max-w-[350px] rounded-[5px] shadow-xl"
+            className="z-10 mx-auto mb-2 h-full w-full max-w-[350px] rounded-[5px] shadow-xl"
           />
         </div>
         <div className="absolute -bottom-24 flex w-full max-w-[400px] flex-col gap-2 rounded-[16px] border border-neutral-800/5 px-4 py-3 backdrop-blur-2xl backdrop-saturate-150 dark:border-white/5">

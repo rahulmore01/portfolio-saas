@@ -65,34 +65,24 @@ export default function Profile() {
         )}
       </div>
 
-      {/* <div className="mb-8 flex flex-col">
-        <div className="mt-4 grid grid-cols-2 gap-4">
-          {completedProjectsData.length ? (
-            <CompletedProjectsGrid
-              completedProjectsData={completedProjectsData}
-            />
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              No completed projects found.
-            </p>
-          )}
-        </div>
-      </div> */}
-
-      {/* <div className="flex flex-col items-center text-center">
-        {!blogsData?.length ? (
-          <>
-            <h3 className="text-2xl font-bold tracking-tight">
-              You have no documents
-            </h3>
-            <p className="mb-3 text-sm text-muted-foreground">
-              Documents will show here once you&apos;ve created documents
-            </p>
-          </>
+      <div className="flex flex-col">
+        {completedProjectsData.length ? (
+          <CompletedProjectsGrid
+            completedProjectsData={completedProjectsData}
+          />
         ) : (
-          <BlogsGrid blogsData={firstTwoBlogsData} />
+          <p className="text-sm text-muted-foreground">
+            No completed projects found.
+          </p>
         )}
-      </div> */}
+      </div>
+      <div className="flex flex-col">
+        {blogsData?.length ? (
+          <BlogsGrid blogsData={firstTwoBlogsData} />
+        ) : (
+          <p className="text-sm text-muted-foreground">No blog found.</p>
+        )}
+      </div>
 
       {/* <div className="rounded-lg bg-gray-100 p-6 shadow-md">
         <header className="mb-6">

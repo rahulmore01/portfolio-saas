@@ -32,22 +32,30 @@ export default function BlogCard({
   const formattedDate = formatDate(publishingDate);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="flex flex-wrap gap-2 my-2">
-          {tags.map((tag, index) => (
-            <Badge key={index}>{tag}</Badge>
-          ))}
-        </div>
-      </CardContent>
-      <CardFooter className="flex justify-between items-center">
-        <div>{views ? `${views} Views` : "No views available"}</div>
-        <div>{formattedDate}</div>
-      </CardFooter>
-    </Card>
+    <div className="flex flex-col items-start justify-center gap-2 rounded-[8px] border border-black/10 p-4 font-mukta">
+      <div className="flex w-full items-center justify-between opacity-60">
+        <h6 className="text-sm font-thin">{formattedDate}</h6>
+        <h6 className="text-sm font-thin">
+          {views ? `${views} Views` : "No views available"}
+        </h6>
+      </div>
+
+      <div className="space-y-2">
+        <h1 className="text-md font-bold leading-6 opacity-90">{title}</h1>
+        <p className="font-mukta text-sm font-medium text-primary opacity-60">
+          {description}
+        </p>
+      </div>
+      <div className="flex gap-2">
+        {tags.map((tag, index) => (
+          <Badge
+            className="text-vsm rounded-full bg-secondary-foreground p-2 font-thin"
+            key={index}
+          >
+            {tag}
+          </Badge>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -1,4 +1,6 @@
+import { Button } from "@/components/ui/button";
 import BlogCard from "./blog-card";
+import Link from "next/link";
 
 interface BlogsData {
   id: string;
@@ -13,16 +15,27 @@ interface BlogsData {
 
 export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
   return (
-    <div className="w-full h-screen flex flex-col mx-auto">
-      <div className="border-b pb-4">
-        <h3 className="text-sm text-red-400">Welcome to my Blog</h3>
-        <p className="text-lg">
+    <div className="mt-14 flex w-full flex-col space-y-14">
+      <div className="text-start">
+        <div className="flex items-center justify-between">
+          <h1 className="font-mukta text-xl font-bold capitalize opacity-90 sm:text-xl">
+            Viral blogs
+          </h1>
+          <Link
+            href={"/blogs"}
+            className="rounded-[6px] border px-3 py-1 text-sm font-normal"
+          >
+            View All{" "}
+          </Link>
+        </div>
+
+        <h6 className="font-mukta text-base font-thin text-primary">
           I share my thoughts and experiences on web development, design, and
           more.
-        </p>
+        </h6>
       </div>
 
-      <div className="w-full grid grid-cols-1 gap-4">
+      <div className="w-full grid-cols-1">
         {blogsData.map((blog) => (
           <BlogCard
             key={blog.id} // Pass the id for unique identification

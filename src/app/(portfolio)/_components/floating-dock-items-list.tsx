@@ -1,4 +1,3 @@
-import { DarkModeSwitch } from "@/components/ui/dark-mode-switch";
 import { AiTwotoneHome } from "react-icons/ai";
 import { PiBookmarksSimpleDuotone, PiUserDuotone } from "react-icons/pi";
 import { PiShoppingCartSimpleDuotone } from "react-icons/pi";
@@ -7,7 +6,7 @@ import { PiMonitorDuotone } from "react-icons/pi";
 import { PiStackDuotone } from "react-icons/pi";
 import { PiArticleDuotone } from "react-icons/pi";
 
-export const sidebarLinks = [
+export const FloatingDockItemsList = [
   {
     title: "Home",
     icon: <AiTwotoneHome className="h-full w-full" />,
@@ -47,9 +46,5 @@ export const sidebarLinks = [
     title: "Resources",
     icon: <PiBookmarksSimpleDuotone className="h-full w-full" />,
     href: "/resources",
-  },
-  {
-    title: "Mode",
-    icon: <DarkModeSwitch />,
   },
 ];

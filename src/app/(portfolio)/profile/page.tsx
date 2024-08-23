@@ -24,7 +24,6 @@ export default function Profile() {
 
   const currentProjectsData =
     projectsData?.filter((project) => !project.isCompleted) || [];
-  // console.log("🚀 ~ Profile ~ currentProjectsData:", currentProjectsData);
 
   const completedProjectsData =
     projectsData?.filter((project) => project.isCompleted) || [];
@@ -94,18 +93,10 @@ export default function Profile() {
           btnText="Tech-Stack"
         />
 
-        <div className="flex flex-col">
-          {favouriteTechStacks.length ? (
-            <div className="grid gap-4 sm:grid-cols-3">
-              {favouriteTechStacks.map((ts) => (
-                <TechStackCard key={ts.id} {...ts} />
-              ))}
-            </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              No favourite tech stacks found.
-            </p>
-          )}
+        <div className="vs:grid-cols-2 my-14 grid w-full gap-4 gap-x-12 md:grid-cols-3 lg:grid-cols-4">
+          {favouriteTechStacks.map((ts) => (
+            <TechStackCard key={ts.id} {...ts} />
+          ))}
         </div>
       </div>
       <DashedSaperator />

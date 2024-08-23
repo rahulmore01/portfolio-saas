@@ -5,6 +5,7 @@ import Image from "next/image";
 import { IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
 import Link from "next/link";
 import ShimmerButton from "@/components/magicui/shimmer-button";
+import { DarkModeSwitch } from "@/components/ui/dark-mode-switch";
 
 export default function Navbar() {
   const { data: adminData } = useGetAdminProfile();
@@ -34,8 +35,9 @@ export default function Navbar() {
       <div className="flex items-center gap-2">
         <div className="vs:flex-row flex flex-col gap-2">
           {adminData?.adminSocials.map(
-            (social) =>
-              social.isPublished && (
+            (social, index) =>
+              social.isPublished &&
+              index < 2 && (
                 <div key={social.id} className="relative">
                   <Link
                     href={social.socialHandleLink}
@@ -54,6 +56,8 @@ export default function Navbar() {
               ),
           )}
         </div>
+        <span className="h-8 w-[1px] border-r border-border"></span>
+        <DarkModeSwitch />
       </div>
     </div>
   );

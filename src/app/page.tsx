@@ -8,7 +8,9 @@ import {
 import { adminProfile } from "@/utils/queries/public/admin-profile";
 import { allProjects } from "@/utils/queries/public/get-all-projects";
 import { FloatingDock } from "@/components/aceternity/floating-doc";
-import { sidebarLinks } from "./(portfolio)/_components/sidebar-links";
+import { FloatingDockItemsList } from "./(portfolio)/_components/floating-dock-items-list";
+import { allTechStacks } from "@/utils/queries/public/get-all-tech-stacks";
+import { allBlogs } from "@/utils/queries/public/get-all-blogs";
 
 export default async function Home() {
   const queryClient = new QueryClient();
@@ -20,6 +22,14 @@ export default async function Home() {
     queryKey: ["get-all-projects"],
     queryFn: () => allProjects(),
   });
+  await queryClient.prefetchQuery({
+    queryKey: ["get-all-blogs"],
+    queryFn: () => allBlogs(),
+  });
+  await queryClient.prefetchQuery({
+    queryKey: ["get-all-techstacks"],
+    queryFn: () => allTechStacks(),
+  });
 
   return (
     <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col space-y-10 px-4 py-4 sm:py-8">
@@ -27,8 +37,9 @@ export default async function Home() {
         <Navbar />
         <Profile />
       </HydrationBoundary>
-      <div className="fixed bottom-4 left-1/2 z-50 w-full max-w-[90vw] -translate-x-1/2 sm:max-w-lg">
-        <FloatingDock items={sidebarLinks} />
+      <div className="fixed bottom-4 left-1/2 z-50 flex w-full max-w-[90vw] -translate-x-1/2 items-center justify-center sm:max-w-lg">
+        {/* <div className="fixed bottom-4 left-1/2 z-50 w-full max-w-[90vw] -translate-x-1/2 sm:max-w-lg"> */}
+        <FloatingDock items={FloatingDockItemsList} />
       </div>
     </main>
   );

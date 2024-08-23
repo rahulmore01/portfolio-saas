@@ -328,3 +328,84 @@ Enter the title of the blog post.
 );
 }
  -->
+
+import { TbBrandReact } from "react-icons/tb";
+import { FaHtml5 } from "react-icons/fa6";
+import { BiLogoTailwindCss } from "react-icons/bi
+import { FaJsSquare } from "react-icons/fa";
+import { IoLogoNodejs } from "react-icons/io5";
+import { BiLogoTypescript } from "react-icons/bi";
+import { SiShadcnui } from "react-icons/si";
+import { SiMaterialdesign } from "react-icons/si";
+import { SiClerk } from "react-icons/si";
+import { SiAuth0 } from "react-icons/si";
+import { SiJsonwebtokens } from "react-icons/si";
+import { SiLucia } from "react-icons/si";
+import { SiPnpm } from "react-icons/si";
+import { RiNpmjsFill } from "react-icons/ri";
+import { SiExpress } from "react-icons/si";
+import { RiSupabaseFill } from "react-icons/ri";
+import { SiMongodb } from "react-icons/si";
+import { BiLogoPostgresql } from "react-icons/bi";
+import { CgFormatCenter } from "react-icons/cg";
+import { TbBrandRedux } from "react-icons/tb";
+import { SiReactquery } from "react-icons/si";
+import { SiAxios } from "react-icons/si";
+import { IoLogoFigma } from "react-icons/io5";
+import { SiFramer } from "react-icons/si";
+import { GoTypography } from "react-icons/go";
+import { TbBrandFramerMotion } from "react-icons/tb";
+import { FaWandMagicSparkles } from "react-icons/fa6";
+import { RiNextjsFill } from "react-icons/ri";
+import { FaServer } from "react-icons/fa";
+import { SiPrisma } from "react-icons/si";
+import { SiDrizzle } from "react-icons/si";
+import { SiMongoose } from "react-icons/si";
+import { BiSolidCloudUpload } from "react-icons/bi";
+import { FaCcStripe } from "react-icons/fa";
+import { SiSocketdotio } from "react-icons/si";
+import { SiMockserviceworker } from "react-icons/si";
+import { PiWebhooksLogoBold } from "react-icons/pi";
+import { TbSeo } from "react-icons/tb";
+import { DiGoogleAnalytics } from "react-icons/di";
+import { AiFillOpenAI } from "react-icons/ai";
+
+<!-- profile -->
+
+import { MdExplore } from "react-icons/md";
+
+<!-- app -->
+
+import { AiOutlineAppstore } from "react-icons/ai";
+import { ImBlog } from "react-icons/im";
+
+<!-- shop -->
+
+import { RiMoneyDollarCircleLine } from "react-icons/ri";
+import { IoDiamondOutline } from "react-icons/io5";
+import { TbStack2 } from "react-icons/tb";
+
+<!-- -----------------------duotone -->
+
+import { AiTwotoneHome } from "react-icons/ai";
+import { PiUserDuotone } from "react-icons/pi";
+
+import { PiShoppingCartSimpleDuotone } from "react-icons/pi";
+import { PiShoppingBagDuotone } from "react-icons/pi";
+
+import { PiDesktopDuotone } from "react-icons/pi";
+import { PiMonitorDuotone } from "react-icons/pi";
+import { PiAppWindowDuotone } from "react-icons/pi";
+
+<!-- blog -->
+
+import { PiArticleDuotone } from "react-icons/pi";
+
+<!-- resources -->
+
+import { PiBookmarksDuotone } from "react-icons/pi";
+import { PiBookmarkDuotone } from "react-icons/pi";
+
+<!-- contact -->
+
+import { AiTwotoneMail } from "react-icons/ai";

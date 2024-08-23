@@ -1,14 +1,8 @@
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import ButtonWithLink from "@/components/common/btn-with-link";
+import TagsWithIcons from "@/components/common/tech-icons-for-tags";
+import NumberTicker from "@/components/magicui/number-ticker";
 import { formatDate } from "@/utils/functions/common/format-date";
-import Link from "next/link";
+import { Eye } from "lucide-react";
 
 export default function BlogCard({
   id,
@@ -29,18 +23,21 @@ export default function BlogCard({
   publishingDate: Date;
   isPublished: boolean;
 }) {
-  // Format the publishing date manually
   const formattedDate = formatDate(publishingDate);
-
   return (
-    <Link
-      href={articleLink}
-      className="flex flex-col items-start justify-center gap-2 rounded-[10px] border border-border p-4 font-mukta"
-    >
-      <div className="flex w-full items-center justify-between opacity-60">
+    <div className="flex flex-col items-start justify-center gap-2 rounded-[10px] border border-border p-4 font-mukta">
+      <div className="flex w-full items-center justify-between text-primary-foreground opacity-80">
         <h6 className="text-sm font-thin">{formattedDate}</h6>
-        <h6 className="text-sm font-thin">
-          {views ? `${views} Views` : "No views available"}
+        <h6 className="flex items-center justify-center gap-1 text-sm font-thin">
+          {views ? (
+            <>
+              <NumberTicker value={Number(views)} />
+
+              <Eye className="h-4 w-4" />
+            </>
+          ) : (
+            "No views available"
+          )}
         </h6>
       </div>
 
@@ -48,21 +45,19 @@ export default function BlogCard({
         <h1 className="text-md w-full overflow-hidden truncate text-ellipsis whitespace-nowrap font-bold leading-6 opacity-90">
           {title}
         </h1>
-        <p className="font-mukta text-sm font-thin text-primary-foreground opacity-80">
+        <p className="line-clamp-3 font-mukta text-sm font-thin text-primary-foreground opacity-80 md:line-clamp-none">
           {description}
         </p>
       </div>
+      <div className="mt-2 flex w-full items-center justify-between">
+        <ButtonWithLink
+          className="flex flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border bg-muted-foreground px-2 py-[6px] text-sm font-[500] text-primary"
+          href={articleLink}
+          btnText="Read More"
+        />
 
-      <div className="flex gap-2">
-        {tags.map((tag, index) => (
-          <Badge
-            className="text-vsm rounded-full bg-muted px-3 py-1 font-thin text-primary-foreground"
-            key={index}
-          >
-            {tag}
-          </Badge>
-        ))}
+        <TagsWithIcons tags={tags} />
       </div>
-    </Link>
+    </div>
   );
 }

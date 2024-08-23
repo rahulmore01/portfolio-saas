@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import BlogsGrid from "../_components/blogs-grid";
-import { CTA } from "../_components/cta";
 import TechStackCard from "../_components/tech-stack-card";
 import {
   CompletedProjectsGrid,
@@ -10,16 +9,9 @@ import {
 import { useGetAllBlogs } from "@/hooks/useGetAllBlogs";
 import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 import { useGetAllProjects } from "@/hooks/useGetAllProjects";
-import Recommendations from "../recommendations/page";
-import { AnimatedShinyTextWrapper } from "../_components/ui/animated-shiney-text-wrapper";
-import { ErrorBoundary } from "react-error-boundary";
 import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
-import Link from "next/link";
-import { ArrowBigRight, ChevronRight, Layers } from "lucide-react";
-import ShimmerButton from "@/components/magicui/shimmer-button";
+import { Layers } from "lucide-react";
 import { TextBlock } from "@/components/common/text-block";
-import { PiMediumLogoBold } from "react-icons/pi";
-import { FollowingPointerProjectCard } from "../_components/ui/following-pointer-proj-card";
 import DashedSaperator from "../_components/ui/dashed-saperator";
 import ShimmerBtnWrapper from "../_components/ui/shimmer-btn";
 
@@ -117,10 +109,7 @@ export default function Profile() {
         </div>
       </div>
       <DashedSaperator />
-
-      {/* <div>
-        <Recommendations />
-      </div> */}
+      {/* <Recommendations /> */}
       {/* <DashedSaperator/> */}
 
       {/* <div>

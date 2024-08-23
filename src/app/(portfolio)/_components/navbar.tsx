@@ -32,30 +32,23 @@ export default function Navbar() {
 
       {/* Right Side: Status and Social Icons */}
       <div className="flex items-center gap-2">
-        {/* {adminData?.adminStatus && (
-          <div className="hidden gap-2 sm:block sm:flex-row sm:items-center">
-            <div className="h-2 w-2 rounded-full bg-green-600"></div>
-            <h5 className="text-vsm text-primary-foreground">
-              Available for work
-            </h5>
-          </div>
-        )} */}
         <div className="vs:flex-row flex flex-col gap-2">
           {adminData?.adminSocials.map(
             (social) =>
               social.isPublished && (
-                <div key={social.id}>
+                <div key={social.id} className="relative">
                   <Link
                     href={social.socialHandleLink}
-                    className="h-8 w-8 rounded-full"
+                    className="block h-8 w-8 rounded-full"
                   >
                     <Image
                       src={social.socialHandleImg}
                       width={40}
                       height={40}
                       alt={"social_img"}
-                      className="h-8 w-8 rounded-full object-cover"
+                      className="h-8 w-8 rounded-full object-cover transition duration-300 ease-in-out"
                     />
+                    <span className="absolute inset-0 rounded-full bg-white opacity-0 bg-blend-luminosity blur-lg transition-opacity duration-300 ease-in-out hover:opacity-40"></span>
                   </Link>
                 </div>
               ),

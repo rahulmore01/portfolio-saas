@@ -1,8 +1,5 @@
-import { Button } from "@/components/ui/button";
 import BlogCard from "./blog-card";
-import Link from "next/link";
-import { PiMediumLogoBold } from "react-icons/pi";
-import ButtonWithLink from "@/components/common/btn-with-link";
+import { PiNoteDuotone } from "react-icons/pi";
 import { TextBlock } from "@/components/common/text-block";
 
 interface BlogsData {
@@ -10,9 +7,9 @@ interface BlogsData {
   title: string;
   description: string;
   tags: string[];
-  views?: string | null; // Allow null or undefined
+  views?: string | null;
   articleLink: string;
-  publishingDate: Date; // assuming you're formatting this as a string
+  publishingDate: Date;
   isPublished: boolean;
 }
 
@@ -22,7 +19,7 @@ export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
       <TextBlock
         title="Viral Blogs"
         description="I share my thoughts and experiences on web development, design, and more."
-        icon={<PiMediumLogoBold strokeWidth={1.5} />}
+        icon={<PiNoteDuotone strokeWidth={1.5} />}
         href="/blogs"
         btnText="Blogs"
       />
@@ -30,7 +27,7 @@ export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
       <div className="flex w-full flex-col gap-8">
         {blogsData.map((blog) => (
           <BlogCard
-            key={blog.id} // Pass the id for unique identification
+            key={blog.id}
             id={blog.id} // Ensure all required props are passed
             title={blog.title}
             description={blog.description}

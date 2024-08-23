@@ -4,6 +4,7 @@ import * as React from "react";
 import * as SwitchPrimitives from "@radix-ui/react-switch";
 import { useTheme } from "next-themes";
 import { Moon, MoonStar, Sun } from "lucide-react";
+import { PiMoonStarsDuotone, PiSunDimDuotone } from "react-icons/pi";
 
 interface DarkModeSwitchProps
   extends React.ComponentPropsWithoutRef<typeof SwitchPrimitives.Root> {
@@ -41,9 +42,9 @@ const DarkModeSwitch = React.forwardRef<
       ref={ref}
     >
       {isDarkMode ? (
-        <MoonStar className="h-5 w-5 text-primary-foreground" />
+        <PiMoonStarsDuotone className="h-5 w-5 text-primary-foreground" />
       ) : (
-        <Sun className="h-5 w-5 text-primary-foreground" />
+        <PiSunDimDuotone className="h-5 w-5 text-primary-foreground" />
       )}
     </SwitchPrimitives.Root>
   );

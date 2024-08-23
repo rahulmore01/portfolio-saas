@@ -1,65 +1,55 @@
 import { DarkModeSwitch } from "@/components/ui/dark-mode-switch";
-import {
-  IconBrandX,
-  IconExchange,
-  IconHome,
-  IconNewSection,
-  IconTerminal2,
-} from "@tabler/icons-react";
+import { AiTwotoneHome } from "react-icons/ai";
+import { PiBookmarksSimpleDuotone, PiUserDuotone } from "react-icons/pi";
+import { PiShoppingCartSimpleDuotone } from "react-icons/pi";
+import { PiPhoneDuotone } from "react-icons/pi";
+import { PiMonitorDuotone } from "react-icons/pi";
+import { PiStackDuotone } from "react-icons/pi";
+import { PiArticleDuotone } from "react-icons/pi";
 
 export const sidebarLinks = [
   {
-    title: "Main",
-    icon: (
-      <IconHome className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-    ),
+    title: "Home",
+    icon: <AiTwotoneHome className="h-full w-full" />,
     href: "/home",
   },
   {
-    title: "Home",
-    icon: (
-      <IconHome className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-    ),
-    href: "/home",
+    title: "About",
+    icon: <PiUserDuotone className="h-full w-full" />,
+    href: "/about",
+  },
+  {
+    title: "Blogs",
+    icon: <PiArticleDuotone className="h-full w-full" />,
+    href: "/blogs",
   },
   {
     title: "Products",
-    icon: (
-      <IconTerminal2 className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-    ),
-    href: "/products",
+    icon: <PiShoppingCartSimpleDuotone className="h-full w-full" />,
+    href: "/shop",
   },
   {
-    title: "Components",
-    icon: (
-      <IconNewSection className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-    ),
-    href: "/components",
+    title: "Tech-Stack",
+    icon: <PiStackDuotone className="h-full w-full" />,
+    href: "/tech-stack",
   },
   {
-    title: "Aceternity UI",
-    icon: (
-      <IconExchange className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-    ),
-    href: "/aceternity-ui",
+    title: "Projects",
+    icon: <PiMonitorDuotone className="h-full w-full" />,
+    href: "/projects",
   },
   {
-    title: "Changelog",
-    icon: (
-      <IconExchange className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-    ),
-    href: "/changelog",
+    title: "Contact",
+    icon: <PiPhoneDuotone className="h-full w-full" />,
+    href: "/contact",
   },
   {
-    title: "Twitter",
-    icon: (
-      <IconBrandX className="h-full w-full text-neutral-500 dark:text-neutral-300" />
-    ),
-    href: "https://twitter.com",
+    title: "Resources",
+    icon: <PiBookmarksSimpleDuotone className="h-full w-full" />,
+    href: "/resources",
   },
   {
     title: "Mode",
     icon: <DarkModeSwitch />,
-    href: "#",
   },
 ];

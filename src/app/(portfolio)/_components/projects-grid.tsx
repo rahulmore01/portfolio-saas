@@ -1,10 +1,8 @@
-import { PanelsTopLeft } from "lucide-react";
 import ProjectCard from "./project-card";
 import { TextBlock } from "@/components/common/text-block";
-import { IoCheckmarkDoneCircleOutline } from "react-icons/io5";
-import { IoConstructOutline } from "react-icons/io5";
+import { IoHourglassOutline } from "react-icons/io5";
 import { SiBuymeacoffee } from "react-icons/si";
-
+import { HiOutlineRocketLaunch } from "react-icons/hi2";
 interface ProjectData {
   id: string;
   projectName: string;
@@ -33,7 +31,7 @@ export function CompletedProjectsGrid({
         className="my-10"
         title="Completed Projects"
         description="Worked on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
-        icon={<IoCheckmarkDoneCircleOutline strokeWidth={1.5} />}
+        icon={<HiOutlineRocketLaunch strokeWidth={1.5} />}
         href="projects"
         btnText="Projects"
       />
@@ -74,7 +72,7 @@ export function CurrentProjectsGrid({
         title="Projects in making..."
         description="Working on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
         icon={
-          <IoConstructOutline
+          <IoHourglassOutline
             strokeWidth={1.5}
             className="h-4 w-4 sm:h-5 sm:w-5"
           />

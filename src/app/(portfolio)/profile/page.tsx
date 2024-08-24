@@ -18,6 +18,9 @@ import ShimmerBtnWrapper from "../_components/ui/shimmer-btn";
 import { useGetAllRecommendations } from "@/hooks/useGetAllRecommendations";
 import { RecommendationsGrid } from "../_components/grids/recom-grid";
 import { FaRegStar } from "react-icons/fa6";
+import { CTA } from "../_components/cta";
+import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
+import Footer from "../_components/footer";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
@@ -45,13 +48,31 @@ export default function Profile() {
       {/* <FollowingPointerProjectCard /> */}
       <div>
         <ShimmerBtnWrapper />
-        <TextBlock
-          title="Welcome to my space"
-          description={adminData?.adminBio || ""} // Safely pass the bio as a string
-          icon={null}
-          href="/about"
-          btnText="About"
-        />
+        {
+          <>
+            <div className="hidden md:block">
+              <TextBlock
+                title="Welcome to my space"
+                description={adminData?.adminBio || ""}
+                icon={null}
+                href="/about"
+                btnText="About"
+              />
+            </div>
+            <div className="md:hidden">
+              <TextBlock
+                title="Welcome to my space"
+                description={truncateStringAfterWords(
+                  adminData?.adminBio || "",
+                  30,
+                )}
+                icon={null}
+                href="/about"
+                btnText="About"
+              />
+            </div>
+          </>
+        }
       </div>
 
       <DashedSaperator />
@@ -125,9 +146,10 @@ export default function Profile() {
       </div>
       <DashedSaperator />
 
-      {/* <div>
-        <CTA />
-      </div> */}
+      <CTA />
+      <DashedSaperator />
+
+      <Footer />
     </div>
   );
 }

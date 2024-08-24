@@ -1,12 +1,17 @@
 import "@/app/styles/globals.css";
+import { FloatingDock } from "@/components/aceternity/floating-doc";
+import { FloatingDockItemsList } from "./_components/floating-dock-items-list";
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <main className="flex h-screen w-full max-w-[1400px] flex-col">
+    <main className="relative flex h-screen w-full max-w-[1400px] flex-col font-mukta">
       <section className="w-full overflow-y-auto px-8">{children}</section>
+      <div className="fixed bottom-4 left-1/2 z-50 flex w-full max-w-[90vw] -translate-x-1/2 items-center justify-end sm:max-w-lg md:justify-center">
+        <FloatingDock items={FloatingDockItemsList} />
+      </div>
     </main>
   );
 }

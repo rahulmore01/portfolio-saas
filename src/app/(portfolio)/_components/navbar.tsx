@@ -4,6 +4,7 @@ import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import Image from "next/image";
 import Link from "next/link";
 import { DarkModeSwitch } from "@/components/ui/dark-mode-switch";
+import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
 
 export default function Navbar() {
   const { data: adminData } = useGetAdminProfile();
@@ -26,7 +27,7 @@ export default function Navbar() {
             {adminData?.adminName}
           </h5>
           <h6 className="text-vsm font-thin leading-3 text-secondary">
-            {adminData?.adminOccupation}
+            {truncateStringAfterWords(adminData?.adminOccupation || "", 5)}
           </h6>
         </div>
       </div>

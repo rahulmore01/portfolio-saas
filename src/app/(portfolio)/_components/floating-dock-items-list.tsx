@@ -5,16 +5,15 @@ import {
   PiUserDuotone,
 } from "react-icons/pi";
 import { PiShoppingCartSimpleDuotone } from "react-icons/pi";
-import { PiPhoneDuotone } from "react-icons/pi";
 import { PiMonitorDuotone } from "react-icons/pi";
 import { PiStackDuotone } from "react-icons/pi";
 import { PiArticleDuotone } from "react-icons/pi";
 
 export const FloatingDockItemsList = [
   {
-    title: "Home",
+    title: "Profile",
     icon: <PiDiamondsFourDuotone className="h-full w-full" />,
-    href: "/home",
+    href: "/",
   },
   {
     title: "About",

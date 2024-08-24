@@ -21,7 +21,6 @@ export const TextBlock: React.FC<TextBlockProps> = ({
 }) => {
   return (
     <div className={`${className} flex flex-col items-start justify-center`}>
-      <span className="h-6 w-6 text-primary-foreground">{icon}</span>
       <div className="flex w-full items-center justify-between">
         <h1 className="font-mukta text-lg font-[500] capitalize text-primary md:text-xl">
           {title}

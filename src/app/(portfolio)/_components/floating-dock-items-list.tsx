@@ -1,5 +1,9 @@
-import { AiTwotoneHome } from "react-icons/ai";
-import { PiBookmarksSimpleDuotone, PiUserDuotone } from "react-icons/pi";
+import {
+  PiBookmarksSimpleDuotone,
+  PiDiamondsFourDuotone,
+  PiEnvelopeSimpleDuotone,
+  PiUserDuotone,
+} from "react-icons/pi";
 import { PiShoppingCartSimpleDuotone } from "react-icons/pi";
 import { PiPhoneDuotone } from "react-icons/pi";
 import { PiMonitorDuotone } from "react-icons/pi";
@@ -9,7 +13,7 @@ import { PiArticleDuotone } from "react-icons/pi";
 export const FloatingDockItemsList = [
   {
     title: "Home",
-    icon: <AiTwotoneHome className="h-full w-full" />,
+    icon: <PiDiamondsFourDuotone className="h-full w-full" />,
     href: "/home",
   },
   {
@@ -39,7 +43,8 @@ export const FloatingDockItemsList = [
   },
   {
     title: "Contact",
-    icon: <PiPhoneDuotone className="h-full w-full" />,
+    icon: <PiEnvelopeSimpleDuotone className="h-full w-full" />,
+    // icon: <PiPhoneDuotone className="h-full w-full" />,
     href: "/contact",
   },
   {

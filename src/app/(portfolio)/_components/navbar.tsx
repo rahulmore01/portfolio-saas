@@ -2,30 +2,30 @@
 
 import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import Image from "next/image";
-import { IconBrandLinkedin, IconBrandX } from "@tabler/icons-react";
 import Link from "next/link";
-import ShimmerButton from "@/components/magicui/shimmer-button";
 import { DarkModeSwitch } from "@/components/ui/dark-mode-switch";
 
 export default function Navbar() {
   const { data: adminData } = useGetAdminProfile();
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl items-center justify-between py-4">
+    <div className="mx-auto flex w-full max-w-5xl items-center justify-between border-b border-dashed border-border py-4">
       {/* Left Side: User Info */}
       <div className="flex items-center gap-2">
-        <div className="h-10 w-10 rounded-full">
+        <div className="h-9 w-9 rounded-full">
           <Image
-            src={adminData?.adminImg || "/placeholder.jpg"}
+            src={adminData?.adminImg || "placeholder.jpg"}
             width={40}
             height={40}
             alt={"admin_img"}
             className="h-full w-full rounded-full object-cover"
           />
         </div>
-        <div className="flex flex-col items-start justify-center capitalize">
-          <h5 className="text-base leading-4">{adminData?.adminName}</h5>
-          <h6 className="text-vsm text-gray-500">
+        <div className="flex flex-col items-start justify-center gap-1 font-mukta capitalize">
+          <h5 className="text-base leading-4 text-primary">
+            {adminData?.adminName}
+          </h5>
+          <h6 className="text-vsm font-thin leading-3 text-secondary">
             {adminData?.adminOccupation}
           </h6>
         </div>
@@ -33,11 +33,12 @@ export default function Navbar() {
 
       {/* Right Side: Status and Social Icons */}
       <div className="flex items-center gap-2">
-        <div className="vs:flex-row flex flex-col gap-2">
+        <div className="vs:flex-row vs:flex hidden gap-1">
           {adminData?.adminSocials.map(
             (social, index) =>
               social.isPublished &&
-              index < 2 && (
+              index < 3 &&
+              index > 0 && (
                 <div key={social.id} className="relative">
                   <Link
                     href={social.socialHandleLink}
@@ -48,9 +49,9 @@ export default function Navbar() {
                       width={40}
                       height={40}
                       alt={"social_img"}
-                      className="h-8 w-8 rounded-full object-cover transition duration-300 ease-in-out"
+                      className="h-8 w-8 rounded-full object-cover opacity-90 invert transition duration-300 ease-in-out dark:invert-0"
                     />
-                    <span className="absolute inset-0 rounded-full bg-white opacity-0 bg-blend-luminosity blur-lg transition-opacity duration-300 ease-in-out hover:opacity-40"></span>
+                    <span className="absolute inset-0 z-10 rounded-full bg-black opacity-0 bg-blend-luminosity blur-lg transition-opacity duration-300 ease-in-out hover:opacity-80 dark:bg-white"></span>
                   </Link>
                 </div>
               ),

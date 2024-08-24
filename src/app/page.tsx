@@ -42,7 +42,7 @@ export default async function Home() {
         <Navbar />
         <Profile />
       </HydrationBoundary>
-      <div className="fixed bottom-4 left-1/2 z-50 flex w-full max-w-[90vw] -translate-x-1/2 items-center justify-center sm:max-w-lg">
+      <div className="fixed bottom-4 left-1/2 z-50 flex w-full max-w-[90vw] -translate-x-1/2 items-center justify-end sm:max-w-lg md:justify-center">
         {/* <div className="fixed bottom-4 left-1/2 z-50 w-full max-w-[90vw] -translate-x-1/2 sm:max-w-lg"> */}
         <FloatingDock items={FloatingDockItemsList} />
       </div>

@@ -15,12 +15,17 @@ import { TextBlock } from "@/components/common/text-block";
 import DashedSaperator from "../_components/ui/dashed-saperator";
 import ShimmerBtnWrapper from "../_components/ui/shimmer-btn";
 
+import { useGetAllRecommendations } from "@/hooks/useGetAllRecommendations";
+import { RecommendationsGrid } from "../_components/grids/recom-grid";
+import { FaRegStar } from "react-icons/fa6";
+
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
   const { data: projectsData } = useGetAllProjects();
 
   const { data: blogsData } = useGetAllBlogs();
   const { data: techStackData } = useGetAllTechStacks();
+  const { data: recommendationData } = useGetAllRecommendations();
 
   const currentProjectsData =
     projectsData?.filter((project) => !project.isCompleted) || [];
@@ -100,8 +105,25 @@ export default function Profile() {
         </div>
       </div>
       <DashedSaperator />
-      {/* <Recommendations /> */}
-      {/* <DashedSaperator/> */}
+      <div className="flex w-full flex-col">
+        <TextBlock
+          title="Client Words"
+          description="Programming tech stack that i mostly use for building web apps with ease."
+          icon={
+            <FaRegStar strokeWidth={1.5} className="h-4 w-4 sm:h-5 sm:w-5" />
+          }
+          href="/tech-stack"
+          btnText="Tech-Stack"
+        />
+        {recommendationData?.length ? (
+          <RecommendationsGrid recommendationData={recommendationData} />
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            No recommendation found.
+          </p>
+        )}
+      </div>
+      <DashedSaperator />
 
       {/* <div>
         <CTA />

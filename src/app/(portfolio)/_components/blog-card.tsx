@@ -54,6 +54,7 @@ export default function BlogCard({
           className="flex flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border bg-muted-foreground px-2 py-[6px] text-sm font-[500] text-primary"
           href={articleLink}
           btnText="Read More"
+          newTab={true}
         />
 
         <TagsWithIcons tags={tags} />

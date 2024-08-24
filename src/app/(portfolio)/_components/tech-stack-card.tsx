@@ -19,7 +19,7 @@ const TechStackCard: React.FC<TechStackCardProps> = ({
 
   return (
     <div
-      className="flex w-full items-center justify-start gap-3 rounded-xl border border-border px-4 py-2 dark:bg-card"
+      className="flex w-full items-center justify-start gap-3 rounded-xl border border-border px-4 py-2 transition-all duration-500 ease-in-out hover:bg-muted dark:bg-card"
       key={id}
     >
       <div className="grid h-9 w-9 place-items-center">

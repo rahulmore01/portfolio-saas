@@ -11,6 +11,7 @@ import { FloatingDock } from "@/components/aceternity/floating-doc";
 import { FloatingDockItemsList } from "./(portfolio)/_components/floating-dock-items-list";
 import { allTechStacks } from "@/utils/queries/public/get-all-tech-stacks";
 import { allBlogs } from "@/utils/queries/public/get-all-blogs";
+import { allRecommendation } from "@/utils/queries/public/get-all-recom";
 
 export default async function Home() {
   const queryClient = new QueryClient();
@@ -30,9 +31,13 @@ export default async function Home() {
     queryKey: ["get-all-techstacks"],
     queryFn: () => allTechStacks(),
   });
+  await queryClient.prefetchQuery({
+    queryKey: ["get-recommendation"],
+    queryFn: () => allRecommendation(),
+  });
 
   return (
-    <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col space-y-10 px-4 py-4 sm:py-8">
+    <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col space-y-10 py-4 sm:py-8">
       <HydrationBoundary state={dehydrate(queryClient)}>
         <Navbar />
         <Profile />

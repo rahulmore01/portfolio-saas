@@ -1,5 +1,5 @@
 import BlogCard from "./blog-card";
-import { PiNoteDuotone } from "react-icons/pi";
+import { MdOutlineSubject } from "react-icons/md";
 import { TextBlock } from "@/components/common/text-block";
 
 interface BlogsData {
@@ -19,7 +19,7 @@ export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
       <TextBlock
         title="Viral Blogs"
         description="I share my thoughts and experiences on web development, design, and more."
-        icon={<PiNoteDuotone strokeWidth={1.5} />}
+        icon={<MdOutlineSubject strokeWidth={1} />}
         href="/blogs"
         btnText="Blogs"
       />

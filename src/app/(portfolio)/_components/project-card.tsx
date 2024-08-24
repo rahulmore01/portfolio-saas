@@ -1,10 +1,6 @@
 import { useState } from "react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import Image from "next/image";
-import { FolderGit } from "lucide-react";
-import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
 import { ProjectType } from "@/utils/types/globals";
 import CustomCursor from "./ui/custom-cursor";
 

@@ -1,5 +1,6 @@
-import { ArrowUpRight, MoveUpRight, Plus } from "lucide-react";
+import { MoveUpRight } from "lucide-react";
 import ButtonWithLink from "./btn-with-link";
+import React from "react";
 
 interface TextBlockProps {
   className?: string;

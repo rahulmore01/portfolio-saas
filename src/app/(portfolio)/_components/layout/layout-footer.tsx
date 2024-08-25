@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import DashedSaperator from "../ui/dashed-saperator";
+import Link from "next/link";
 
 const LayoutFooter = () => {
   return (
@@ -10,9 +11,14 @@ const LayoutFooter = () => {
         <p className="text-xs text-secondary">© 2024. All rights reserved.</p>
         <p className="text-xs text-secondary">
           Designed & Developed By
-          <span className="ml-1 font-[400] text-primary-foreground">
+          <Link
+            href={`${process.env.NEXT_PUBLIC_ADMIN_TWITTER}`}
+            className="ml-1 font-[400] text-primary-foreground"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
             Rahul More
-          </span>
+          </Link>
         </p>
       </div>
     </footer>

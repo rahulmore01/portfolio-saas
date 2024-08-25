@@ -36,6 +36,8 @@ export default function UpdateAdminProfileForm({
   const { data: adminData, isLoading } = useQuery({
     queryKey: ["admin", profileId],
     queryFn: () => getAdminProfileById(profileId),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 
   const form = useForm<z.infer<typeof adminProfileSchema>>({

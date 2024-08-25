@@ -35,6 +35,8 @@ export default function UpdateCareerForm({
   const { data, isLoading } = useQuery({
     queryKey: ["get-professional-career", carrierId],
     queryFn: () => careerByIdAction(carrierId),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
   const form = useForm<z.infer<typeof careerSchema>>({
     resolver: zodResolver(careerSchema),

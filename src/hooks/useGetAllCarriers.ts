@@ -5,5 +5,7 @@ export const useGetAllCarriers = () => {
   return useQuery({
     queryKey: ["get-all-carriers"],
     queryFn: () => allCarriers(),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 };

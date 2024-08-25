@@ -5,5 +5,7 @@ export const useGetAllApps = () => {
   return useQuery({
     queryKey: ["get-apps"],
     queryFn: () => allApps(),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 };

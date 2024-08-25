@@ -63,7 +63,15 @@ const ProfileFooter = () => {
             © 2024. All rights reserved.
           </p>
           <p className="text-xs text-secondary">
-            Designed & Developed By Rahul More
+            Designed & Developed By
+            <Link
+              href={`${process.env.NEXT_PUBLIC_ADMIN_TWITTER}`}
+              className="ml-1 font-[400] text-primary-foreground"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Rahul More
+            </Link>
           </p>
         </div>
       </div>

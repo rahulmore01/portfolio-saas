@@ -49,6 +49,8 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
   const { data, isLoading } = useQuery({
     queryKey: ["get-tech-stack", tsid],
     queryFn: () => techStackByIdAction(tsid),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
     (index: number, fileUrl: string) => {
       form.setValue("techStackImg", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   const onSubmit = useCallback(
@@ -95,14 +97,14 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
         console.error("Error updating tech stack:", error);
       }
     },
-    [tsid, toast, router, form]
+    [tsid, toast, router, form],
   );
 
   const handleTagInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       setInputValue(e.target.value);
     },
-    []
+    [],
   );
 
   if (isLoading) {
@@ -175,7 +177,7 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
                       setTags,
                       form,
                       inputValue,
-                      setInputValue
+                      setInputValue,
                     )
                   }
                 />

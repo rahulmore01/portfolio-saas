@@ -44,6 +44,8 @@ export default function UpdateQualityForm({
   const { data, isLoading } = useQuery({
     queryKey: ["get-quality", qualityId],
     queryFn: () => qualityByIdAction(qualityId),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 
   useEffect(() => {

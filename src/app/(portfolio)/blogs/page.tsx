@@ -1,33 +1,38 @@
 "use client";
-import { checkRole } from "@/utils/auth/roles";
 import BlogsGrid from "../_components/blogs-grid";
 import { useGetAllBlogs } from "@/hooks/useGetAllBlogs";
+import ButtonWithLink from "@/components/common/btn-with-link";
+import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
+import { FaMedium } from "react-icons/fa6";
 
 export default function BlogsPage() {
   const { data: blogsData } = useGetAllBlogs();
+  const { data: AdminData } = useGetAdminProfile();
 
   return (
-    <section>
-      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed shadow-sm">
-        <div>
-          {checkRole("admin") && (
-            <button className="text-red-500 bg-yellow-500">create blogs</button>
-          )}
-        </div>
-        <div className="flex flex-col items-center text-center">
-          {!blogsData?.length ? (
-            <>
-              <h3 className="text-2xl font-bold tracking-tight">
-                You have no documents
-              </h3>
-              <p className="text-sm text-muted-foreground mb-3">
-                Documents will show here once you&apos;ve created documents
-              </p>
-            </>
-          ) : (
+    <section className="flex w-full flex-col">
+      <div className="flex flex-col items-center">
+        {!blogsData?.length ? (
+          <>
+            <h3 className="text-2xl font-bold tracking-tight">
+              You have no documents
+            </h3>
+            <p className="mb-3 text-sm text-muted-foreground">
+              Documents will show here once you&apos;ve created documents
+            </p>
+          </>
+        ) : (
+          <div className="flex w-full flex-col">
             <BlogsGrid blogsData={blogsData} />
-          )}
-        </div>
+            <ButtonWithLink
+              href={`${AdminData?.adminSocials[0].socialHandleLink}`}
+              newTab={true}
+              icon={<FaMedium className="h-5 w-5" />}
+              btnText="More Blogs"
+              className="mx-auto my-14 w-full max-w-[400px] gap-2 bg-primary px-10 py-2 text-sm font-normal text-muted hover:bg-primary-foreground"
+            />
+          </div>
+        )}
       </div>
     </section>
   );

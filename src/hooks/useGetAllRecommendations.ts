@@ -5,5 +5,7 @@ export const useGetAllRecommendations = () => {
   return useQuery({
     queryKey: ["get-recommendation"],
     queryFn: () => allRecommendation(),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 };

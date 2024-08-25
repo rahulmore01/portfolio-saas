@@ -47,6 +47,8 @@ export default function UpdateEducationForm({
   const { data, isLoading } = useQuery({
     queryKey: ["get-education", eduId],
     queryFn: () => educationByIdAction(eduId),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 
   useEffect(() => {

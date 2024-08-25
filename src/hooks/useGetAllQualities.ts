@@ -5,5 +5,7 @@ export const useGetAllQulities = () => {
   return useQuery({
     queryKey: ["get-all-qualities"],
     queryFn: () => allQualities(),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 };

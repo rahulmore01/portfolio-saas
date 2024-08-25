@@ -34,6 +34,8 @@ export default function UpdateBlogForm({ blogid }: BlogFormProps) {
   const { data, isLoading } = useQuery({
     queryKey: ["get-blog", blogid],
     queryFn: () => blogByIdAction(blogid),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 
   const form = useForm<z.infer<typeof blogSchema>>({

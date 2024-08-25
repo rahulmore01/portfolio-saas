@@ -36,6 +36,8 @@ export default function UpdateResourceForm({
   const { data: resourceData, isLoading } = useQuery({
     queryKey: ["resource", resourceId],
     queryFn: () => getResourceById(resourceId),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
   // console.log("🚀 ~ resourceData:", resourceData);
 
@@ -64,7 +66,7 @@ export default function UpdateResourceForm({
             id: link.id || "",
             resourceName: link.resourceName || "",
             resourceLink: link.resourceLink || "",
-          })
+          }),
         ),
       });
     }
@@ -75,7 +77,7 @@ export default function UpdateResourceForm({
     (index: number, fileUrl: string) => {
       form.setValue("tagImg", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   async function onSubmit(values: z.infer<typeof updateResourceSchema>) {

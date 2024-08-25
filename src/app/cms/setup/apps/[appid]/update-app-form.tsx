@@ -47,6 +47,8 @@ export default function UpdateAppForm({ appId }: AppFormProps) {
   const { data, isLoading } = useQuery({
     queryKey: ["get-app", appId],
     queryFn: () => appByIdAction(appId),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 
   // Update form values when data is fetched
@@ -66,7 +68,7 @@ export default function UpdateAppForm({ appId }: AppFormProps) {
     (index: number, fileUrl: string) => {
       form.setValue("appImg", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   // Handle form submission

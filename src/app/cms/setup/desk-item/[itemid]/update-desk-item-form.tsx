@@ -43,6 +43,8 @@ export default function UpdateDeskItemsForm({ deskItemId }: DeskItemFormProps) {
   const { data, isLoading } = useQuery({
     queryKey: ["get-desk-item", deskItemId],
     queryFn: () => deskItemByIdAction(deskItemId),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function UpdateDeskItemsForm({ deskItemId }: DeskItemFormProps) {
     (index: number, fileUrl: string) => {
       form.setValue("accessoryImg", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   async function onSubmit(values: z.infer<typeof deskItemSchema>) {

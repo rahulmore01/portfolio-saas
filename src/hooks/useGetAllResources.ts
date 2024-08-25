@@ -5,5 +5,7 @@ export const useGetAllResources = () => {
   return useQuery({
     queryKey: ["get-resources"],
     queryFn: () => allResources(),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 };

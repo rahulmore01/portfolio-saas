@@ -37,6 +37,7 @@ export default function UpdateRecommendationForm({
     queryKey: ["recommendation", recomId],
     queryFn: () => getRecommendationById(recomId),
     refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 
   const form = useForm<z.infer<typeof recommendationSchema>>({
@@ -66,7 +67,7 @@ export default function UpdateRecommendationForm({
     (index: number, fileUrl: string) => {
       form.setValue("recommendersImg", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   async function onSubmit(values: z.infer<typeof recommendationSchema>) {

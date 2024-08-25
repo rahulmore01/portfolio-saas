@@ -5,5 +5,7 @@ export const useGetAllEducation = () => {
   return useQuery({
     queryKey: ["get-all-education"],
     queryFn: () => allEducation(),
+    refetchOnWindowFocus: false,
+    staleTime: 10 * 60 * 1000,
   });
 };

@@ -4,7 +4,6 @@ import { useGetAllCarriers } from "@/hooks/useGetAllCarriers";
 import { useGetAllEducation } from "@/hooks/useGetAllEducation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useGetAllQulities } from "@/hooks/useGetAllQualities";
-import { CTA } from "../_components/cta";
 
 export default function AboutPage() {
   const { data: careersData } = useGetAllCarriers();

@@ -2,48 +2,48 @@
 
 import React from "react";
 import { useGetAllEducation } from "@/hooks/useGetAllEducation";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SectionHeading } from "@/components/common/section-head";
 
 export function EducationSection() {
   const { data: educationsData } = useGetAllEducation();
 
   return (
-    <section className="mb-8">
-      <h2 className="mb-4 text-[1rem] font-thin text-primary-foreground opacity-80">
-        Education
-      </h2>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {educationsData?.map((education) => (
-          <Card
+    <section className="w-full">
+      <SectionHeading title="Education" />
+      <div className="my-14 flex flex-col gap-8">
+        {educationsData?.map((education, index) => (
+          <div
             key={education.id}
-            className="rounded-[10px] border border-border bg-white p-4 transition-shadow duration-200 hover:shadow-lg"
+            className={`flex flex-col gap-2 rounded-lg border border-border p-4 ${
+              educationsData.length === 1
+                ? "w-full"
+                : `w-full max-w-[800px] ${
+                    index % 2 === 0 ? "self-start" : "self-end"
+                  }`
+            }`}
           >
-            <CardHeader>
-              <CardTitle className="text-md overflow-hidden truncate text-ellipsis whitespace-nowrap font-bold leading-6 opacity-90">
-                {education.qualification} from {education.collegeName}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="font-mukta text-sm font-thin text-primary-foreground opacity-80">
-                Duration: {education.duration}
+            <div className="flex items-center justify-between">
+              <span className="text-base font-bold capitalize text-primary">
+                {education.qualification}
+              </span>
+              <p className="text-vsm font-mukta font-thin capitalize tracking-wide text-primary-foreground opacity-80">
+                {education.gpa}
               </p>
-              <p className="font-mukta text-sm font-thin text-primary-foreground opacity-80">
-                GPA: {education.gpa}
+            </div>
+            <div className="flex items-center justify-between">
+              <div className="text-sm font-bold capitalize text-primary-foreground">
+                {education.collegeName}
+              </div>
+              <p className="text-vsm font-mukta font-thin text-primary-foreground opacity-80">
+                {education.duration}
               </p>
-              {education.achievement && (
-                <p className="font-mukta text-sm font-thin text-primary-foreground opacity-80">
-                  Achievement: {education.achievement}
-                </p>
-              )}
-              <p
-                className={`mt-2 text-sm font-medium ${
-                  education.isPublished ? "text-green-600" : "text-red-600"
-                }`}
-              >
-                {education.isPublished ? "Published" : "Unpublished"}
-              </p>
-            </CardContent>
-          </Card>
+            </div>
+            {education.achievement && (
+              <div className="mt-2 text-sm font-thin text-primary-foreground opacity-80">
+                {education.achievement}
+              </div>
+            )}
+          </div>
         ))}
       </div>
     </section>

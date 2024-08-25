@@ -45,7 +45,9 @@ export default async function AboutPage() {
         <ProfileSection />
         <DashedSaperator />
         <ProfessionalCareerSection />
+        <DashedSaperator />
         <EducationSection />
+        <DashedSaperator />
         <QualitiesSection />
       </HydrationBoundary>
     </div>

@@ -2,42 +2,39 @@
 
 import React from "react";
 import { useGetAllCarriers } from "@/hooks/useGetAllCarriers";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SectionHeading } from "@/components/common/section-head";
 
 export function ProfessionalCareerSection() {
   const { data: careersData } = useGetAllCarriers();
 
   return (
-    <section className="w-full bg-red-400">
+    <section className="w-full">
       <SectionHeading title="Professional Career" />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {careersData?.map((career) => (
-          <Card
+      <div className="my-14 flex flex-col gap-8">
+        {careersData?.map((career, index) => (
+          <div
             key={career.id}
-            className="rounded-[10px] border border-border bg-white p-4 transition-shadow duration-200 hover:shadow-lg"
+            className={`flex w-full max-w-[800px] flex-col gap-2 rounded-lg border border-border p-4 ${
+              index % 2 === 0 ? "self-start" : "self-end"
+            }`}
           >
-            <CardHeader>
-              <CardTitle className="text-md overflow-hidden truncate text-ellipsis whitespace-nowrap font-bold leading-6 opacity-90">
-                {career.positionInOrg} at {career.orgName}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="font-mukta text-sm font-thin text-primary-foreground opacity-80">
-                Duration: {career.duration}
+            <div className="vs:flex-row vs:items-center flex flex-col items-start justify-between">
+              <span className="text-base font-bold capitalize text-primary">
+                {career.orgName}
+              </span>
+              <p className="text-vsm font-mukta font-thin capitalize tracking-wide text-primary-foreground opacity-80">
+                {career.workLocation}
               </p>
-              <p className="font-mukta text-sm font-thin text-primary-foreground opacity-80">
-                Location: {career.workLocation}
+            </div>
+            <div className="vs:flex-row vs:items-center flex flex-col items-start justify-between">
+              <div className="text-sm font-bold capitalize text-primary-foreground">
+                {career.positionInOrg}
+              </div>
+              <p className="text-vsm font-mukta font-thin text-primary-foreground opacity-80">
+                {career.duration}
               </p>
-              <p
-                className={`mt-2 text-sm font-medium ${
-                  career.isPublished ? "text-green-600" : "text-red-600"
-                }`}
-              >
-                {career.isPublished ? "Published" : "Unpublished"}
-              </p>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         ))}
       </div>
     </section>

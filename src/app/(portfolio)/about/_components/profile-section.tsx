@@ -29,6 +29,7 @@ export function ProfileSection() {
         onMouseEnter={() => setCursorVisible(true)}
         onMouseLeave={() => setCursorVisible(false)}
         target="_blank"
+        rel="noreferrer"
       >
         <Image
           height={300}

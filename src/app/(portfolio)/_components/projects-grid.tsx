@@ -1,8 +1,8 @@
 import ProjectCard from "./project-card";
-import { TextBlock } from "@/components/common/text-block";
 import { IoHourglassOutline } from "react-icons/io5";
 import { SiBuymeacoffee } from "react-icons/si";
 import { HiOutlineRocketLaunch } from "react-icons/hi2";
+import { SectionHeadWithBtn } from "@/components/common/section-head";
 interface ProjectData {
   id: string;
   projectName: string;
@@ -27,7 +27,7 @@ export function CompletedProjectsGrid({
 }) {
   return (
     <div className="flex flex-col">
-      <TextBlock
+      <SectionHeadWithBtn
         className="my-10"
         title="Completed Projects"
         description="Worked on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
@@ -68,7 +68,7 @@ export function CurrentProjectsGrid({
 }) {
   return (
     <div className="flex w-full flex-col gap-14">
-      <TextBlock
+      <SectionHeadWithBtn
         title="Currently building..."
         description="Working on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
         icon={
@@ -113,7 +113,7 @@ export function PremiumProjectsGrid({
 }) {
   return (
     <div className="flex flex-col">
-      <TextBlock
+      <SectionHeadWithBtn
         title="Products To sell"
         description="Working on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
         icon={

@@ -20,12 +20,12 @@ export default async function DashboardLayout({
     queryFn: () => adminProfile(),
   });
   return (
-    <main className="relative mx-auto flex h-screen w-full max-w-5xl flex-col overflow-hidden font-mukta">
+    <main className="relative mx-auto flex h-auto w-full max-w-5xl flex-col overflow-y-auto font-mukta">
       <HydrationBoundary state={dehydrate(queryClient)}>
         <Navbar />
       </HydrationBoundary>
 
-      <section className="h-full w-full overflow-y-auto px-8">
+      <section className="h-full w-full overflow-y-auto py-4 sm:py-6">
         {children}
       </section>
       <LayoutFooter />

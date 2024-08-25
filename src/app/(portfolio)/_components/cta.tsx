@@ -3,6 +3,7 @@ import React from "react";
 import ctaImg from "../../../../public/ss.png";
 import ButtonWithLink from "@/components/common/btn-with-link";
 import CopyEmailButton from "./buttons/copy-email-btn";
+import { AiTwotoneMail } from "react-icons/ai";
 
 export function CTA() {
   return (
@@ -18,9 +19,10 @@ export function CTA() {
         </p>
         <div className="flex space-x-4">
           <ButtonWithLink
-            btnText="Contact Me"
+            btnText="Connect"
             href="/contact"
             className="rounded-md border border-border bg-muted px-3 py-1 sm:px-4 sm:py-2 sm:text-base"
+            icon={<AiTwotoneMail className="mr-1 h-4 w-4" />}
           />
           <CopyEmailButton />
         </div>

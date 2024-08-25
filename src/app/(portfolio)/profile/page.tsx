@@ -11,7 +11,6 @@ import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 import { useGetAllProjects } from "@/hooks/useGetAllProjects";
 import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import { Layers } from "lucide-react";
-import { TextBlock } from "@/components/common/text-block";
 import DashedSaperator from "../_components/ui/dashed-saperator";
 import ShimmerBtnWrapper from "../_components/buttons/shimmer-btn";
 
@@ -21,6 +20,7 @@ import { FaRegStar } from "react-icons/fa6";
 import { CTA } from "../_components/cta";
 import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
 import ProfileFooter from "../_components/profile-footer";
+import { SectionHeadWithBtn } from "@/components/common/section-head";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
@@ -51,7 +51,7 @@ export default function Profile() {
         {
           <>
             <div className="hidden md:block">
-              <TextBlock
+              <SectionHeadWithBtn
                 title="Welcome to my space"
                 description={adminData?.adminBio || ""}
                 icon={null}
@@ -60,7 +60,7 @@ export default function Profile() {
               />
             </div>
             <div className="md:hidden">
-              <TextBlock
+              <SectionHeadWithBtn
                 title="Welcome to my space"
                 description={truncateStringAfterWords(
                   adminData?.adminBio || "",
@@ -111,7 +111,7 @@ export default function Profile() {
       <DashedSaperator />
 
       <div>
-        <TextBlock
+        <SectionHeadWithBtn
           title="Favourite Stack"
           description="Programming tech stack that i mostly use for building web apps with ease."
           icon={<Layers strokeWidth={1.5} className="h-4 w-4 sm:h-5 sm:w-5" />}
@@ -127,7 +127,7 @@ export default function Profile() {
       </div>
       <DashedSaperator />
       <div className="flex w-full flex-col">
-        <TextBlock
+        <SectionHeadWithBtn
           title="Client Words"
           description="Programming tech stack that i mostly use for building web apps with ease."
           icon={

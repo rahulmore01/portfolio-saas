@@ -15,7 +15,7 @@ const ProfileFooter = () => {
 
       <div className="flex flex-col items-center gap-4 pt-8">
         <DarkModeSwitch />
-        <div className="vs:flex-row vs:flex hidden gap-1">
+        <div className="flex gap-1">
           {adminData?.adminSocials.map(
             (social) =>
               social.isPublished && (

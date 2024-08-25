@@ -1,24 +1,38 @@
+import Image from "next/image";
 import React from "react";
+import ctaImg from "../../../../public/ss.png";
+import ButtonWithLink from "@/components/common/btn-with-link";
+import CopyEmailButton from "./buttons/copy-email-btn";
 
 export function CTA() {
   return (
-    <div className="flex h-full flex-col items-center justify-center rounded-lg bg-gray-100 p-8 shadow-lg dark:bg-gray-800">
-      <h2 className="mb-4 text-center text-3xl font-bold text-gray-900 dark:text-white">
-        Let's Build Your Dream Project Together
-      </h2>
-      <p className="mb-6 max-w-xl text-center text-gray-700 dark:text-gray-300">
-        I’m dedicated to turning your vision into reality. Whether you’re
-        looking to develop a brand-new application or enhance an existing one,
-        I’m here to help. Let's collaborate and create something truly
-        remarkable.
-      </p>
-      <div className="flex space-x-4">
-        <button className="transform rounded-lg bg-blue-500 px-6 py-2 font-semibold text-white shadow-md transition duration-300 ease-in-out hover:scale-105 hover:bg-blue-600">
-          Hire Me
-        </button>
-        <button className="transform rounded-lg border border-blue-500 bg-transparent px-6 py-2 font-semibold text-blue-500 shadow-md transition duration-300 ease-in-out hover:scale-105 hover:bg-blue-500 hover:text-white">
-          Contact
-        </button>
+    <div className="group relative mx-auto flex w-full max-w-[900px] justify-items-center overflow-hidden rounded-xl border border-border">
+      <div className="flex w-full flex-col items-start justify-center space-y-4 rounded-md p-6 text-start md:max-w-[400px] lg:max-w-[500px]">
+        <h2 className="text-md font-semibold text-primary sm:text-lg">
+          Let's Collaborate?
+        </h2>
+        <p className="font-base text-sm text-primary-foreground opacity-80 sm:text-base">
+          I’m dedicated to turning your vision into reality. Whether you’re
+          looking to develop a brand-new application or enhance an existing one,
+          I’m here to help.
+        </p>
+        <div className="flex space-x-4">
+          <ButtonWithLink
+            btnText="Contact Me"
+            href="/contact"
+            className="rounded-md border border-border bg-muted px-3 py-1 sm:px-4 sm:py-2 sm:text-base"
+          />
+          <CopyEmailButton />
+        </div>
+      </div>
+      <div className="absolute -bottom-[220px] -right-28 hidden transform items-center justify-center rounded-md border border-border transition-transform duration-700 ease-in-out group-hover:scale-105 md:block md:h-[400px] md:w-[400px] lg:-right-10">
+        <Image
+          height={300}
+          width={320}
+          alt="ctaImg.png"
+          src={ctaImg}
+          className="h-auto w-full rounded-md object-contain p-1 dark:invert"
+        />
       </div>
     </div>
   );

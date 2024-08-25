@@ -50,9 +50,9 @@ export default function Navbar() {
                       width={40}
                       height={40}
                       alt={"social_img"}
-                      className="h-8 w-8 rounded-full object-cover opacity-90 invert transition duration-300 ease-in-out dark:invert-0"
+                      className="h-8 w-8 rounded-full object-cover opacity-90 invert transition duration-300 ease-in-out dark:opacity-70 dark:invert-0"
                     />
-                    <span className="absolute inset-0 z-10 rounded-full bg-black opacity-0 bg-blend-luminosity blur-lg transition-opacity duration-300 ease-in-out hover:opacity-80 dark:bg-white"></span>
+                    <span className="z-5 absolute inset-0 rounded-full bg-black/[0.01] opacity-0 bg-blend-luminosity blur-md transition-opacity duration-300 ease-in-out hover:opacity-30 dark:bg-white"></span>
                   </Link>
                 </div>
               ),

@@ -4,12 +4,15 @@ import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import DashedSaperator from "./ui/dashed-saperator";
 
 const Footer = () => {
   const { data: adminData } = useGetAdminProfile();
 
   return (
-    <footer className="w-full">
+    <footer className="w-full space-y-10">
+      <DashedSaperator />
+
       <div className="flex flex-col items-center gap-4">
         <DarkModeSwitch />
         <div className="vs:flex-row vs:flex hidden gap-1">
@@ -26,9 +29,9 @@ const Footer = () => {
                       width={40}
                       height={40}
                       alt={"social_img"}
-                      className="h-8 w-8 rounded-full object-cover opacity-90 invert transition duration-300 ease-in-out dark:invert-0"
+                      className="h-8 w-8 rounded-full object-cover opacity-90 invert transition duration-300 ease-in-out dark:opacity-70 dark:invert-0"
                     />
-                    <span className="absolute inset-0 z-10 rounded-full opacity-0 bg-blend-luminosity blur-lg transition-opacity duration-300 ease-in-out hover:opacity-80 dark:bg-white"></span>
+                    <span className="z-5 absolute inset-0 rounded-full bg-black/[0.01] opacity-0 bg-blend-luminosity blur-md transition-opacity duration-300 ease-in-out hover:opacity-30 dark:bg-white"></span>
                   </Link>
                 </div>
               ),
@@ -55,7 +58,7 @@ const Footer = () => {
           </p>
         </div>
 
-        <div className="relative mt-4 flex w-full items-center justify-between font-mukta font-thin">
+        <div className="vs:flex-row vs:gap-0 relative mt-4 flex w-full flex-col items-center justify-between gap-1 font-mukta font-thin">
           <p className="text-xs text-secondary">
             © 2024. All rights reserved.
           </p>

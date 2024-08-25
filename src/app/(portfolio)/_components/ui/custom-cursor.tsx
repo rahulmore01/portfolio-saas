@@ -35,6 +35,7 @@ const CustomCursor: React.FC<CustomCursorProps> = ({
         pointerEvents: "none",
         zIndex: 1000,
       }}
+      className="hidden md:block"
     >
       <div
         className={

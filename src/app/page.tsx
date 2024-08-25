@@ -12,6 +12,7 @@ import { FloatingDockItemsList } from "./(portfolio)/_components/floating-dock-i
 import { allTechStacks } from "@/utils/queries/public/get-all-tech-stacks";
 import { allBlogs } from "@/utils/queries/public/get-all-blogs";
 import { allRecommendation } from "@/utils/queries/public/get-all-recom";
+import Footer from "./(portfolio)/_components/footer";
 
 export default async function Home() {
   const queryClient = new QueryClient();
@@ -37,10 +38,13 @@ export default async function Home() {
   });
 
   return (
+    // <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col space-y-10 py-4 sm:py-8 ">
     <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col space-y-10 py-4 sm:py-8">
       <HydrationBoundary state={dehydrate(queryClient)}>
         <Navbar />
         <Profile />
+
+        <Footer />
       </HydrationBoundary>
       <div className="fixed bottom-4 left-1/2 z-50 flex w-full max-w-[90vw] -translate-x-1/2 items-center justify-end sm:max-w-lg md:justify-center">
         {/* <div className="fixed bottom-4 left-1/2 z-50 w-full max-w-[90vw] -translate-x-1/2 sm:max-w-lg"> */}

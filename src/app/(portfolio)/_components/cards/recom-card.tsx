@@ -48,7 +48,7 @@ export function RecommendationCard({
             </p>
           </div>
         </div>
-        <div className="text-vsm vsm:block hidden text-end font-[200] text-primary-foreground">
+        <div className="text-vsm vs:block hidden text-end font-[200] text-primary-foreground">
           {formattedDate}
         </div>
       </div>

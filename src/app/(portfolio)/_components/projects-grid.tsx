@@ -69,7 +69,7 @@ export function CurrentProjectsGrid({
   return (
     <div className="flex w-full flex-col gap-14">
       <TextBlock
-        title="Projects in making..."
+        title="Currently building..."
         description="Working on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
         icon={
           <IoHourglassOutline

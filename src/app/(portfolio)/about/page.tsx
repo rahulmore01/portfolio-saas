@@ -4,6 +4,7 @@ import { useGetAllCarriers } from "@/hooks/useGetAllCarriers";
 import { useGetAllEducation } from "@/hooks/useGetAllEducation";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useGetAllQulities } from "@/hooks/useGetAllQualities";
+import { CTA } from "../_components/cta";
 
 export default function AboutPage() {
   const { data: careersData } = useGetAllCarriers();
@@ -11,8 +12,9 @@ export default function AboutPage() {
   const { data: qualitiesData } = useGetAllQulities();
 
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-3xl font-bold text-center mb-8">About Me</h1>
+    <div className="container mx-auto w-full p-6">
+      <CTA />
+      <h1 className="mb-8 text-center text-3xl font-bold">About Me</h1>
       <Tabs defaultValue="career" className="w-full">
         <TabsList className="justify-center">
           <TabsTrigger value="career">Professional Career</TabsTrigger>
@@ -22,11 +24,11 @@ export default function AboutPage() {
 
         <TabsContent value="career">
           <div className="space-y-4">
-            <h2 className="text-2xl font-semibold mb-4">Professional Career</h2>
-            <ul className="list-disc list-inside">
+            <h2 className="mb-4 text-2xl font-semibold">Professional Career</h2>
+            <ul className="list-inside list-disc">
               {careersData?.map((career) => (
                 <li key={career.id}>
-                  <div className="p-4 border rounded-lg shadow-sm">
+                  <div className="rounded-lg border p-4 shadow-sm">
                     <h3 className="text-xl font-semibold">
                       {career.positionInOrg} at {career.orgName}
                     </h3>
@@ -50,11 +52,11 @@ export default function AboutPage() {
 
         <TabsContent value="education">
           <div className="space-y-4">
-            <h2 className="text-2xl font-semibold mb-4">Education</h2>
-            <ul className="list-disc list-inside">
+            <h2 className="mb-4 text-2xl font-semibold">Education</h2>
+            <ul className="list-inside list-disc">
               {educationsData?.map((education) => (
                 <li key={education.id}>
-                  <div className="p-4 border rounded-lg shadow-sm">
+                  <div className="rounded-lg border p-4 shadow-sm">
                     <h3 className="text-xl font-semibold">
                       {education.qualification} from {education.collegeName}
                     </h3>
@@ -83,11 +85,11 @@ export default function AboutPage() {
 
         <TabsContent value="qualities">
           <div className="space-y-4">
-            <h2 className="text-2xl font-semibold mb-4">Qualities</h2>
-            <ul className="list-disc list-inside">
+            <h2 className="mb-4 text-2xl font-semibold">Qualities</h2>
+            <ul className="list-inside list-disc">
               {qualitiesData?.map((quality) => (
                 <li key={quality.id}>
-                  <div className="p-4 border rounded-lg shadow-sm">
+                  <div className="rounded-lg border p-4 shadow-sm">
                     <h3 className="text-xl font-semibold">
                       {quality.qualityName}
                     </h3>

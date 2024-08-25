@@ -13,7 +13,7 @@ import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import { Layers } from "lucide-react";
 import { TextBlock } from "@/components/common/text-block";
 import DashedSaperator from "../_components/ui/dashed-saperator";
-import ShimmerBtnWrapper from "../_components/ui/shimmer-btn";
+import ShimmerBtnWrapper from "../_components/buttons/shimmer-btn";
 
 import { useGetAllRecommendations } from "@/hooks/useGetAllRecommendations";
 import { RecommendationsGrid } from "../_components/grids/recom-grid";
@@ -147,9 +147,6 @@ export default function Profile() {
       <DashedSaperator />
 
       <CTA />
-      <DashedSaperator />
-
-      <Footer />
     </div>
   );
 }

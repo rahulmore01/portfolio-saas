@@ -6,14 +6,14 @@ import Link from "next/link";
 import React from "react";
 import DashedSaperator from "./ui/dashed-saperator";
 
-const Footer = () => {
+const ProfileFooter = () => {
   const { data: adminData } = useGetAdminProfile();
 
   return (
-    <footer className="w-full space-y-10">
+    <footer className="w-full space-y-4">
       <DashedSaperator />
 
-      <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-4 pt-8">
         <DarkModeSwitch />
         <div className="vs:flex-row vs:flex hidden gap-1">
           {adminData?.adminSocials.map(
@@ -38,7 +38,7 @@ const Footer = () => {
           )}
         </div>
       </div>
-      <div className="mt-8 flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-6">
         <div className="flex justify-center gap-4 font-mukta text-xs font-thin text-primary-foreground">
           <p>
             Favicon by -
@@ -71,4 +71,4 @@ const Footer = () => {
   );
 };
 
-export default Footer;
+export default ProfileFooter;

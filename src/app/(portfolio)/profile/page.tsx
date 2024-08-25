@@ -20,7 +20,7 @@ import { RecommendationsGrid } from "../_components/grids/recom-grid";
 import { FaRegStar } from "react-icons/fa6";
 import { CTA } from "../_components/cta";
 import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
-import Footer from "../_components/footer";
+import ProfileFooter from "../_components/profile-footer";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();

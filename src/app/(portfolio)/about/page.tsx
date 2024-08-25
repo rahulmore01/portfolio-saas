@@ -13,7 +13,6 @@ export default function AboutPage() {
 
   return (
     <div className="container mx-auto w-full p-6">
-      <CTA />
       <h1 className="mb-8 text-center text-3xl font-bold">About Me</h1>
       <Tabs defaultValue="career" className="w-full">
         <TabsList className="justify-center">

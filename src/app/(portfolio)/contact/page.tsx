@@ -17,7 +17,7 @@ const ContactForm = () => {
         title="Get in touch with me"
         description="Let's talk about working together."
       />
-      <div className="mt-4 space-y-8">
+      <div className="mt-4 space-y-4">
         <div className="flex space-x-4">
           <ButtonWithLink
             btnText="Book call"
@@ -47,13 +47,13 @@ const ContactForm = () => {
         </div>
 
         <form className="pb-14">
-          <div className="mb-4 grid grid-cols-2 gap-4 *:border-border *:bg-card *:text-primary *:placeholder:font-thin *:placeholder:text-secondary">
+          <div className="mb-4 grid grid-cols-2 gap-4 *:border-border *:bg-card *:py-6 *:text-primary *:placeholder:font-thin *:placeholder:text-secondary">
             <Input placeholder="Your name" />
             <Input placeholder="Your email" />
           </div>
           <Textarea
             placeholder="Your message"
-            className="mb-4 w-full border-border bg-card placeholder:font-thin placeholder:text-secondary"
+            className="mb-4 w-full border-border bg-card py-6 placeholder:font-thin placeholder:text-secondary"
             rows={4}
           />
           <ButtonWithLink
@@ -61,7 +61,7 @@ const ContactForm = () => {
             newTab={true}
             icon={<RiSendPlaneFill className="h-5 w-5" />}
             btnText="Send"
-            className="mx-auto my-4 w-full gap-2 bg-primary py-2 text-sm font-normal text-white hover:bg-primary-foreground dark:text-black"
+            className="mx-auto my-4 w-full gap-2 bg-primary py-3 text-sm font-normal text-white hover:bg-primary-foreground dark:text-black"
           />
           <div className="text-vsm flex items-center justify-center font-thin text-secondary">
             <LuClock className="mr-2 h-4 w-4" />

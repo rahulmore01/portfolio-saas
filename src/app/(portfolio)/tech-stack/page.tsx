@@ -3,17 +3,26 @@ import React from "react";
 import TechStackCard from "../_components/tech-stack-card";
 import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 import { Tag, TechStackItem } from "@/utils/types/globals";
+import { SectionHeading } from "@/components/common/section-head";
+import DashedSaperator from "../_components/ui/dashed-saperator";
+
+// Import the icons
+import { MdOutlineFavoriteBorder } from "react-icons/md";
+import { BsUiRadios } from "react-icons/bs";
+import { CiServer } from "react-icons/ci";
+import { RiSettings3Line } from "react-icons/ri";
+import { MdOutlineSecurity } from "react-icons/md";
+import { BiServer } from "react-icons/bi";
 
 export default function TechStackPage() {
   const { data: techStackData } = useGetAllTechStacks();
 
-  // Initialize the tags object with the new 'auth' tag
   const tags: Record<Tag, TechStackItem[]> = {
+    favourite: [],
     frontend: [],
     backend: [],
-    favourite: [],
-    other: [], // "other" represents "other tech & tools"
-    auth: [], // New category for authentication-related tech stacks
+    auth: [],
+    other: [],
   };
 
   if (techStackData?.length) {
@@ -27,33 +36,52 @@ export default function TechStackPage() {
         }
       });
 
-      // Only add to 'other' if it's explicitly tagged as 'other tech & tools'
       if (!addedToCategory && ts.techStackTags.includes("other tech & tools")) {
         tags.other.push(ts);
       }
     });
   }
 
+  const categoryIcons = {
+    favourite: (
+      <MdOutlineFavoriteBorder className="mr-2 inline-block text-primary-foreground" />
+    ),
+    frontend: (
+      <BsUiRadios className="mr-2 inline-block text-primary-foreground" />
+    ),
+    backend: <BiServer className="mr-2 inline-block text-primary-foreground" />,
+    other: (
+      <RiSettings3Line className="mr-2 inline-block text-primary-foreground" />
+    ),
+    auth: (
+      <MdOutlineSecurity className="mr-2 inline-block text-primary-foreground" />
+    ),
+  };
+
   return (
-    <div className="p-6 bg-gray-100 rounded-lg shadow-md">
-      <header className="mb-6">
-        <h2 className="text-2xl font-bold">Tech Stack</h2>
-        <h5 className="text-gray-600">
-          Programming tech stack for building web apps that I use
-        </h5>
-      </header>
+    <section className="mt-14 flex w-full flex-col space-y-14">
+      <SectionHeading
+        title="Tech Stack I am confident about"
+        description="Programming tech stack for building web apps that I use"
+      />
+
       <div className="flex flex-col space-y-8">
         {Object.entries(tags).map(([tag, tss]) => (
           <div key={tag}>
-            <h3 className="text-xl font-semibold capitalize mb-4">
+            <h3 className="text-md mb-4 flex justify-items-center font-semibold capitalize leading-5">
+              {categoryIcons[tag as Tag]}
+              {/* Render the icon */}
               {tag === "other" ? "Other Tech & Tools" : tag}
             </h3>
             {tss.length ? (
-              <div className="grid sm:grid-cols-3 gap-4">
-                {tss.map((ts) => (
-                  <TechStackCard key={ts.id} {...ts} /> // Spread the ts object to pass as props
-                ))}
-              </div>
+              <>
+                <div className="vs:grid-cols-2 my-8 grid w-full grid-cols-4 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
+                  {tss.map((ts) => (
+                    <TechStackCard key={ts.id} {...ts} />
+                  ))}
+                </div>
+                <DashedSaperator />
+              </>
             ) : (
               <p className="text-sm text-muted-foreground">
                 No items found in this tag
@@ -62,6 +90,6 @@ export default function TechStackPage() {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

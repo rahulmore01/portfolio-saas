@@ -3,10 +3,14 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
-import { LuMail, LuMailCheck } from "react-icons/lu";
+import { LuMailCheck } from "react-icons/lu";
 import { PiCopySimpleDuotone } from "react-icons/pi";
 
-export function CopyEmailButton() {
+interface CopyEmailButtonProps {
+  className?: string;
+}
+
+export function CopyEmailButton({ className = "" }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
   const email = `${process.env.NEXT_PUBLIC_ADMIN_GMAIL}`;
   const { toast } = useToast();
@@ -27,12 +31,12 @@ export function CopyEmailButton() {
     <Button
       variant="outline"
       onClick={handleCopy}
-      className="flex items-center gap-2 rounded-md border border-border px-3 py-1 sm:px-4 sm:py-2 sm:text-base"
+      className={`flex items-center justify-center gap-2 rounded-md border border-border px-3 py-1 sm:px-4 sm:py-2 sm:text-base ${className}`}
     >
       {copied ? (
-        <LuMailCheck className="h-4 w-4 text-green-500" />
+        <LuMailCheck className="my-auto h-4 w-4 text-green-500" />
       ) : (
-        <PiCopySimpleDuotone className="h-4 w-4 text-primary" />
+        <PiCopySimpleDuotone className="my-auto h-4 w-4 text-primary-foreground" />
       )}
       <span>{copied ? "Copied" : "Copy Gmail"}</span>
     </Button>

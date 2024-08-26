@@ -1,6 +1,7 @@
 "use client";
 import { useGetAllRecommendations } from "@/hooks/useGetAllRecommendations";
 import React from "react";
+import { RecommendationsGrid } from "../_components/grids/recom-grid";
 
 export default function Recommendations() {
   const { data: recommendationData } = useGetAllRecommendations();
@@ -14,43 +15,14 @@ export default function Recommendations() {
   }
 
   return (
-    <div className="flex flex-col space-y-6">
-      {recommendationData.map((recommendation) => (
-        <div
-          key={recommendation.id}
-          className="rounded-md border p-4 shadow-sm"
-        >
-          <div className="flex items-center space-x-4">
-            <img
-              src={recommendation.recommendersImg}
-              alt={recommendation.recommendersName}
-              className="h-16 w-16 rounded-full object-cover"
-            />
-            <div>
-              <h3 className="text-lg font-semibold">
-                {recommendation.recommendersName}
-              </h3>
-              <p className="text-sm text-gray-500">
-                {recommendation.recommendersPosition}
-              </p>
-            </div>
-          </div>
-          <p className="mt-4 text-gray-700">
-            {recommendation.recommendersReview}
-          </p>
-          <a
-            href={recommendation.recommendersSocialLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-block text-blue-500 hover:underline"
-          >
-            View Profile
-          </a>
-          <p className="mt-2 text-sm text-gray-400">
-            {new Date(recommendation.date).toLocaleDateString()}
-          </p>
-        </div>
-      ))}
+    <div className="h-full">
+      {recommendationData?.length ? (
+        <RecommendationsGrid recommendationData={recommendationData} />
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          No recommendation found.
+        </p>
+      )}
     </div>
   );
 }

@@ -132,8 +132,8 @@ export default function Profile() {
           icon={
             <FaRegStar strokeWidth={1.5} className="h-4 w-4 sm:h-5 sm:w-5" />
           }
-          href="/tech-stack"
-          btnText="Tech-Stack"
+          href="/recommendations"
+          btnText="Testimonials"
         />
         {recommendationData?.length ? (
           <RecommendationsGrid recommendationData={recommendationData} />

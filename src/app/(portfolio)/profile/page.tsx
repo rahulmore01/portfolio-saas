@@ -19,7 +19,6 @@ import { RecommendationsGrid } from "../_components/grids/recom-grid";
 import { FaRegStar } from "react-icons/fa6";
 import { CTA } from "../_components/cta";
 import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
-import ProfileFooter from "../_components/profile-footer";
 import { SectionHeadWithBtn } from "@/components/common/section-head";
 
 export default function Profile() {
@@ -119,7 +118,7 @@ export default function Profile() {
           btnText="Tech-Stack"
         />
 
-        <div className="vs:grid-cols-2 my-14 grid w-full gap-4 gap-x-12 md:grid-cols-3 lg:grid-cols-4">
+        <div className="vs:grid-cols-2 my-8 grid w-full grid-cols-4 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
           {favouriteTechStacks.map((ts) => (
             <TechStackCard key={ts.id} {...ts} />
           ))}

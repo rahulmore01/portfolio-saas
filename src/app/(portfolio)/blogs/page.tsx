@@ -29,7 +29,7 @@ export default function BlogsPage() {
               newTab={true}
               icon={<FaMedium className="h-5 w-5" />}
               btnText="More Blogs"
-              className="mx-auto my-14 w-full max-w-[400px] gap-2 bg-primary px-10 py-2 text-sm font-normal text-muted hover:bg-primary-foreground"
+              className="mx-auto my-14 w-full max-w-[400px] gap-2 bg-primary px-10 py-3 text-sm font-normal text-white hover:!bg-primary-foreground dark:text-black"
             />
           </div>
         )}

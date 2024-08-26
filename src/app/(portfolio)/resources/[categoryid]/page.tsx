@@ -53,7 +53,7 @@ export default function ResourcesByCategory({
             href={resourceLink.resourceLink}
             key={resourceLink.id}
             rel="noopener noreferrer"
-            className="group flex items-center space-x-4 rounded-md border border-border bg-background px-4 py-2 transition-colors duration-200 ease-in-out hover:bg-muted"
+            className="group flex items-center space-x-4 rounded-md border border-border bg-background px-4 py-3 transition-colors duration-200 ease-in-out hover:bg-muted"
           >
             <h3 className="flex w-full max-w-28 justify-items-center gap-2 capitalize leading-4 text-primary-foreground group-hover:text-primary-foreground md:max-w-40">
               <PiBookmarkDuotone className="h-4 w-4" />

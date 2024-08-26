@@ -43,28 +43,24 @@ export default function CreateResourceForm() {
     (index: number, fileUrl: string) => {
       form.setValue("tagImg", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   async function onSubmit(values: z.infer<typeof createResourceSchema>) {
-    console.log("🚀 ~ onSubmit ~ values:", values);
     try {
       const response = await createResourceAction(values);
-
-      if (!response) {
-        toast({
-          title: "🚨 Resource creation failed",
-        });
-        return;
-      }
 
       toast({
         title: "✅ Resource created successfully!",
       });
       router.push("/cms/resources");
     } catch (error) {
-      form.reset();
       console.error("Error creating resource:", error);
+      toast({
+        title: "🚨 Resource creation failed",
+        description:
+          error instanceof Error ? error.message : "An unknown error occurred",
+      });
     }
   }
 
@@ -93,7 +89,7 @@ export default function CreateResourceForm() {
               <FormLabel>Upload Tag Image</FormLabel>
               <FormControl>
                 <FileUploadWrapper
-                  onFileUpload={handleFileUpload}
+                  onFileUpload={(_, fileUrl) => handleFileUpload(0, fileUrl)}
                   alreadyUploadedImg={field.value}
                 />
               </FormControl>
@@ -141,7 +137,7 @@ export default function CreateResourceForm() {
 
         <Button
           type="button"
-          onClick={() => append({ id: "", resourceName: "", resourceLink: "" })}
+          onClick={() => append({ resourceName: "", resourceLink: "" })}
         >
           Add Resource Link
         </Button>

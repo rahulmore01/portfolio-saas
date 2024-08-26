@@ -9,8 +9,9 @@ export async function createResourceAction(values: {
   resourceLinks: Array<{ resourceName: string; resourceLink: string }>;
 }) {
   if (!checkRole("admin")) {
-    return null;
+    throw new Error("Unauthorized access");
   }
+
   try {
     const newResource = await db.resource.create({
       data: {
@@ -31,6 +32,8 @@ export async function createResourceAction(values: {
     return newResource;
   } catch (error) {
     console.error("Error creating resource:", error);
-    return null;
+    throw error instanceof Error
+      ? error
+      : new Error("An unknown error occurred");
   }
 }

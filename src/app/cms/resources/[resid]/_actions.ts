@@ -4,14 +4,21 @@ import { db } from "@/lib/db";
 import { checkRole } from "@/utils/auth/roles";
 import { updateResourceSchema } from "../../_validations/validations";
 import { z } from "zod";
-import { getResourceById } from "@/utils/queries/protected/get-resource-by-id";
 import { getRecommendationById } from "@/utils/queries/protected/get-recom-by-id";
 
 export async function updateResourceAction(
   resourceId: string,
-  input: z.infer<typeof updateResourceSchema>
+  input: z.infer<typeof updateResourceSchema>,
 ) {
+  if (!checkRole("admin")) {
+    throw new Error("Unauthorized access");
+  }
+
   try {
+    // Separate new and existing resource links
+    const existingLinks = input.resourceLinks.filter((link) => link.id);
+    const newLinks = input.resourceLinks.filter((link) => !link.id);
+
     // Update the Resource record with new data
     const updatedResource = await db.resource.update({
       where: { id: resourceId },
@@ -19,17 +26,18 @@ export async function updateResourceAction(
         tagName: input.tagName,
         tagImg: input.tagImg,
         resources: {
-          upsert: input.resourceLinks.map((link) => ({
-            where: { id: link.id || "new" }, // Upsert based on ID or treat as new
-            update: {
+          // Update existing links
+          update: existingLinks.map((link) => ({
+            where: { id: link.id },
+            data: {
               resourceName: link.resourceName,
               resourceLink: link.resourceLink,
             },
-            create: {
-              resourceName: link.resourceName,
-              resourceLink: link.resourceLink,
-              id: resourceId, // Set the relationship manually
-            },
+          })),
+          // Create new links
+          create: newLinks.map((link) => ({
+            resourceName: link.resourceName,
+            resourceLink: link.resourceLink,
           })),
         },
       },
@@ -39,12 +47,10 @@ export async function updateResourceAction(
     });
 
     // Remove any resource links that were deleted in the form
-    const existingLinkIds = updatedResource.resources.map((link) => link.id);
-    const inputLinkIds = input.resourceLinks
-      .map((link) => link.id)
-      .filter(Boolean);
-    const deletedLinkIds = existingLinkIds.filter(
-      (id) => !inputLinkIds.includes(id)
+    const updatedLinkIds = updatedResource.resources.map((link) => link.id);
+    const inputLinkIds = existingLinks.map((link) => link.id);
+    const deletedLinkIds = inputLinkIds.filter(
+      (id) => !updatedLinkIds.includes(id),
     );
 
     if (deletedLinkIds.length > 0) {

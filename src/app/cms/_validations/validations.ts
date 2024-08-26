@@ -46,7 +46,7 @@ export const adminProfileSchema = z.object({
       socialHandleImg: z.string(),
       socialHandleLink: z.string().url("Invalid URL").min(1, "URL is required"),
       isPublished: z.boolean(),
-    })
+    }),
   ),
 });
 
@@ -87,6 +87,21 @@ export const qualitySchema = z.object({
   isPublished: z.boolean(),
 });
 
+export const createResourceSchema = z.object({
+  tagName: z.string().min(1, "Tag Name is required"),
+  tagImg: z.string().min(1, "Tag Image is required"),
+  resourceLinks: z
+    .array(
+      z.object({
+        resourceName: z.string().min(1, "Resource Name is required"),
+        resourceLink: z
+          .string()
+          .url("Invalid URL")
+          .min(1, "Resource Link is required"),
+      }),
+    )
+    .min(1, "At least one resource link is required"),
+});
 const resourceLinkSchema = z.object({
   id: z.string(),
   resourceName: z.string().nonempty("Resource Name is required"),
@@ -95,16 +110,6 @@ const resourceLinkSchema = z.object({
     .nonempty("Resource Link is required")
     .url("Invalid URL"),
 });
-
-export const createResourceSchema = z.object({
-  tagName: z.string().nonempty("Tag Name is required"),
-  tagImg: z.string().nonempty("Tag Image URL is required").url("Invalid URL"),
-  resourceLinks: z
-    .array(resourceLinkSchema)
-    .min(1, "At least one resource link is required"),
-});
-// createResourceSchema = updateResourceSchema, both are same
-
 export const updateResourceSchema = z.object({
   tagName: z.string().nonempty("Tag Name is required"),
   tagImg: z.string().nonempty("Tag Image URL is required"),

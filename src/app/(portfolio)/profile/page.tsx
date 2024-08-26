@@ -20,6 +20,7 @@ import { FaRegStar } from "react-icons/fa6";
 import { CTA } from "../_components/cta";
 import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
 import { SectionHeadWithBtn } from "@/components/common/section-head";
+import ProjectPage from "../projects/page";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
@@ -73,33 +74,9 @@ export default function Profile() {
           </>
         }
       </div>
-
       <DashedSaperator />
-
-      <div className="flex flex-col">
-        {currentProjectsData.length ? (
-          <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            No current projects found.
-          </p>
-        )}
-      </div>
+      <ProjectPage />
       <DashedSaperator />
-
-      <div className="flex flex-col">
-        {completedProjectsData.length ? (
-          <CompletedProjectsGrid
-            completedProjectsData={completedProjectsData}
-          />
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            No completed projects found.
-          </p>
-        )}
-      </div>
-      <DashedSaperator />
-
       <div className="flex flex-col">
         {blogsData?.length ? (
           <BlogsGrid blogsData={firstTwoBlogsData} />
@@ -107,7 +84,6 @@ export default function Profile() {
           <p className="text-sm text-muted-foreground">No blog found.</p>
         )}
       </div>
-      <DashedSaperator />
 
       <div>
         <SectionHeadWithBtn

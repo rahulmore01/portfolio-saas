@@ -2,6 +2,7 @@
 import { MoveUpRight } from "lucide-react";
 import ButtonWithLink from "./btn-with-link";
 import React from "react";
+import { usePathname } from "next/navigation";
 interface SectionHeadWithBtnProps {
   className?: string;
   title: string;
@@ -24,7 +25,7 @@ export const SectionHeadWithBtn: React.FC<SectionHeadWithBtnProps> = ({
   href,
   btnText,
 }) => {
-  // const pathname = usePathname();
+  const pathname = usePathname();
   return (
     <div className={`${className} flex flex-col items-start justify-center`}>
       <div className="flex w-full items-center justify-between">
@@ -32,14 +33,14 @@ export const SectionHeadWithBtn: React.FC<SectionHeadWithBtnProps> = ({
           {title}
         </h1>
 
-        {/* {pathname === "/" && ( */}
-        <ButtonWithLink
-          className="text-vsm flex flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border bg-muted-foreground px-2 py-[6px] font-normal text-primary"
-          href={href}
-          btnText={btnText}
-          icon={<MoveUpRight className="mt-[2px] h-3 w-3" strokeWidth={2} />}
-        />
-        {/* )} */}
+        {pathname === "/" && (
+          <ButtonWithLink
+            className="text-vsm flex flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border bg-muted-foreground px-2 py-[6px] font-normal text-primary"
+            href={href}
+            btnText={btnText}
+            icon={<MoveUpRight className="mt-[2px] h-3 w-3" strokeWidth={2} />}
+          />
+        )}
       </div>
 
       <h6 className="mt-2 font-mukta text-sm font-[300] text-primary-foreground opacity-80 md:text-base">

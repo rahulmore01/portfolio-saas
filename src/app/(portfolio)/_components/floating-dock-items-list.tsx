@@ -16,9 +16,14 @@ export const FloatingDockItemsList = [
     href: "/",
   },
   {
-    title: "About",
-    icon: <PiUserDuotone className="h-full w-full" />,
-    href: "/about",
+    title: "Projects",
+    icon: <PiMonitorDuotone className="h-full w-full" />,
+    href: "/projects",
+  },
+  {
+    title: "Shop",
+    icon: <PiShoppingCartSimpleDuotone className="h-full w-full" />,
+    href: "/shop",
   },
   {
     title: "Blogs",
@@ -26,29 +31,24 @@ export const FloatingDockItemsList = [
     href: "/blogs",
   },
   {
-    title: "Products",
-    icon: <PiShoppingCartSimpleDuotone className="h-full w-full" />,
-    href: "/shop",
-  },
-  {
     title: "Tech-Stack",
     icon: <PiStackDuotone className="h-full w-full" />,
     href: "/tech-stack",
   },
   {
-    title: "Projects",
-    icon: <PiMonitorDuotone className="h-full w-full" />,
-    href: "/projects",
+    title: "Resources",
+    icon: <PiBookmarksSimpleDuotone className="h-full w-full" />,
+    href: "/resources",
+  },
+  {
+    title: "About",
+    icon: <PiUserDuotone className="h-full w-full" />,
+    href: "/about",
   },
   {
     title: "Contact",
     icon: <PiEnvelopeSimpleDuotone className="h-full w-full" />,
     // icon: <PiPhoneDuotone className="h-full w-full" />,
     href: "/contact",
-  },
-  {
-    title: "Resources",
-    icon: <PiBookmarksSimpleDuotone className="h-full w-full" />,
-    href: "/resources",
   },
 ];

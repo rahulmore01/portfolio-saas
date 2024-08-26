@@ -2,7 +2,10 @@ import ProjectCard from "./project-card";
 import { IoHourglassOutline } from "react-icons/io5";
 import { SiBuymeacoffee } from "react-icons/si";
 import { HiOutlineRocketLaunch } from "react-icons/hi2";
-import { SectionHeadWithBtn } from "@/components/common/section-head";
+import {
+  SectionHeading,
+  SectionHeadWithBtn,
+} from "@/components/common/section-head";
 interface ProjectData {
   id: string;
   projectName: string;
@@ -112,22 +115,12 @@ export function PremiumProjectsGrid({
   premiumProjectsData: ProjectData[];
 }) {
   return (
-    <div className="flex flex-col">
-      <SectionHeadWithBtn
-        title="Products To sell"
+    <div className="mt-8 flex flex-col gap-14">
+      <SectionHeading
+        title="Shop & Chill"
         description="Working on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
-        icon={
-          <SiBuymeacoffee strokeWidth={1.5} className="h-4 w-4 sm:h-5 sm:w-5" />
-        }
-        href="/projects"
-        btnText="Projects"
       />
-      <div className="my-10">
-        <h2 className="text-xl font-semibold">Buy a Project</h2>
-        <h6 className="text-sm text-gray-600">
-          Subtitle goes here one line, Lorem ipsum dolor sit amet.
-        </h6>
-      </div>
+
       <div className="grid grid-cols-2 gap-4">
         {premiumProjectsData.map((project) => (
           <ProjectCard

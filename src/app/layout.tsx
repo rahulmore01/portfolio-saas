@@ -18,8 +18,8 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en">
-        <body>
-          <section className="vs:px-6 w-full bg-background px-4 font-mukta sm:px-10 md:px-16 lg:px-10">
+        <body className="bg-background">
+          <section className="vs:px-6 w-full px-4 font-mukta sm:px-10 md:px-16 lg:px-10">
             <Provider>
               <ThemeProvider
                 attribute="class"

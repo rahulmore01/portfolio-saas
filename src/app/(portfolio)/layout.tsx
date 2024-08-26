@@ -20,7 +20,7 @@ export default async function DashboardLayout({
     queryFn: () => adminProfile(),
   });
   return (
-    <main className="relative mx-auto flex h-auto w-full max-w-5xl flex-col overflow-y-auto font-mukta">
+    <main className="relative mx-auto flex h-auto w-full max-w-5xl flex-col overflow-y-auto bg-background font-mukta">
       <HydrationBoundary state={dehydrate(queryClient)}>
         <Navbar />
       </HydrationBoundary>

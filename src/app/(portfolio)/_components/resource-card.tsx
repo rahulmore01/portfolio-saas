@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface ResourceCardProps {
   categoryImg: string;
@@ -14,14 +16,18 @@ const ResourceCard: React.FC<ResourceCardProps> = ({
   return (
     <Link
       href={`/resources/${categoryId}`}
-      className="flex cursor-pointer flex-col rounded-md border p-4 transition hover:bg-gray-100"
+      className="flex w-full cursor-pointer flex-col items-center justify-center rounded-md border border-border p-4"
     >
-      <img
+      <Image
+        height={80}
+        width={80}
         src={categoryImg}
         alt={categoryName}
-        className="h-32 w-full rounded-md object-cover"
+        className="h-14 w-14 rounded-md object-cover"
       />
-      <h6 className="mt-2 text-lg font-semibold">{categoryName}</h6>
+      <h6 className="mt-2 text-base font-semibold capitalize">
+        {categoryName}
+      </h6>
     </Link>
   );
 };

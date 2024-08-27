@@ -84,6 +84,7 @@ export default function Profile() {
           <p className="text-sm text-muted-foreground">No blog found.</p>
         )}
       </div>
+      <DashedSaperator />
 
       <div>
         <SectionHeadWithBtn

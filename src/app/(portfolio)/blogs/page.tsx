@@ -25,7 +25,7 @@ export default function BlogsPage() {
           <div className="flex w-full flex-col">
             <BlogsGrid blogsData={blogsData} />
             <ButtonWithLink
-              href={`${AdminData?.adminSocials[0].socialHandleLink}`}
+              href={`${AdminData?.adminSocials[2].socialHandleLink}`}
               newTab={true}
               icon={<FaMedium className="h-5 w-5" />}
               btnText="More Blogs"

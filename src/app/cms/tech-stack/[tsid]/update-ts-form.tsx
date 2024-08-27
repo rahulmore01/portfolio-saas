@@ -79,6 +79,7 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
         const response = await updateTechStackAction(tsid, {
           ...values,
           techStackImg: values.techStackImg || "",
+          techStackTags: tags,
         });
 
         if (!response) {
@@ -97,7 +98,7 @@ export default function UpdateTechStackForm({ tsid }: TechStackFormProps) {
         console.error("Error updating tech stack:", error);
       }
     },
-    [tsid, toast, router, form],
+    [tsid, toast, router, form, tags],
   );
 
   const handleTagInputChange = useCallback(

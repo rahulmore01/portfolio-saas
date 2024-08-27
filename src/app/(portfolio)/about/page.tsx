@@ -1,6 +1,6 @@
 import React from "react";
 import { SectionHeading } from "@/components/common/section-head";
-import DashedSaperator from "../_components/ui/saperator";
+import { DashedSaperator } from "../_components/ui/saperator";
 import { QualitiesSection } from "./_components/qualities-section";
 import { EducationSection } from "./_components/edu-section";
 import { ProfessionalCareerSection } from "./_components/carrier-section";

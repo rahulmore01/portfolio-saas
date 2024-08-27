@@ -4,7 +4,6 @@ import TechStackCard from "../_components/tech-stack-card";
 import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 import { Tag, TechStackItem } from "@/utils/types/globals";
 import { SectionHeading } from "@/components/common/section-head";
-import DashedSaperator from "../_components/ui/saperator";
 
 // Import the icons
 import { MdOutlineFavoriteBorder } from "react-icons/md";
@@ -13,6 +12,7 @@ import { CiServer } from "react-icons/ci";
 import { RiSettings3Line } from "react-icons/ri";
 import { MdOutlineSecurity } from "react-icons/md";
 import { BiServer } from "react-icons/bi";
+import { SpacedSaperator } from "../_components/ui/saperator";
 
 export default function TechStackPage() {
   const { data: techStackData } = useGetAllTechStacks();
@@ -59,13 +59,13 @@ export default function TechStackPage() {
   };
 
   return (
-    <section className="mt-14 flex w-full flex-col space-y-14">
+    <section className="flex w-full flex-col">
       <SectionHeading
-        title="Tech Stack I am confident about"
-        description="Programming tech stack for building web apps that I use"
+        title="My Preferred Tech Stack"
+        description="These are the programming technologies I trust and frequently use to build robust and scalable web applications. Each tool in my tech stack is chosen for its reliability and effectiveness, allowing me to create user-focused solutions that perform seamlessly across various platforms."
       />
 
-      <div className="flex flex-col space-y-8">
+      <div className="flex flex-col">
         {Object.entries(tags).map(([tag, tss]) => (
           <div key={tag}>
             <h3 className="text-md mb-4 flex justify-items-center font-semibold capitalize leading-5">
@@ -80,7 +80,7 @@ export default function TechStackPage() {
                     <TechStackCard key={ts.id} {...ts} />
                   ))}
                 </div>
-                <DashedSaperator />
+                <SpacedSaperator />
               </>
             ) : (
               <p className="text-sm text-muted-foreground">

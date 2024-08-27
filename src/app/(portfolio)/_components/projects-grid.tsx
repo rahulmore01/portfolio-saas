@@ -115,7 +115,7 @@ export function PremiumProjectsGrid({
   premiumProjectsData: ProjectData[];
 }) {
   return (
-    <div className="mt-8 flex w-full flex-col pb-24">
+    <div className="flex w-full flex-col">
       {/* <div className="mt-8 grid w-full gap-10 gap-y-24 sm:grid-cols-2"> */}
       <SectionHeading
         title="Shop & Chill"

@@ -8,7 +8,7 @@ import { revalidatePath } from "next/cache";
 
 export const updateTechStackAction = async (
   tsid: string,
-  values: TeckStack
+  values: TeckStack,
 ) => {
   if (!checkRole("admin")) {
     throw new Error("Unauthorized access");
@@ -24,12 +24,12 @@ export const updateTechStackAction = async (
         isPublished: values.isPublished,
       },
     });
-    revalidatePath("/cms/tech-stack");
 
+    revalidatePath("/cms/tech-stack");
     return updatedTechStack;
   } catch (error: any) {
+    console.error("Error updating tech stack:", error);
     revalidatePath(`/cms/tech-stack/${tsid}`);
-
     throw new Error("Failed to update tech stack: " + error.message);
   }
 };

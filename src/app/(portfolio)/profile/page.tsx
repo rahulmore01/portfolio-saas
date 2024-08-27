@@ -7,7 +7,6 @@ import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import { Layers } from "lucide-react";
 import ShimmerBtnWrapper from "../_components/buttons/shimmer-btn";
-
 import { useGetAllRecommendations } from "@/hooks/useGetAllRecommendations";
 import { RecommendationsGrid } from "../_components/grids/recom-grid";
 import { FaRegStar } from "react-icons/fa6";
@@ -70,8 +69,8 @@ export default function Profile() {
       <SpacedSaperator />
       <div>
         <SectionHeadWithBtn
-          title="Favourite Stack"
-          description="Programming tech stack that i mostly use for building web apps with ease."
+          title="My Preferred Tech Stack"
+          description="These are the programming technologies I trust and frequently use to build robust and scalable web applications. Each tool in my tech stack is chosen for its reliability and effectiveness."
           icon={<Layers strokeWidth={1.5} className="h-4 w-4 sm:h-5 sm:w-5" />}
           href="/tech-stack"
           btnText="Tech-Stack"

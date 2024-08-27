@@ -49,7 +49,7 @@ export default function ProjectCard({
         </div>
       </Link>
       <CustomCursor isVisible={isCursorVisible} projectName={projectName} />
-      <div className="absolute -bottom-9 right-0 flex w-full justify-between">
+      <div className="absolute -bottom-9 right-0 flex w-full items-center justify-between">
         <TagsWithIcons tags={tags} forProjectCard={true} />
         {isPaid ? (
           <div className="z-10 flex items-baseline space-x-2 rounded-md bg-muted px-2 py-1">

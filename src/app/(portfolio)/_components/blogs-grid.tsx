@@ -1,11 +1,8 @@
-import {
-  SectionHeading,
-  SectionHeadWithBtn,
-} from "@/components/common/section-head";
+import { SectionHeadWithBtn } from "@/components/common/section-head";
 import BlogCard from "./blog-card";
-import { MdOutlineSubject } from "react-icons/md";
 import { motion } from "framer-motion";
 import { ContainerAnimation, bounceEffect } from "@/utils/motion"; // Import the bounceEffect animation
+import { PiArticleDuotone } from "react-icons/pi";
 
 interface BlogsData {
   id: string;
@@ -21,9 +18,17 @@ interface BlogsData {
 export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
   return (
     <div className="flex min-h-[65vh] w-full flex-col">
-      <SectionHeading
-        title="My Best Blogs"
-        description="I share my thoughts and experiences on web development, design, and more."
+      <SectionHeadWithBtn
+        title="Top Blog Posts"
+        description="Dive into my collection of blog posts where I share insights, experiences, and tips on web development, design, and beyond. Explore my journey and gain valuable knowledge along the way."
+        icon={
+          <PiArticleDuotone
+            strokeWidth={1.5}
+            className="h-4 w-4 sm:h-5 sm:w-5"
+          />
+        }
+        href="/blogs"
+        btnText="Blogs"
       />
 
       <motion.div

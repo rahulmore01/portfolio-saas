@@ -3,26 +3,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { ProjectType } from "@/utils/types/globals";
 import CustomCursor from "./ui/custom-cursor";
-import { BiDollarCircle } from "react-icons/bi";
 import { PiCurrencyDollarBold } from "react-icons/pi";
 import TagsWithIcons from "@/components/common/tech-icons-for-tags";
 import { VscGithub } from "react-icons/vsc";
-import { FcLikePlaceholder } from "react-icons/fc";
-import { AiFillLike, AiOutlineLike } from "react-icons/ai";
+import { AiFillLike } from "react-icons/ai";
 export default function ProjectCard({
-  id,
   projectName,
-  projectDesc,
   tags,
   githubLink,
   liveLink,
-  demoVideoLink,
-  likes,
   thumbnailLink,
   isPaid,
   oldPrice,
   newPrice,
-  isCompleted,
 }: ProjectType) {
   const [isCursorVisible, setCursorVisible] = useState(false);
 
@@ -32,20 +25,23 @@ export default function ProjectCard({
         href={liveLink}
         rel="noreferrer"
         target="_blank"
-        className="relative z-10 flex flex-col gap-40 rounded-lg border border-opacity-5 dark:border-muted"
+        className="relative z-10 flex flex-col gap-40 rounded-lg"
+        // className="relative z-10 flex flex-col gap-40 rounded-lg border border-opacity-5 dark:border-muted"
       >
         <div
-          className="relative h-auto w-full max-w-[500px] overflow-hidden"
+          className="relative w-full max-w-[500px] overflow-hidden"
           onMouseEnter={() => setCursorVisible(true)}
           onMouseLeave={() => setCursorVisible(false)}
         >
-          <Image
-            width={400}
-            height={400}
-            src={thumbnailLink}
-            alt={`${projectName} thumbnail`}
-            className="mx-auto h-full w-full max-w-[500px] rounded-lg shadow-xl"
-          />
+          <div className="aspect-w-16 aspect-h-9 w-full">
+            <Image
+              width={900}
+              height={480}
+              src={thumbnailLink}
+              alt={`${projectName} thumbnail`}
+              className="h-full w-full rounded-lg object-cover shadow-xl"
+            />
+          </div>
         </div>
       </Link>
       <CustomCursor isVisible={isCursorVisible} projectName={projectName} />

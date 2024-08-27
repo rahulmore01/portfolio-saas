@@ -58,7 +58,9 @@ export default function Profile() {
           </>
         }
       </div>
+
       <ProjectPage />
+
       <div className="flex flex-col">
         {blogsData?.length ? (
           <BlogsGrid blogsData={firstTwoBlogsData} />
@@ -68,6 +70,7 @@ export default function Profile() {
       </div>
       <SpacedSaperator />
       <div>
+        {/* dont touch this */}
         <SectionHeadWithBtn
           title="My Preferred Tech Stack"
           description="These are the programming technologies I trust and frequently use to build robust and scalable web applications. Each tool in my tech stack is chosen for its reliability and effectiveness."
@@ -84,15 +87,6 @@ export default function Profile() {
       </div>
       <SpacedSaperator />
       <div className="flex w-full flex-col">
-        <SectionHeadWithBtn
-          title="Client Words"
-          description="Programming tech stack that i mostly use for building web apps with ease."
-          icon={
-            <FaRegStar strokeWidth={1.5} className="h-4 w-4 sm:h-5 sm:w-5" />
-          }
-          href="/recommendations"
-          btnText="Testimonials"
-        />
         {recommendationData?.length ? (
           <RecommendationsGrid recommendationData={recommendationData} />
         ) : (

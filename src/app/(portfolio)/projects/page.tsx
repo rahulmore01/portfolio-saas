@@ -14,8 +14,8 @@ export default function ProjectPage() {
   const completedProjectsData =
     projectsData?.filter((project) => project.isCompleted) || [];
   return (
-    <div className="mb-14 w-full">
-      {/*  mb-14- because absolute div is taking extra space */}
+    <div className="mb-14 w-full space-y-14">
+      {/*  mb-14 & space-y-14 because absolute div is taking extra space */}
       <div className="flex flex-col">
         {currentProjectsData.length ? (
           <CurrentProjectsGrid currentProjectsData={currentProjectsData} />
@@ -37,6 +37,7 @@ export default function ProjectPage() {
           </p>
         )}
       </div>
+      <SpacedSaperator />
     </div>
   );
 }

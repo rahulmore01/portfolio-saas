@@ -60,7 +60,6 @@ export default function Profile() {
         }
       </div>
       <ProjectPage />
-      <SpacedSaperator />
       <div className="flex flex-col">
         {blogsData?.length ? (
           <BlogsGrid blogsData={firstTwoBlogsData} />

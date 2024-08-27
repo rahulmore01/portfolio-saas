@@ -2,6 +2,7 @@ import {
   PiBookmarksSimpleDuotone,
   PiDiamondsFourDuotone,
   PiEnvelopeSimpleDuotone,
+  PiMouseSimpleDuotone,
   PiUserDuotone,
 } from "react-icons/pi";
 import { PiShoppingCartSimpleDuotone } from "react-icons/pi";
@@ -34,6 +35,11 @@ export const FloatingDockItemsList = [
     title: "Tech-Stack",
     icon: <PiStackDuotone className="h-full w-full" />,
     href: "/tech-stack",
+  },
+  {
+    title: "Setup",
+    icon: <PiMouseSimpleDuotone className="h-full w-full" />,
+    href: "/setup",
   },
   {
     title: "Resources",

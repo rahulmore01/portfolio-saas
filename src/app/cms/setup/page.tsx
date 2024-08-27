@@ -1,8 +1,10 @@
 "use client";
 
+import React from "react";
 import { useGetAllApps } from "@/hooks/useGetAllApps";
 import { useGetAllDeskItems } from "@/hooks/useGetAllDeskItems";
-import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function SetupPage() {
   const { data: deskItemsData } = useGetAllDeskItems();
@@ -13,45 +15,61 @@ export default function SetupPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <section className="flex w-full flex-col">
       <div>
         <h2 className="mb-4 text-2xl font-bold">Desk Items</h2>
-        <ul className="space-y-4">
+        <div className="vs:grid-cols-2 my-8 grid w-full grid-cols-2 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
           {deskItemsData.map((item) => (
-            <li key={item.id} className="rounded-md border p-4 shadow">
-              <img
-                src={item.accessoryImg}
-                alt={item.accessoryName}
-                className="mb-2 h-20 w-full rounded-md"
-              />
-              <h3 className="text-xl font-semibold">{item.accessoryName}</h3>
-              <p className="text-sm">
-                Published: {item.isPublished ? "Yes" : "No"}
-              </p>
-            </li>
+            <Link
+              href={`/cms/setup/desk-item/${item.id}`}
+              key={item.id}
+              className="vs:w-full flex flex-col items-center justify-start rounded-lg border border-border px-4 py-2 transition-all duration-500 ease-in-out hover:bg-muted dark:bg-card"
+            >
+              <div className="my-2 grid h-24 w-40 place-content-center">
+                <Image
+                  height={600}
+                  width={800}
+                  src={item.accessoryImg}
+                  alt={item.accessoryName}
+                  className="h-24 w-40 rounded-sm object-contain pb-1"
+                />
+              </div>
+              <h3 className="text-sm font-normal text-primary-foreground">
+                {item.accessoryName}
+              </h3>
+            </Link>
           ))}
-        </ul>
+        </div>
       </div>
 
       <div>
         <h2 className="mb-4 text-2xl font-bold">Apps</h2>
-        <ul className="space-y-4">
+        <div className="vs:grid-cols-2 my-8 grid w-full grid-cols-2 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
           {appsData.map((app) => (
-            <li key={app.id} className="rounded-md border p-4 shadow">
-              <img
-                src={app.appImg}
-                alt={app.appName}
-                className="mb-2 h-20 w-full rounded-md"
-              />
-              <h3 className="text-xl font-semibold">{app.appName}</h3>
-              <p className="text-sm">{app.appDesc}</p>
-              <p className="text-sm">
-                Published: {app.isPublished ? "Yes" : "No"}
-              </p>
-            </li>
+            <Link
+              href={`/cms/setup/apps/${app.id}`}
+              key={app.id}
+              className="vs:w-full flex items-center justify-start gap-3 rounded-lg border border-border px-4 py-2 transition-all duration-500 ease-in-out hover:bg-muted dark:bg-card"
+            >
+              <div className="grid h-10 w-10 place-items-center">
+                <Image
+                  height={100}
+                  width={100}
+                  src={app.appImg}
+                  alt={app.appName}
+                  className="h-10 w-10 rounded-sm object-contain"
+                />
+              </div>
+              <div className="vs:block hidden flex-col gap-[2px] capitalize">
+                <h3 className="text-sm font-normal text-primary">
+                  {app.appName}
+                </h3>
+                <p className="text-xs text-primary-foreground">{app.appDesc}</p>
+              </div>
+            </Link>
           ))}
-        </ul>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -30,10 +30,10 @@ export default async function page() {
     queryFn: () => allQualities(),
   });
   return (
-    <div>
+    <>
       <HydrationBoundary state={dehydrate(queryClient)}>
         <About />
       </HydrationBoundary>
-    </div>
+    </>
   );
 }

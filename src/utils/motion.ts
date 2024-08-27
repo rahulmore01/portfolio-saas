@@ -38,3 +38,28 @@ export const bounceEffect = (delay = 0) => ({
     },
   },
 });
+
+// export function ContainerVariants() {
+//   return {
+//     hidden: { opacity: 0, y: 20 },
+//     visible: {
+//       opacity: 1,
+//       y: 0,
+//       transition: {
+//         staggerChildren: 0.1, // Stagger the animation of child components
+//       },
+//     },
+//   };
+// }
+// export function ItemVariants() {
+//   return {
+//     hidden: { opacity: 0, y: 20 },
+//     visible: {
+//       opacity: 1,
+//       y: 0,
+//       transition: {
+//         staggerChildren: 0.1, // Stagger the animation of child components
+//       },
+//     },
+//   };
+// }

@@ -10,7 +10,7 @@ export function EducationSection() {
   return (
     <section className="w-full">
       <SectionHeading title="Education" />
-      <div className="my-14 flex flex-col gap-8">
+      <div className="flex flex-col gap-8">
         {educationsData?.map((education, index) => (
           <div
             key={education.id}

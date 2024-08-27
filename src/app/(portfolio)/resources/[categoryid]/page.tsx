@@ -41,11 +41,8 @@ export default function ResourcesByCategory({
   );
 
   return (
-    <div className="mx-auto mb-14 mt-8 flex w-full flex-col space-y-14">
-      <SectionHeading
-        title={resourceData?.tagName || "Resources"}
-        description={`Explore the links related to ${resourceData?.tagName || "this category"}.`}
-      />
+    <div className="mx-auto flex min-h-[65vh] w-full flex-col">
+      <SectionHeading title={resourceData?.tagName || "Resources"} />
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {resourceData?.resources.map((resourceLink) => (
           <Link

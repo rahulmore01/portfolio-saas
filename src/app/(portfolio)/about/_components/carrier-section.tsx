@@ -10,7 +10,7 @@ export function ProfessionalCareerSection() {
   return (
     <section className="w-full">
       <SectionHeading title="Professional Career" />
-      <div className="my-14 flex flex-col gap-8">
+      <div className="flex flex-col gap-8">
         {careersData?.map((career, index) => (
           <div
             key={career.id}

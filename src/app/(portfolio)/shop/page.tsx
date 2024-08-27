@@ -10,7 +10,7 @@ export default function Shop() {
     projectsData?.filter((project) => project.isPaid) || [];
 
   return (
-    <div className="mb-14 w-full space-y-14">
+    <div className="min-h-[65vh] w-full">
       <section className="flex flex-col">
         {premiumProjectsData.length ? (
           <PremiumProjectsGrid premiumProjectsData={premiumProjectsData} />

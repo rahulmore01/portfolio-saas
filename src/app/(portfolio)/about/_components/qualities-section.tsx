@@ -11,7 +11,7 @@ export function QualitiesSection() {
     <section className="mx-auto w-full">
       <SectionHeading title="Qualities" />
 
-      <div className="my-14 flex flex-col gap-8">
+      <div className="flex flex-col gap-8">
         {qualitiesData?.map((quality, index) => (
           <div
             key={quality.id}

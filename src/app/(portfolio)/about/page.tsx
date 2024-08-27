@@ -1,21 +1,16 @@
 import React from "react";
-import { SectionHeading } from "@/components/common/section-head";
-import { DashedSaperator } from "../_components/ui/saperator";
-import { QualitiesSection } from "./_components/qualities-section";
-import { EducationSection } from "./_components/edu-section";
-import { ProfessionalCareerSection } from "./_components/carrier-section";
-import { ProfileSection } from "./_components/profile-section";
+import About from "./about";
+import { adminProfile } from "@/utils/queries/public/admin-profile";
+import { allCarriers } from "@/utils/queries/public/get-all-carriers";
+import { allEducation } from "@/utils/queries/public/get-all-educations";
+import { allQualities } from "@/utils/queries/public/get-all-qualities";
 import {
   dehydrate,
   HydrationBoundary,
   QueryClient,
 } from "@tanstack/react-query";
-import { adminProfile } from "@/utils/queries/public/admin-profile";
-import { allCarriers } from "@/utils/queries/public/get-all-carriers";
-import { allEducation } from "@/utils/queries/public/get-all-educations";
-import { allQualities } from "@/utils/queries/public/get-all-qualities";
 
-export default async function AboutPage() {
+export default async function page() {
   const queryClient = new QueryClient();
   // fetch data = queries, mutate data = aciton
   await queryClient.prefetchQuery({
@@ -35,20 +30,9 @@ export default async function AboutPage() {
     queryFn: () => allQualities(),
   });
   return (
-    <div className="flex h-full w-full flex-col space-y-10">
-      <SectionHeading
-        title="Here is my journey"
-        description="This is the story of my journey, focusing on the qualities and skills I developed in college and through my professional experiences. It reflects the dedication and talent that have shaped my career."
-        className="mt-8 w-full"
-      />
+    <div>
       <HydrationBoundary state={dehydrate(queryClient)}>
-        <ProfileSection />
-        <DashedSaperator />
-        <ProfessionalCareerSection />
-        <DashedSaperator />
-        <EducationSection />
-        <DashedSaperator />
-        <QualitiesSection />
+        <About />
       </HydrationBoundary>
     </div>
   );

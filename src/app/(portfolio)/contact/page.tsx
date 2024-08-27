@@ -11,7 +11,7 @@ import { LuClock } from "react-icons/lu";
 
 const ContactForm = () => {
   return (
-    <div className="mx-auto mt-8 flex w-full max-w-xl flex-col space-y-4">
+    <div className="mx-auto flex w-full max-w-xl flex-col space-y-4">
       <ShimmerBtnWrapper />
       <SectionHeading
         title="Get in touch with me"

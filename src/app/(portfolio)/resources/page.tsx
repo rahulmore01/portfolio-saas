@@ -16,10 +16,10 @@ export default function ResourcesPage() {
   const { data: resourcesData } = useGetAllResources();
 
   return (
-    <div className="my-14 flex w-full flex-col space-y-14">
+    <div className="flex min-h-[65vh] w-full flex-col">
       <SectionHeading
-        title="Resources"
-        description="Resources like documentations, important blogs tools like excalidraw are included in the related categories in the form of links."
+        title="Important Resources"
+        description="Explore a curated collection of resources, including documentation, essential blogs, and useful tools. These are organized into relevant categories, providing easy access to valuable links that support and enhance your development workflow."
       />
       <div className="grid w-full max-w-4xl grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
         {resourcesData?.map((resource: SimpleResource) => (

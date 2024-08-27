@@ -14,7 +14,7 @@ export default function ProjectPage() {
   const completedProjectsData =
     projectsData?.filter((project) => project.isCompleted) || [];
   return (
-    <div className="mb-14 mt-8 w-full space-y-14">
+    <div className="mt-8 w-full space-y-14 pb-32">
       <div className="flex flex-col">
         {currentProjectsData.length ? (
           <CurrentProjectsGrid currentProjectsData={currentProjectsData} />

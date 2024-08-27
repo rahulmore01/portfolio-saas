@@ -71,7 +71,7 @@ const iconMapping: Record<string, IconType> = {
   postgresql: BiLogoPostgresql,
   center: CgFormatCenter,
   redux: TbBrandRedux,
-  reactquery: SiReactquery,
+  tanstackQuery: SiReactquery,
   axios: SiAxios,
   figma: IoLogoFigma,
   framer: SiFramer,
@@ -108,29 +108,29 @@ const iconColors: Record<string, string> = {
   lucia: "#a0b1c0",
   pnpm: "#f6921e",
   npm: "#cb3837",
-  express: "#000000",
-  supabase: "#3f4d79",
+  express: "#ffffff",
+  supabase: "#40CF8F",
   mongodb: "#47a248",
   postgresql: "#336791",
   center: "#009f8c",
   redux: "#764abc",
-  reactquery: "#ff4154",
+  tanstackQuery: "#ff4154",
   axios: "#5a29e3",
   figma: "#f24e1e",
   framer: "#a2463a",
   typography: "#2b7489",
-  framerMotion: "#f63f4c",
+  framerMotion: "#FA4DA2",
   magic: "#f9a828",
-  nextjs: "#000000",
+  nextjs: "#fffff",
   server: "#baa67a",
-  prisma: "#d83a56",
-  drizzle: "#3795ef",
+  prisma: "#5967D8",
+  drizzle: "#C5F74E",
   mongoose: "#4a3f39",
   cloud: "#0065fc",
   stripe: "#6772e5",
-  socket: "#010101",
+  socket: "#26C2A0",
   mock: "#ffffff",
-  webhooks: "#212121",
+  webhooks: "#61D9FB",
   seo: "#8e24aa",
   analytics: "#fbbc05",
   openai: "#3c4a8c",
@@ -155,12 +155,16 @@ const getIconForTag = (tag: string): [IconType, string] | null => {
 
 interface TagsWithIconsProps {
   tags: string[];
+  forProjectCard?: boolean;
 }
 
-const TagsWithIcons: React.FC<TagsWithIconsProps> = ({ tags }) => {
+const TagsWithIcons: React.FC<TagsWithIconsProps> = ({
+  tags,
+  forProjectCard,
+}) => {
   return (
     <div className="flex gap-1 md:gap-2">
-      {tags.slice(0, 3).map((tag, index) => {
+      {tags.slice(0, forProjectCard ? 6 : 3).map((tag, index) => {
         const result = getIconForTag(tag);
         if (!result) return null; // Don't render anything if there's no matching icon
 
@@ -168,13 +172,18 @@ const TagsWithIcons: React.FC<TagsWithIconsProps> = ({ tags }) => {
 
         return (
           <Badge
-            className="md:text-vsm vs:px-2 vs:py-[2px] rounded-full bg-muted p-1 hover:bg-muted md:px-3 md:py-1"
+            className={`md:text-vsm vs:px-2 vs:py-[2px] rounded-full bg-muted p-1 ${forProjectCard ? "vs:px-1 !px-1 md:px-1" : "vs:px-2 p-1"} hover:bg-muted md:px-3 md:py-1`}
             key={index}
           >
-            <Icon className="vs:mr-1 vs:inline h-4 w-4" style={{ color }} />
-            <span className="vs:block hidden text-[10px] font-thin text-primary-foreground md:text-[12px]">
-              {tag}
-            </span>
+            <Icon
+              className={`${forProjectCard ? "vs:mr-0" : "vs:mr-1"} vs:inline h-4 w-4`}
+              style={{ color }}
+            />
+            {!forProjectCard && (
+              <span className="vs:block hidden text-[10px] font-thin text-primary-foreground md:text-[12px]">
+                {tag}
+              </span>
+            )}
           </Badge>
         );
       })}

@@ -9,7 +9,7 @@ export default function Shop() {
     projectsData?.filter((project) => project.isPaid) || [];
 
   return (
-    <section className="flex h-[80vh] flex-col">
+    <section className="flex flex-col">
       {premiumProjectsData.length ? (
         <PremiumProjectsGrid premiumProjectsData={premiumProjectsData} />
       ) : (

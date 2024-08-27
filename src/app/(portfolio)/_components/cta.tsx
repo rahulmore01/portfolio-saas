@@ -7,7 +7,7 @@ import { AiTwotoneMail } from "react-icons/ai";
 
 export function CTA() {
   return (
-    <div className="group relative mx-auto flex w-full max-w-[900px] justify-items-center overflow-hidden rounded-xl border border-border">
+    <div className="group relative mx-auto my-8 flex w-full max-w-[900px] justify-items-center overflow-hidden rounded-xl border border-border">
       <div className="flex w-full flex-col items-start justify-center space-y-4 rounded-md p-6 text-start md:max-w-[400px] lg:max-w-[500px]">
         <h2 className="text-md font-semibold text-primary sm:text-lg">
           Let's Collaborate?

@@ -10,7 +10,7 @@ export default function Navbar() {
   const { data: adminData } = useGetAdminProfile();
 
   return (
-    <div className="mx-auto mt-2 flex w-full max-w-5xl items-center justify-between border-b border-dashed border-border py-4">
+    <div className="mx-auto mb-10 mt-2 flex w-full max-w-5xl items-center justify-between border-b border-dashed border-border py-4 md:mb-14 md:mt-4">
       {/* Left Side: User Info */}
       <div className="flex items-center gap-2">
         <div className="h-9 w-9 rounded-full">

@@ -1,12 +1,12 @@
 "use client";
 import React from "react";
-import DashedSaperator from "../ui/dashed-saperator";
 import Link from "next/link";
+import { DashedSaperator } from "../ui/saperator";
 
 const LayoutFooter = () => {
   return (
     <footer className="flex w-full flex-col items-center">
-      <DashedSaperator />
+      <DashedSaperator className="!my-0" />
       <div className="vs:flex-row vs:gap-0 relative my-2 flex w-full flex-col items-center justify-between gap-1 font-mukta font-thin">
         <p className="text-xs text-secondary">© 2024. All rights reserved.</p>
         <p className="text-xs text-secondary">

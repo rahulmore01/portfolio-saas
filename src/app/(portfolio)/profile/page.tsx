@@ -2,16 +2,10 @@
 import React from "react";
 import BlogsGrid from "../_components/blogs-grid";
 import TechStackCard from "../_components/tech-stack-card";
-import {
-  CompletedProjectsGrid,
-  CurrentProjectsGrid,
-} from "../_components/projects-grid";
 import { useGetAllBlogs } from "@/hooks/useGetAllBlogs";
 import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
-import { useGetAllProjects } from "@/hooks/useGetAllProjects";
 import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import { Layers } from "lucide-react";
-import DashedSaperator from "../_components/ui/dashed-saperator";
 import ShimmerBtnWrapper from "../_components/buttons/shimmer-btn";
 
 import { useGetAllRecommendations } from "@/hooks/useGetAllRecommendations";
@@ -21,20 +15,14 @@ import { CTA } from "../_components/cta";
 import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
 import { SectionHeadWithBtn } from "@/components/common/section-head";
 import ProjectPage from "../projects/page";
+import { SpacedSaperator } from "../_components/ui/saperator";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
-  const { data: projectsData } = useGetAllProjects();
 
   const { data: blogsData } = useGetAllBlogs();
   const { data: techStackData } = useGetAllTechStacks();
   const { data: recommendationData } = useGetAllRecommendations();
-
-  const currentProjectsData =
-    projectsData?.filter((project) => !project.isCompleted) || [];
-
-  const completedProjectsData =
-    projectsData?.filter((project) => project.isCompleted) || [];
 
   const firstTwoBlogsData = blogsData ? blogsData.slice(0, 2) : [];
 
@@ -42,10 +30,7 @@ export default function Profile() {
     techStackData?.filter((ts) => ts.techStackTags.includes("favourite")) || [];
 
   return (
-    <div className="flex h-full w-full flex-col space-y-10">
-      {/* <AnimatedShinyTextWrapper /> */}
-
-      {/* <FollowingPointerProjectCard /> */}
+    <div className="flex h-full w-full flex-col">
       <div>
         <ShimmerBtnWrapper />
         {
@@ -74,9 +59,8 @@ export default function Profile() {
           </>
         }
       </div>
-      <DashedSaperator />
       <ProjectPage />
-      <DashedSaperator />
+      <SpacedSaperator />
       <div className="flex flex-col">
         {blogsData?.length ? (
           <BlogsGrid blogsData={firstTwoBlogsData} />
@@ -84,8 +68,7 @@ export default function Profile() {
           <p className="text-sm text-muted-foreground">No blog found.</p>
         )}
       </div>
-      <DashedSaperator />
-
+      <SpacedSaperator />
       <div>
         <SectionHeadWithBtn
           title="Favourite Stack"
@@ -95,13 +78,13 @@ export default function Profile() {
           btnText="Tech-Stack"
         />
 
-        <div className="vs:grid-cols-2 my-8 grid w-full grid-cols-4 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
+        <div className="vs:grid-cols-2 grid w-full grid-cols-4 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
           {favouriteTechStacks.map((ts) => (
             <TechStackCard key={ts.id} {...ts} />
           ))}
         </div>
       </div>
-      <DashedSaperator />
+      <SpacedSaperator />
       <div className="flex w-full flex-col">
         <SectionHeadWithBtn
           title="Client Words"
@@ -120,9 +103,9 @@ export default function Profile() {
           </p>
         )}
       </div>
-      <DashedSaperator />
-
+      <SpacedSaperator />
       <CTA />
+      <SpacedSaperator />
     </div>
   );
 }

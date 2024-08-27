@@ -24,10 +24,7 @@ export default async function DashboardLayout({
       <HydrationBoundary state={dehydrate(queryClient)}>
         <Navbar />
       </HydrationBoundary>
-
-      <section className="h-full w-full overflow-y-auto py-4 sm:py-6">
-        {children}
-      </section>
+      <section className="h-full w-full overflow-y-auto">{children}</section>
       <LayoutFooter />
 
       <div className="fixed bottom-4 left-1/2 z-50 flex w-full max-w-[90vw] -translate-x-1/2 items-center justify-end sm:max-w-lg md:justify-center">

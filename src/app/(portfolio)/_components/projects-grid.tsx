@@ -31,7 +31,7 @@ export function CompletedProjectsGrid({
   return (
     <div className="flex flex-col">
       <SectionHeadWithBtn
-        className="my-10"
+        // className="my-10"
         title="Completed Projects"
         description="Worked on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
         icon={<HiOutlineRocketLaunch strokeWidth={1.5} />}
@@ -70,7 +70,7 @@ export function CurrentProjectsGrid({
   currentProjectsData: ProjectData[];
 }) {
   return (
-    <div className="flex w-full flex-col gap-14">
+    <div className="flex w-full flex-col">
       <SectionHeadWithBtn
         title="Currently building..."
         description="Working on some cool ideas that I feel can add value to people's lives. This is also another way to gain knowledge for me."
@@ -115,7 +115,7 @@ export function PremiumProjectsGrid({
   premiumProjectsData: ProjectData[];
 }) {
   return (
-    <div className="mt-8 flex w-full flex-col gap-14 pb-24">
+    <div className="mt-8 flex w-full flex-col pb-24">
       {/* <div className="mt-8 grid w-full gap-10 gap-y-24 sm:grid-cols-2"> */}
       <SectionHeading
         title="Shop & Chill"

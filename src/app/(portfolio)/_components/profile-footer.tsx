@@ -4,15 +4,13 @@ import { useGetAdminProfile } from "@/hooks/useGetAdminProfile";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import DashedSaperator from "./ui/dashed-saperator";
+import { DashedSaperator } from "./ui/saperator";
 
 const ProfileFooter = () => {
   const { data: adminData } = useGetAdminProfile();
 
   return (
     <footer className="w-full space-y-4">
-      <DashedSaperator />
-
       <div className="flex flex-col items-center gap-4 pt-8">
         <DarkModeSwitch />
         <div className="flex gap-1">
@@ -58,7 +56,7 @@ const ProfileFooter = () => {
           </p>
         </div>
 
-        <div className="vs:flex-row vs:gap-0 relative mt-4 flex w-full flex-col items-center justify-between gap-1 font-mukta font-thin">
+        <div className="vs:flex-row vs:gap-0 relative mb-2 mt-6 flex w-full flex-col items-center justify-between gap-1 font-mukta font-thin">
           <p className="text-xs text-secondary">
             © 2024. All rights reserved.
           </p>

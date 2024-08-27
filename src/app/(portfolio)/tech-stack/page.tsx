@@ -4,7 +4,7 @@ import TechStackCard from "../_components/tech-stack-card";
 import { useGetAllTechStacks } from "@/hooks/useGetAllTechStacks";
 import { Tag, TechStackItem } from "@/utils/types/globals";
 import { SectionHeading } from "@/components/common/section-head";
-import DashedSaperator from "../_components/ui/dashed-saperator";
+import DashedSaperator from "../_components/ui/saperator";
 
 // Import the icons
 import { MdOutlineFavoriteBorder } from "react-icons/md";

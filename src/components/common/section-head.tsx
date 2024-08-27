@@ -27,7 +27,9 @@ export const SectionHeadWithBtn: React.FC<SectionHeadWithBtnProps> = ({
 }) => {
   const pathname = usePathname();
   return (
-    <div className={`${className} flex flex-col items-start justify-center`}>
+    <div
+      className={`${className} mb-14 flex flex-col items-start justify-center`}
+    >
       <div className="flex w-full items-center justify-between">
         <h1 className="font-mukta text-lg font-[500] capitalize text-primary md:text-xl">
           {title}
@@ -55,7 +57,9 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   description,
 }) => {
   return (
-    <div className={`${className} flex flex-col items-start justify-center`}>
+    <div
+      className={`${className} mb-14 flex flex-col items-start justify-center`}
+    >
       <div className="flex w-full items-center justify-between">
         <h1 className="font-mukta text-lg font-[500] capitalize text-primary md:text-xl">
           {title}

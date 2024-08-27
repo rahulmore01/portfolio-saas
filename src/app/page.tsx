@@ -38,7 +38,7 @@ export default async function Home() {
   });
 
   return (
-    <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col space-y-10 py-4 sm:py-6">
+    <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col">
       <HydrationBoundary state={dehydrate(queryClient)}>
         <Navbar />
         <Profile />

@@ -17,7 +17,7 @@ interface BlogsData {
 
 export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
   return (
-    <div className="flex min-h-[65vh] w-full flex-col">
+    <div className="flex w-full flex-col">
       <SectionHeadWithBtn
         title="Top Blog Posts"
         description="Dive into my collection of blog posts where I share insights, experiences, and tips on web development, design, and beyond. Explore my journey and gain valuable knowledge along the way."

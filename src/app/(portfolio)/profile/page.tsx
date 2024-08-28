@@ -9,12 +9,13 @@ import { Layers } from "lucide-react";
 import ShimmerBtnWrapper from "../_components/buttons/shimmer-btn";
 import { useGetAllRecommendations } from "@/hooks/useGetAllRecommendations";
 import { RecommendationsGrid } from "../_components/grids/recom-grid";
-import { FaRegStar } from "react-icons/fa6";
 import { CTA } from "../_components/cta";
 import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
 import { SectionHeadWithBtn } from "@/components/common/section-head";
-import ProjectPage from "../projects/page";
 import { SpacedSaperator } from "../_components/ui/saperator";
+import { CurrentProjectsGrid } from "../_components/projects-grid";
+import { useGetAllProjects } from "@/hooks/useGetAllProjects";
+import ProjectsPage from "../projects/projects";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
@@ -22,14 +23,32 @@ export default function Profile() {
   const { data: blogsData } = useGetAllBlogs();
   const { data: techStackData } = useGetAllTechStacks();
   const { data: recommendationData } = useGetAllRecommendations();
+  const { data: projectsData, isLoading: isLoadingProjectsData } =
+    useGetAllProjects();
+
+  const currentProjectsData =
+    projectsData?.filter((project) => !project.isCompleted) || [];
 
   const firstTwoBlogsData = blogsData ? blogsData.slice(0, 2) : [];
 
   const favouriteTechStacks =
     techStackData?.filter((ts) => ts.techStackTags.includes("favourite")) || [];
 
+  const completedProjectsData =
+    projectsData?.filter((project) => project.isCompleted) || [];
+
+  // Create a temporary array to hold only the desired completed projects
+  const desiredCompletedProjects = [
+    "66c0ddc321868a6bfe0dd93d",
+    "66cea1574d9fbd91607f6bfe",
+  ];
+
+  const selectedCompletedProjectsData = completedProjectsData.filter(
+    (project) => desiredCompletedProjects.includes(project.id),
+  );
+
   return (
-    <div className="flex h-full w-full flex-col space-y-20">
+    <div className="flex h-full w-full flex-col space-y-14">
       <div>
         <ShimmerBtnWrapper />
         {
@@ -58,8 +77,17 @@ export default function Profile() {
           </>
         }
       </div>
-
-      <ProjectPage />
+      <div className="flex flex-col">
+        <CurrentProjectsGrid
+          currentProjectsData={currentProjectsData}
+          isLoading={isLoadingProjectsData}
+        />
+      </div>
+      <SpacedSaperator />
+      <ProjectsPage
+        completedProjectsData={selectedCompletedProjectsData}
+        isLoadingProjectsData={isLoadingProjectsData}
+      />
 
       <div className="flex flex-col">
         {blogsData?.length ? (

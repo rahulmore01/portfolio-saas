@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -7,17 +9,29 @@ import { PiCurrencyDollarBold } from "react-icons/pi";
 import TagsWithIcons from "@/components/common/tech-icons-for-tags";
 import { VscGithub } from "react-icons/vsc";
 import { AiFillLike } from "react-icons/ai";
+import VideoPlayer from "@/components/common/video-player";
+
 export default function ProjectCard({
   projectName,
   tags,
   githubLink,
   liveLink,
   thumbnailLink,
+  demoVideoLink,
   isPaid,
   oldPrice,
   newPrice,
 }: ProjectType) {
-  const [isCursorVisible, setCursorVisible] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isVideoReady, setIsVideoReady] = useState(false);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+  };
 
   return (
     <div className="relative max-w-[500px] cursor-pointer rounded-xl border border-border p-1">
@@ -26,25 +40,31 @@ export default function ProjectCard({
         rel="noreferrer"
         target="_blank"
         className="relative z-10 flex flex-col gap-40 rounded-lg"
-        // className="relative z-10 flex flex-col gap-40 rounded-lg border border-opacity-5 dark:border-muted"
       >
         <div
           className="relative w-full max-w-[500px] overflow-hidden"
-          onMouseEnter={() => setCursorVisible(true)}
-          onMouseLeave={() => setCursorVisible(false)}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
         >
           <div className="aspect-w-16 aspect-h-9 w-full">
             <Image
-              width={900}
-              height={480}
+              width={1920}
+              height={1080}
               src={thumbnailLink}
               alt={`${projectName} thumbnail`}
-              className="h-full w-full rounded-lg object-cover shadow-xl"
+              className={`h-full w-full rounded-lg object-cover shadow-xl transition-opacity duration-300 ${
+                isHovered && isVideoReady ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <VideoPlayer
+              videosrc={demoVideoLink}
+              isHovered={isHovered}
+              onReady={() => setIsVideoReady(true)}
             />
           </div>
         </div>
       </Link>
-      <CustomCursor isVisible={isCursorVisible} projectName={projectName} />
+      <CustomCursor isVisible={isHovered} projectName={projectName} />
       <div className="absolute -bottom-9 right-0 flex w-full items-center justify-between">
         <TagsWithIcons tags={tags} forProjectCard={true} />
         {isPaid ? (
@@ -73,9 +93,6 @@ export default function ProjectCard({
             </Link>
           </div>
         )}
-
-        {/* <div className="absolute -bottom-9 left-0"> */}
-        {/* </div> */}
       </div>
     </div>
   );

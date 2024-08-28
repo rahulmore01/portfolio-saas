@@ -56,18 +56,17 @@ export default function CreateProjectForm() {
     (index: number, fileUrl: string) => {
       form.setValue("thumbnailLink", fileUrl || "");
     },
-    [form]
+    [form],
   );
-  const handleGifUpload = useCallback(
+  const handleVideoUpload = useCallback(
     (index: number, fileUrl: string) => {
       //   we are using demovideolink, because its a string so doesnt matter to change name, other wise we will have to change schema and add a field called demogiflink
       form.setValue("demoVideoLink", fileUrl || "");
     },
-    [form]
+    [form],
   );
 
   async function onSubmit(values: z.infer<typeof projectSchema>) {
-    console.log("🚀 ~ onSubmit ~ values:", values);
     try {
       const response = await createProjectAction(values);
       if (!response) {
@@ -155,7 +154,7 @@ export default function CreateProjectForm() {
                         setTags,
                         form,
                         inputValue,
-                        setInputValue
+                        setInputValue,
                       )
                     }
                   />
@@ -202,7 +201,8 @@ export default function CreateProjectForm() {
             <FormItem>
               <FormLabel>Demo Video</FormLabel>
               <FormControl>
-                <FileUploadWrapper onFileUpload={handleGifUpload} />
+                <FileUploadWrapper onFileUpload={handleVideoUpload} />
+                {/* for video upload--> <FileUploadWrapper onFileUpload={handleGifUpload} /> */}
               </FormControl>
               <FormDescription>Upload your demo video here.</FormDescription>
               <FormMessage />

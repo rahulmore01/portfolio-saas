@@ -29,7 +29,7 @@ export default function Profile() {
     techStackData?.filter((ts) => ts.techStackTags.includes("favourite")) || [];
 
   return (
-    <div className="flex h-full w-full flex-col">
+    <div className="flex h-full w-full flex-col space-y-20">
       <div>
         <ShimmerBtnWrapper />
         {

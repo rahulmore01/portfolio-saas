@@ -122,7 +122,7 @@ const iconColors: Record<string, string> = {
   framerMotion: "#FA4DA2",
   magic: "#f9a828",
   nextjs: "#fffff",
-  server: "#baa67a",
+  server: "#fffff",
   prisma: "#5967D8",
   drizzle: "#C5F74E",
   mongoose: "#4a3f39",

@@ -39,11 +39,11 @@ export default function FileUploadWrapper({
     },
   });
 
-  const { startUpload: startGifUpload } = useUploadThing("gifUploader", {
+  const { startUpload: startVideoUpload } = useUploadThing("videoUploader", {
     onClientUploadComplete: (data) => {
       if (data && data.length > 0) {
         const uploadedFileUrl = data[0].url;
-        onFileUpload(index || 0, uploadedFileUrl); // Use the passed index
+        onFileUpload(index || 0, uploadedFileUrl);
         toast({
           title: "✅ GIF uploaded successfully!",
         });
@@ -54,6 +54,21 @@ export default function FileUploadWrapper({
       setUploadProgress(progress * 100);
     },
   });
+  // const { startUpload: startGifUpload } = useUploadThing("gifUploader", {
+  //   onClientUploadComplete: (data) => {
+  //     if (data && data.length > 0) {
+  //       const uploadedFileUrl = data[0].url;
+  //       onFileUpload(index || 0, uploadedFileUrl); // Use the passed index
+  //       toast({
+  //         title: "✅ GIF uploaded successfully!",
+  //       });
+  //       setUploadProgress(0);
+  //     }
+  //   },
+  //   onUploadProgress: (progress) => {
+  //     setUploadProgress(progress * 100);
+  //   },
+  // });
 
   const { startUpload: startPDFUpload } = useUploadThing("pdfUploader", {
     onClientUploadComplete: (data) => {
@@ -70,7 +85,6 @@ export default function FileUploadWrapper({
       setUploadProgress(progress * 100);
     },
   });
-
   const handleFileUpload = async (files: File[]) => {
     try {
       console.log("🚀 ~ handleFileUpload ~ files:", files);
@@ -78,13 +92,11 @@ export default function FileUploadWrapper({
         const fileType = file.type;
 
         if (fileType.startsWith("image/")) {
-          if (fileType === "image/gif") {
-            await startGifUpload([file]);
-          } else {
-            await startImageUpload([file]);
-          }
+          await startImageUpload([file]);
         } else if (fileType === "application/pdf") {
           await startPDFUpload([file]);
+        } else if (fileType === "video/mp4") {
+          await startVideoUpload([file]);
         } else {
           toast({
             title: "🚨 Unsupported file type",
@@ -119,3 +131,38 @@ export default function FileUploadWrapper({
     </div>
   );
 }
+
+// for gif upload setup
+// const handleFileUpload = async (files: File[]) => {
+//   try {
+//     console.log("🚀 ~ handleFileUpload ~ files:", files);
+//     for (const file of files) {
+//       const fileType = file.type;
+
+//       if (fileType.startsWith("image/")) {
+//         if (fileType === "image/gif") {
+//           await startGifUpload([file]);
+//         } else {
+//           await startImageUpload([file]);
+//         }
+//       } else if (fileType === "application/pdf") {
+//         await startPDFUpload([file]);
+//       } else {
+//         toast({
+//           title: "🚨 Unsupported file type",
+//           description: `The file type ${fileType} is not supported.`,
+//           variant: "destructive",
+//         });
+//         setUploadProgress(0);
+//         return;
+//       }
+//     }
+//   } catch (error) {
+//     toast({
+//       title: "🚨 Upload failed",
+//       description: "Please try again later.",
+//       variant: "destructive",
+//     });
+//     setUploadProgress(0);
+//   }
+// };

@@ -25,18 +25,18 @@ export function ProfileSection() {
     <div className="mx-auto flex w-full flex-col justify-items-center gap-4 overflow-hidden rounded-xl border border-border p-4 sm:flex-row md:gap-8 md:p-6">
       <Link
         href={adminData?.adminSocials[1]?.socialHandleLink || ""}
-        className="h-full w-full max-w-[210]"
+        className="h-full w-full max-w-[230px] rounded-xl"
         onMouseEnter={() => setCursorVisible(true)}
         onMouseLeave={() => setCursorVisible(false)}
         target="_blank"
         rel="noreferrer"
       >
         <Image
-          height={300}
-          width={320}
+          height={230}
+          width={230}
           alt="admin_img.png"
           src={adminData?.adminImg || ""}
-          className="my-auto h-[300px] w-full max-w-[320px] rounded-2xl object-contain"
+          className="my-auto h-[230px] w-full max-w-[230px] rounded-2xl object-contain"
         />
         <CustomCursor isVisible={isCursorVisible} projectName={"Rahul"} />
       </Link>

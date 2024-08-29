@@ -45,7 +45,7 @@ export function ProfileSection() {
           <h2 className="text-md mb-2 font-semibold capitalize text-primary sm:text-lg md:mb-0">
             Hey! I am Rahul
           </h2>
-          <div className="text-vsm flex gap-2 font-thin text-primary-foreground">
+          <div className="flex gap-2 text-sm font-thin text-primary-foreground">
             <div className="flex items-center gap-1">
               <MdOutlineWorkHistory className="h-4 w-4" />
               {expInYears}+ Yr

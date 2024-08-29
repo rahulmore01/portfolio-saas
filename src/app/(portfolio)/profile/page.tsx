@@ -1,4 +1,5 @@
 "use client";
+
 import React from "react";
 import BlogsGrid from "../_components/blogs-grid";
 import TechStackCard from "../_components/tech-stack-card";
@@ -16,10 +17,10 @@ import { SpacedSaperator } from "../_components/ui/saperator";
 import { CurrentProjectsGrid } from "../_components/projects-grid";
 import { useGetAllProjects } from "@/hooks/useGetAllProjects";
 import ProjectsPage from "../projects/projects";
+import { motion } from "framer-motion";
 
 export default function Profile() {
   const { data: adminData } = useGetAdminProfile();
-
   const { data: blogsData } = useGetAllBlogs();
   const { data: techStackData } = useGetAllTechStacks();
   const { data: recommendationData } = useGetAllRecommendations();
@@ -47,9 +48,19 @@ export default function Profile() {
     (project) => desiredCompletedProjects.includes(project.id),
   );
 
+  const fadeIn = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+  };
+
   return (
     <div className="flex h-full w-full flex-col space-y-14">
-      <div>
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+        transition={{ duration: 0.6 }}
+      >
         <ShimmerBtnWrapper />
         {
           <>
@@ -76,29 +87,57 @@ export default function Profile() {
             </div>
           </>
         }
-      </div>
-      <div className="flex flex-col">
+      </motion.div>
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
         <CurrentProjectsGrid
           currentProjectsData={currentProjectsData}
           isLoading={isLoadingProjectsData}
         />
-      </div>
-      <SpacedSaperator />
-      <ProjectsPage
-        completedProjectsData={selectedCompletedProjectsData}
-        isLoadingProjectsData={isLoadingProjectsData}
-      />
+      </motion.div>
 
-      <div className="flex flex-col">
+      <SpacedSaperator />
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+        transition={{ duration: 0.6, delay: 0.4 }}
+      >
+        <ProjectsPage
+          completedProjectsData={selectedCompletedProjectsData}
+          isLoadingProjectsData={isLoadingProjectsData}
+        />
+      </motion.div>
+
+      <SpacedSaperator />
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+        transition={{ duration: 0.6, delay: 0.6 }}
+      >
         {blogsData?.length ? (
           <BlogsGrid blogsData={firstTwoBlogsData} />
         ) : (
           <p className="text-sm text-muted-foreground">No blog found.</p>
         )}
-      </div>
+      </motion.div>
+
       <SpacedSaperator />
-      <div>
-        {/* dont touch this */}
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+        transition={{ duration: 0.6, delay: 0.8 }}
+      >
         <SectionHeadWithBtn
           title="My Preferred Tech Stack"
           description="These are the programming technologies I trust and frequently use to build robust and scalable web applications. Each tool in my tech stack is chosen for its reliability and effectiveness."
@@ -108,23 +147,49 @@ export default function Profile() {
         />
 
         <div className="vs:grid-cols-2 grid w-full grid-cols-4 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
-          {favouriteTechStacks.map((ts) => (
-            <TechStackCard key={ts.id} {...ts} />
+          {favouriteTechStacks.map((ts, index) => (
+            <motion.div
+              key={ts.id}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+            >
+              <TechStackCard {...ts} />
+            </motion.div>
           ))}
         </div>
-      </div>
+      </motion.div>
+
       <SpacedSaperator />
-      <div className="flex w-full flex-col">
-        {recommendationData?.length ? (
-          <RecommendationsGrid recommendationData={recommendationData} />
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            No recommendation found.
-          </p>
-        )}
-      </div>
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+        transition={{ duration: 0.6, delay: 1.0 }}
+      >
+        <div className="flex w-full flex-col">
+          {recommendationData?.length ? (
+            <RecommendationsGrid recommendationData={recommendationData} />
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              No recommendation found.
+            </p>
+          )}
+        </div>
+      </motion.div>
+
       <SpacedSaperator />
-      <CTA />
+
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeIn}
+        transition={{ duration: 0.6, delay: 1.2 }}
+      >
+        <CTA />
+      </motion.div>
+
       <SpacedSaperator />
     </div>
   );

@@ -36,7 +36,7 @@ export function ProfileSection() {
           width={320}
           alt="admin_img.png"
           src={adminData?.adminImg || ""}
-          className="my-auto h-auto w-full rounded-2xl object-contain"
+          className="my-auto h-[300px] w-full max-w-[320px] rounded-2xl object-contain"
         />
         <CustomCursor isVisible={isCursorVisible} projectName={"Rahul"} />
       </Link>

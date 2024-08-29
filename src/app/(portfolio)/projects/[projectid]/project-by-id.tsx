@@ -13,14 +13,13 @@ import { PiCurrencyDollarBold, PiGithubLogo, PiGlobe } from "react-icons/pi";
 import { useToast } from "@/components/ui/use-toast";
 import { increaseLikesAction } from "./_actions";
 import { Button } from "@/components/ui/button";
-import { RateLimitError } from "@/lib/rate-limit/errors";
 
 export default function ProjectById({ projectId }: { projectId: string }) {
   const { toast } = useToast();
   const { data: project, isLoading } = useGetProjById(projectId);
 
   const [likes, setLikes] = useState<number>(0);
-  const [isLiking, setIsLiking] = useState<boolean>(false); // State to disable button
+  const [isLiking, setIsLiking] = useState<boolean>(false);
 
   // Update likes state when the project data is available
   useEffect(() => {
@@ -34,7 +33,6 @@ export default function ProjectById({ projectId }: { projectId: string }) {
   const handleLikeIncrement = useDebounce(async () => {
     if (isLiking) return; // Prevent spamming by checking the disabled state
     setIsLiking(true); // Disable the button
-
     try {
       const response = await increaseLikesAction(projectId);
 
@@ -123,13 +121,16 @@ export default function ProjectById({ projectId }: { projectId: string }) {
           </div>
 
           <div className="flex w-full items-center justify-between gap-4">
-            <ButtonWithLink
-              className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground"
-              href={project.githubLink}
-              btnText="Github"
-              newTab={true}
-              icon={<PiGithubLogo className="ml-1 h-5 w-5" strokeWidth={2} />}
-            />
+            {!project.isPaid && (
+              <ButtonWithLink
+                className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground"
+                href={project.githubLink}
+                btnText="Github"
+                newTab={true}
+                icon={<PiGithubLogo className="ml-1 h-5 w-5" strokeWidth={2} />}
+              />
+            )}
+
             <ButtonWithLink
               className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground"
               href={project.liveLink}
@@ -142,7 +143,7 @@ export default function ProjectById({ projectId }: { projectId: string }) {
           {project.isPaid ? (
             <ButtonWithLink
               className="flex w-full cursor-pointer flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border bg-foreground px-2 py-[10px] text-sm font-[500] text-white hover:text-black dark:text-black dark:hover:text-white"
-              href={project.liveLink}
+              href={`${process.env.NEXT_PUBLIC_GUMROAD_REDIRECT}`}
               btnText={`Buy at - ${project.newPrice}`}
               newTab={true}
               icon={

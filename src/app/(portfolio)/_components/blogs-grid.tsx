@@ -1,8 +1,7 @@
 import { SectionHeadWithBtn } from "@/components/common/section-head";
 import BlogCard from "./blog-card";
-import { motion } from "framer-motion";
-import { ContainerAnimation, bounceEffect } from "@/utils/motion"; // Import the bounceEffect animation
 import { PiArticleDuotone } from "react-icons/pi";
+import { motion } from "framer-motion";
 
 interface BlogsData {
   id: string;
@@ -31,14 +30,14 @@ export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
         btnText="Blogs"
       />
 
-      <motion.div
-        className="flex w-full flex-col gap-8"
-        variants={ContainerAnimation()}
-        initial="hidden"
-        animate="visible"
-      >
+      <div className="flex w-full flex-col gap-8">
         {blogsData.map((blog, index) => (
-          <motion.div key={blog.id} variants={bounceEffect(index * 0.1)}>
+          <motion.div
+            key={blog.id}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: index * 0.1 }}
+          >
             <BlogCard
               id={blog.id}
               title={blog.title}
@@ -51,7 +50,7 @@ export default function BlogsGrid({ blogsData }: { blogsData: BlogsData[] }) {
             />
           </motion.div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

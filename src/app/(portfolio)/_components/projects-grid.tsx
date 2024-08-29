@@ -1,11 +1,13 @@
 import ProjectCard from "./project-card";
+import ProjectCardSkeleton from "../projects/_components/loading";
 import { IoHourglassOutline } from "react-icons/io5";
 import { HiOutlineRocketLaunch } from "react-icons/hi2";
 import {
   SectionHeading,
   SectionHeadWithBtn,
 } from "@/components/common/section-head";
-import ProjectCardSkeleton from "../projects/_components/loading";
+import { motion } from "framer-motion";
+
 interface ProjectData {
   id: string;
   projectName: string;
@@ -22,6 +24,12 @@ interface ProjectData {
   isCompleted: boolean;
   publishingDate: Date;
 }
+
+const animationSettings = {
+  initial: { opacity: 0, scale: 0.9 },
+  animate: { opacity: 1, scale: 1 },
+  transition: { duration: 0.6 },
+};
 
 export function CompletedProjectsGrid({
   completedProjectsData,
@@ -40,34 +48,44 @@ export function CompletedProjectsGrid({
         btnText="Projects"
       />
 
-      <div className="grid gap-8 gap-y-14 sm:grid-cols-2">
+      <div className="grid w-full gap-10 gap-y-24 sm:grid-cols-2">
         {isLoading
           ? Array.from({ length: 6 }).map((_, index) => (
               <ProjectCardSkeleton key={index} />
             ))
-          : completedProjectsData?.map((project) => (
-              <ProjectCard
+          : completedProjectsData?.map((project, index) => (
+              <motion.div
                 key={project.id}
-                id={project.id}
-                projectName={project.projectName}
-                projectDesc={project.projectDesc}
-                tags={project.tags}
-                githubLink={project.githubLink}
-                liveLink={project.liveLink}
-                demoVideoLink={project.demoVideoLink}
-                likes={project.likes}
-                thumbnailLink={project.thumbnailLink}
-                isPaid={project.isPaid}
-                oldPrice={project.oldPrice}
-                newPrice={project.newPrice}
-                isCompleted={project.isCompleted}
-                publishingDate={project.publishingDate}
-              />
+                initial={animationSettings.initial}
+                animate={animationSettings.animate}
+                transition={{
+                  ...animationSettings.transition,
+                  delay: index * 0.1,
+                }}
+              >
+                <ProjectCard
+                  id={project.id}
+                  projectName={project.projectName}
+                  projectDesc={project.projectDesc}
+                  tags={project.tags}
+                  githubLink={project.githubLink}
+                  liveLink={project.liveLink}
+                  demoVideoLink={project.demoVideoLink}
+                  likes={project.likes}
+                  thumbnailLink={project.thumbnailLink}
+                  isPaid={project.isPaid}
+                  oldPrice={project.oldPrice}
+                  newPrice={project.newPrice}
+                  isCompleted={project.isCompleted}
+                  publishingDate={project.publishingDate}
+                />
+              </motion.div>
             ))}
       </div>
     </div>
   );
 }
+
 export function CurrentProjectsGrid({
   currentProjectsData,
   isLoading,
@@ -95,29 +113,39 @@ export function CurrentProjectsGrid({
           ? Array.from({ length: 6 }).map((_, index) => (
               <ProjectCardSkeleton key={index} />
             ))
-          : currentProjectsData?.map((project) => (
-              <ProjectCard
+          : currentProjectsData?.map((project, index) => (
+              <motion.div
                 key={project.id}
-                id={project.id}
-                projectName={project.projectName}
-                projectDesc={project.projectDesc}
-                tags={project.tags}
-                githubLink={project.githubLink}
-                liveLink={project.liveLink}
-                demoVideoLink={project.demoVideoLink}
-                likes={project.likes}
-                thumbnailLink={project.thumbnailLink}
-                isPaid={project.isPaid}
-                oldPrice={project.oldPrice}
-                newPrice={project.newPrice}
-                isCompleted={project.isCompleted}
-                publishingDate={project.publishingDate}
-              />
+                initial={animationSettings.initial}
+                animate={animationSettings.animate}
+                transition={{
+                  ...animationSettings.transition,
+                  delay: index * 0.1,
+                }}
+              >
+                <ProjectCard
+                  id={project.id}
+                  projectName={project.projectName}
+                  projectDesc={project.projectDesc}
+                  tags={project.tags}
+                  githubLink={project.githubLink}
+                  liveLink={project.liveLink}
+                  demoVideoLink={project.demoVideoLink}
+                  likes={project.likes}
+                  thumbnailLink={project.thumbnailLink}
+                  isPaid={project.isPaid}
+                  oldPrice={project.oldPrice}
+                  newPrice={project.newPrice}
+                  isCompleted={project.isCompleted}
+                  publishingDate={project.publishingDate}
+                />
+              </motion.div>
             ))}
       </div>
     </div>
   );
 }
+
 export function PremiumProjectsGrid({
   premiumProjectsData,
   isLoading,
@@ -137,24 +165,33 @@ export function PremiumProjectsGrid({
           ? Array.from({ length: 6 }).map((_, index) => (
               <ProjectCardSkeleton key={index} />
             ))
-          : premiumProjectsData?.map((project) => (
-              <ProjectCard
+          : premiumProjectsData?.map((project, index) => (
+              <motion.div
                 key={project.id}
-                id={project.id}
-                projectName={project.projectName}
-                projectDesc={project.projectDesc}
-                tags={project.tags}
-                githubLink={project.githubLink}
-                liveLink={project.liveLink}
-                demoVideoLink={project.demoVideoLink}
-                likes={project.likes}
-                thumbnailLink={project.thumbnailLink}
-                isPaid={project.isPaid}
-                oldPrice={project.oldPrice}
-                newPrice={project.newPrice}
-                isCompleted={project.isCompleted}
-                publishingDate={project.publishingDate}
-              />
+                initial={animationSettings.initial}
+                animate={animationSettings.animate}
+                transition={{
+                  ...animationSettings.transition,
+                  delay: index * 0.1,
+                }}
+              >
+                <ProjectCard
+                  id={project.id}
+                  projectName={project.projectName}
+                  projectDesc={project.projectDesc}
+                  tags={project.tags}
+                  githubLink={project.githubLink}
+                  liveLink={project.liveLink}
+                  demoVideoLink={project.demoVideoLink}
+                  likes={project.likes}
+                  thumbnailLink={project.thumbnailLink}
+                  isPaid={project.isPaid}
+                  oldPrice={project.oldPrice}
+                  newPrice={project.newPrice}
+                  isCompleted={project.isCompleted}
+                  publishingDate={project.publishingDate}
+                />
+              </motion.div>
             ))}
       </div>
     </div>

@@ -7,8 +7,6 @@ import { Tag, TechStackItem } from "@/utils/types/globals";
 import { SectionHeading } from "@/components/common/section-head";
 import { SpacedSaperator } from "../_components/ui/saperator";
 import { motion } from "framer-motion";
-
-// Import the icons
 import { MdOutlineFavoriteBorder } from "react-icons/md";
 import { BsUiRadios } from "react-icons/bs";
 import { BiServer } from "react-icons/bi";

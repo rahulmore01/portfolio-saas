@@ -1,5 +1,5 @@
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"; // Assuming you have ShadCN components set up
-import { Badge } from "@/components/ui/badge"; // ShadCN badge component
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 
 export default function ProjectCard({
@@ -39,12 +39,12 @@ export default function ProjectCard({
           <img
             src={thumbnailLink}
             alt={`${projectName} thumbnail`}
-            className="w-full h-auto mb-2"
+            className="mb-2 h-auto w-full"
           />
           <CardTitle>{projectName}</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex flex-wrap gap-2 my-2">
+          <div className="my-2 flex flex-wrap gap-2">
             <Badge>{isPaid ? "Paid" : "Free"}</Badge>
             <Badge>{isCompleted ? "Completed" : "Not Completed"}</Badge>
           </div>

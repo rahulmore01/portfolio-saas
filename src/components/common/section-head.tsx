@@ -37,7 +37,7 @@ export const SectionHeadWithBtn: React.FC<SectionHeadWithBtnProps> = ({
 
         {pathname === "/" && (
           <ButtonWithLink
-            className="text-vsm flex flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border bg-muted-foreground px-2 py-[6px] font-normal text-primary"
+            className="flex flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border bg-muted-foreground px-2 py-[6px] text-vsm font-normal text-primary"
             href={href}
             btnText={btnText}
             icon={<MoveUpRight className="mt-[2px] h-3 w-3" strokeWidth={2} />}

@@ -38,7 +38,6 @@ export default function ProjectsPage({
           isLoading={isLoadingProjectsData}
         />
       </div>
-      <SpacedSaperator />
     </div>
   );
 }

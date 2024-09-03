@@ -9,5 +9,5 @@ export function DashedSaperator({ className = "" }: { className?: string }) {
 }
 
 export function SpacedSaperator() {
-  return <div className="my-8 h-[1px] w-full md:my-10"></div>;
+  return <div className="h-[1px] w-full py-14"></div>;
 }

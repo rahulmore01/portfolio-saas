@@ -108,7 +108,7 @@ export function CurrentProjectsGrid({
         btnText="Projects"
       />
 
-      <div className="grid w-full gap-10 gap-y-24 sm:grid-cols-2">
+      <div className="grid w-full sm:grid-cols-2">
         {isLoading
           ? Array.from({ length: 6 }).map((_, index) => (
               <ProjectCardSkeleton key={index} />

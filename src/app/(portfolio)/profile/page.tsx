@@ -38,7 +38,6 @@ export default function Profile() {
   const completedProjectsData =
     projectsData?.filter((project) => project.isCompleted) || [];
 
-  // Create a temporary array to hold only the desired completed projects
   const desiredCompletedProjects = [
     "66c0ddc321868a6bfe0dd93d",
     "66cea1574d9fbd91607f6bfe",
@@ -54,7 +53,8 @@ export default function Profile() {
   };
 
   return (
-    <div className="flex h-full w-full flex-col space-y-14">
+    <div className="flex h-full w-full flex-col">
+      {/* <div className="flex h-full w-full flex-col  space-y-14"> */}
       <motion.div
         initial="hidden"
         animate="visible"
@@ -146,7 +146,7 @@ export default function Profile() {
           btnText="Tech-Stack"
         />
 
-        <div className="vs:grid-cols-2 grid w-full grid-cols-4 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid w-full grid-cols-4 gap-4 gap-x-4 vs:grid-cols-2 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4">
           {favouriteTechStacks.map((ts, index) => (
             <motion.div
               key={ts.id}

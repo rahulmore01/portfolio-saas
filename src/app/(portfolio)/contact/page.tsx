@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -11,7 +10,7 @@ import { RiSendPlaneFill } from "react-icons/ri";
 import ButtonWithLink from "@/components/common/btn-with-link";
 import { SectionHeading } from "@/components/common/section-head";
 import CopyEmailButton from "../_components/buttons/copy-email-btn";
-import { PiCalendarDuotone, PiTwitterLogoDuotone } from "react-icons/pi";
+import { PiTwitterLogoDuotone } from "react-icons/pi";
 import { LuClock } from "react-icons/lu";
 import {
   Form,
@@ -26,9 +25,11 @@ import { useToast } from "@/components/ui/use-toast";
 import { contactFormSchema } from "../_validations/validations";
 import useDebounce from "@/hooks/useDebounce";
 import { motion } from "framer-motion";
+import BookACallFromCalendly from "../_components/buttons/calendly-book-btn";
 
 const ContactForm = () => {
   const { toast } = useToast();
+
   const form = useForm<z.infer<typeof contactFormSchema>>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -105,13 +106,9 @@ const ContactForm = () => {
       </motion.div>
       <div className="space-y-4">
         <motion.div className="flex space-x-4" variants={itemVariants}>
-          <ButtonWithLink
-            btnText="Book call"
-            href="/book-call"
-            icon={<PiCalendarDuotone className="mr-1 h-5 w-5" />}
-            className="w-full rounded-md border border-border bg-neutral-100 px-3 py-2 text-primary-foreground hover:bg-muted dark:bg-neutral-900 sm:px-4 sm:py-2 sm:text-base"
-          />
-          <div className="vs:block hidden">
+          <BookACallFromCalendly />
+
+          <div className="hidden vs:block">
             <CopyEmailButton className="xsm:text-base rounded-md border border-border bg-neutral-100 px-4 py-2 text-primary-foreground hover:bg-muted dark:bg-neutral-900 md:!px-8" />
           </div>
           <ButtonWithLink
@@ -206,14 +203,14 @@ const ContactForm = () => {
               </Button>
             </motion.div>
             <motion.div
-              className="text-vsm flex items-center justify-center font-thin text-secondary"
+              className="flex items-center justify-center text-vsm font-thin text-secondary"
               variants={itemVariants}
             >
               <LuClock className="mr-2 h-4 w-4" />
               <span>Around 3-5 hours to respond</span>
             </motion.div>
             <motion.span
-              className="text-vsm flex items-center justify-center font-thin text-secondary"
+              className="flex items-center justify-center text-vsm font-thin text-secondary"
               variants={itemVariants}
             >
               You can send 1 message per 5 second.

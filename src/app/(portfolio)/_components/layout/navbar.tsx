@@ -34,12 +34,11 @@ export default function Navbar() {
 
       {/* Right Side: Status and Social Icons */}
       <div className="flex items-center gap-2">
-        <div className="vs:flex-row vs:flex hidden gap-1">
+        <div className="hidden gap-1 vs:flex vs:flex-row">
           {adminData?.adminSocials.map(
             (social, index) =>
               social.isPublished &&
-              index < 3 &&
-              index > 0 && (
+              (index === 2 || index === 4) && (
                 <div key={social.id} className="relative">
                   <Link
                     href={social.socialHandleLink}
@@ -50,7 +49,7 @@ export default function Navbar() {
                       width={40}
                       height={40}
                       alt={"social_img"}
-                      className="h-8 w-8 rounded-full object-cover opacity-90 invert transition duration-300 ease-in-out dark:opacity-70 dark:invert-0"
+                      className="h-8 w-8 rounded-full object-cover opacity-90 invert transition duration-300 ease-in-out dark:opacity-90 dark:invert-0"
                     />
                     <span className="z-5 absolute inset-0 rounded-full bg-black/[0.01] opacity-0 bg-blend-luminosity blur-md transition-opacity duration-300 ease-in-out hover:opacity-30 dark:bg-white"></span>
                   </Link>

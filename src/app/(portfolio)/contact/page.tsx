@@ -113,7 +113,10 @@ const ContactForm = () => {
           </div>
           <ButtonWithLink
             btnText="DM me"
-            href={`${process.env.NEXT_PUBLIC_ADMIN_TWITTER}`}
+            href={
+              `${process.env.NEXT_PUBLIC_ADMIN_TWITTER}` ||
+              "https://twitter.com/rahulmoreweb3"
+            }
             icon={<PiTwitterLogoDuotone className="mr-1 h-5 w-5" />}
             newTab={true}
             className="w-full rounded-md border border-border bg-neutral-100 px-3 py-2 text-primary-foreground hover:bg-muted dark:bg-neutral-900 sm:px-4 sm:py-2 sm:text-base"

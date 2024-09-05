@@ -56,14 +56,17 @@ const ProfileFooter = () => {
           </p>
         </div>
 
-        <div className="vs:flex-row vs:gap-0 relative mb-2 mt-6 flex w-full flex-col items-center justify-between gap-1 font-mukta font-thin">
+        <div className="relative mb-2 mt-6 flex w-full flex-col items-center justify-between gap-1 font-mukta font-thin vs:flex-row vs:gap-0">
           <p className="text-xs text-secondary">
             © 2024. All rights reserved.
           </p>
           <p className="text-xs text-secondary">
             Designed & Developed By
             <Link
-              href={`${process.env.NEXT_PUBLIC_ADMIN_TWITTER}`}
+              href={
+                `${process.env.NEXT_PUBLIC_ADMIN_TWITTER}` ||
+                "https://twitter.com/rahulmoreweb3"
+              }
               className="ml-1 font-[400] text-primary-foreground"
               target="_blank"
               rel="noreferrer noopener"

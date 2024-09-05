@@ -79,7 +79,7 @@ export function ProfileSection() {
           />
           <ButtonWithLink
             btnText="Resume"
-            href=""
+            href={adminData?.adminResume || ""}
             className="rounded-md border border-border px-3 py-1 sm:px-4 sm:py-2 sm:text-base"
             icon={<PiDownloadDuotone className="mr-1 h-4 w-4" />}
           />

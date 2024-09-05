@@ -28,11 +28,11 @@ export default function Setup() {
 
       <div className="flex flex-col">
         <div>
-          <h3 className="text-md mb-4 flex justify-items-center font-semibold capitalize leading-5">
+          <h3 className="mb-4 flex justify-items-center text-md font-semibold capitalize leading-5">
             Desk Items
           </h3>
           <motion.div
-            className="vs:grid-cols-2 my-8 grid w-full grid-cols-1 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4"
+            className="my-8 grid w-full grid-cols-1 gap-4 gap-x-4 vs:grid-cols-2 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4"
             initial="hidden"
             animate="visible"
             variants={fadeIn}
@@ -44,7 +44,7 @@ export default function Setup() {
                   .map((_, index) => <DeskItemSkeleton key={index} />)
               : deskItemsData?.map((item) => (
                   <motion.div
-                    className="vs:w-full flex flex-col items-center justify-start rounded-lg border border-border px-4 py-2 dark:bg-card"
+                    className="flex flex-col items-center justify-start rounded-lg border border-border px-4 py-2 dark:bg-card vs:w-full"
                     key={item.id}
                     variants={fadeIn}
                   >
@@ -57,7 +57,7 @@ export default function Setup() {
                         className="h-24 w-40 rounded-sm object-contain pb-1"
                       />
                     </div>
-                    <div className="vs:block hidden capitalize">
+                    <div className="hidden capitalize vs:block">
                       <h3 className="text-sm font-normal text-primary-foreground">
                         {item.accessoryName}
                       </h3>
@@ -69,11 +69,11 @@ export default function Setup() {
         </div>
 
         <div>
-          <h3 className="text-md mb-4 flex justify-items-center font-semibold capitalize leading-5">
+          <h3 className="mb-4 flex justify-items-center text-md font-semibold capitalize leading-5">
             Apps
           </h3>
           <motion.div
-            className="vs:grid-cols-2 my-8 grid w-full grid-cols-4 gap-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4"
+            className="my-8 grid w-full grid-cols-4 gap-4 vs:grid-cols-2 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4"
             initial="hidden"
             animate="visible"
             variants={fadeIn}
@@ -85,7 +85,7 @@ export default function Setup() {
                   .map((_, index) => <AppSkeleton key={index} />)
               : appsData?.map((app) => (
                   <motion.div
-                    className="vs:w-full flex items-center justify-start gap-3 rounded-lg border border-border px-4 py-2 dark:bg-card"
+                    className="flex items-center justify-start gap-3 rounded-lg border border-border px-4 py-2 dark:bg-card vs:w-full"
                     key={app.id}
                     variants={fadeIn}
                   >
@@ -98,7 +98,7 @@ export default function Setup() {
                         className="h-10 w-10 rounded-sm object-contain"
                       />
                     </div>
-                    <div className="vs:block hidden flex-col gap-[2px] capitalize">
+                    <div className="hidden flex-col gap-[2px] capitalize vs:block">
                       <h3 className="text-sm font-normal text-primary">
                         {app.appName}
                       </h3>

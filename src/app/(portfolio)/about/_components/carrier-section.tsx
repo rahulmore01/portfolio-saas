@@ -3,9 +3,15 @@
 import React from "react";
 import { useGetAllCarriers } from "@/hooks/useGetAllCarriers";
 import { SectionHeading } from "@/components/common/section-head";
+import { ProfessionalCareerSectionSkeleton } from "./loading";
 
 export function ProfessionalCareerSection() {
-  const { data: careersData } = useGetAllCarriers();
+  const { data: careersData, isLoading: isLoadingCarriers } =
+    useGetAllCarriers();
+
+  if (isLoadingCarriers) {
+    return <ProfessionalCareerSectionSkeleton />;
+  }
 
   return (
     <section className="w-full">
@@ -18,19 +24,19 @@ export function ProfessionalCareerSection() {
               index % 2 === 0 ? "self-start" : "self-end"
             }`}
           >
-            <div className="vs:flex-row vs:items-center flex flex-col items-start justify-between">
+            <div className="flex flex-col items-start justify-between vs:flex-row vs:items-center">
               <span className="text-base font-bold capitalize text-primary">
                 {career.orgName}
               </span>
-              <p className="text-vsm font-mukta font-thin capitalize tracking-wide text-primary-foreground opacity-80">
+              <p className="font-mukta text-vsm font-thin capitalize tracking-wide text-primary-foreground opacity-80">
                 {career.workLocation}
               </p>
             </div>
-            <div className="vs:flex-row vs:items-center flex flex-col items-start justify-between">
+            <div className="flex flex-col items-start justify-between vs:flex-row vs:items-center">
               <div className="text-sm font-bold capitalize text-primary-foreground">
                 {career.positionInOrg}
               </div>
-              <p className="text-vsm font-mukta font-thin text-primary-foreground opacity-80">
+              <p className="font-mukta text-vsm font-thin text-primary-foreground opacity-80">
                 {career.duration}
               </p>
             </div>

@@ -162,7 +162,7 @@ export function PremiumProjectsGrid({
 
       <div className="grid w-full gap-10 gap-y-24 sm:grid-cols-2">
         {isLoading
-          ? Array.from({ length: 6 }).map((_, index) => (
+          ? Array.from({ length: 4 }).map((_, index) => (
               <ProjectCardSkeleton key={index} />
             ))
           : premiumProjectsData?.map((project, index) => (

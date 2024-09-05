@@ -12,18 +12,12 @@ export default function Shop() {
 
   return (
     <div className="min-h-[65vh] w-full">
-      <section className="flex flex-col">
-        {premiumProjectsData.length ? (
-          <PremiumProjectsGrid
-            premiumProjectsData={premiumProjectsData}
-            isLoading={isLoadingProjectsData}
-          />
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            No premium projects found.
-          </p>
-        )}
-      </section>
+      <div className="flex flex-col">
+        <PremiumProjectsGrid
+          premiumProjectsData={premiumProjectsData}
+          isLoading={isLoadingProjectsData}
+        />
+      </div>
       <SpacedSaperator />
     </div>
   );

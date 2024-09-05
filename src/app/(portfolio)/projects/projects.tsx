@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import { CompletedProjectsGrid } from "../_components/projects-grid";
-import { SpacedSaperator } from "../_components/ui/saperator";
 
 interface ProjectData {
   id: string;
@@ -31,7 +30,6 @@ export default function ProjectsPage({
   return (
     <div className="w-full">
       {/*  pb-10 & space-y-14 because absolute div is taking extra space */}
-
       <div className="flex flex-col">
         <CompletedProjectsGrid
           completedProjectsData={completedProjectsData}

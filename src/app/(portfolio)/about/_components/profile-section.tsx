@@ -10,9 +10,10 @@ import Link from "next/link";
 import ButtonWithLink from "@/components/common/btn-with-link";
 import { truncateStringAfterWords } from "@/utils/functions/common/truncate-string-after-words";
 import CustomCursor from "../../_components/ui/custom-cursor";
+import { ProfileSectionSkeleton } from "./loading";
 
 export function ProfileSection() {
-  const { data: adminData } = useGetAdminProfile();
+  const { data: adminData, isLoading: isLoadingProfile } = useGetAdminProfile();
   const [isCursorVisible, setCursorVisible] = useState(false);
 
   const truncatedBio = adminData?.adminBio
@@ -20,6 +21,10 @@ export function ProfileSection() {
     : "";
 
   const expInYears: number = 1;
+
+  if (isLoadingProfile) {
+    return <ProfileSectionSkeleton />;
+  }
 
   return (
     <div className="mx-auto flex w-full flex-col justify-items-center gap-4 overflow-hidden rounded-xl border border-border p-4 sm:flex-row md:gap-8 md:p-6">
@@ -42,7 +47,7 @@ export function ProfileSection() {
       </Link>
       <div className="flex w-full flex-col items-start justify-center space-y-3 rounded-md text-start sm:max-w-[400px] md:max-w-full">
         <div className="flex w-full flex-col items-start justify-center md:flex-row md:items-center md:justify-between">
-          <h2 className="text-md mb-2 font-semibold capitalize text-primary sm:text-lg md:mb-0">
+          <h2 className="mb-2 text-md font-semibold capitalize text-primary sm:text-lg md:mb-0">
             Hey! I am Rahul
           </h2>
           <div className="flex gap-2 text-sm font-thin text-primary-foreground">

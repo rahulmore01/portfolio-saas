@@ -12,9 +12,10 @@ import { BsUiRadios } from "react-icons/bs";
 import { BiServer } from "react-icons/bi";
 import { RiSettings3Line } from "react-icons/ri";
 import { MdOutlineSecurity } from "react-icons/md";
+import { TechStackPageSkeleton } from "./_components/loading";
 
 export default function TechStackPage() {
-  const { data: techStackData } = useGetAllTechStacks();
+  const { data: techStackData, isLoading } = useGetAllTechStacks();
 
   const tags: Record<Tag, TechStackItem[]> = {
     favourite: [],
@@ -62,6 +63,10 @@ export default function TechStackPage() {
     visible: { opacity: 1, y: 0 },
   };
 
+  if (isLoading) {
+    return <TechStackPageSkeleton />;
+  }
+
   return (
     <section className="flex w-full flex-col">
       <motion.div
@@ -85,14 +90,14 @@ export default function TechStackPage() {
             variants={fadeIn}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="text-md mb-4 flex justify-items-center font-semibold capitalize leading-5">
+            <h3 className="mb-4 flex justify-items-center text-md font-semibold capitalize leading-5">
               {categoryIcons[tag as Tag]}
               {tag === "other" ? "Other Tech & Tools" : tag}
             </h3>
             {tss.length ? (
               <>
                 <motion.div
-                  className="vs:grid-cols-2 grid w-full grid-cols-4 gap-4 gap-x-4 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4"
+                  className="grid w-full grid-cols-4 gap-4 gap-x-4 vs:grid-cols-2 sm:gap-x-12 md:grid-cols-3 lg:grid-cols-4"
                   initial="hidden"
                   animate="visible"
                   variants={fadeIn}

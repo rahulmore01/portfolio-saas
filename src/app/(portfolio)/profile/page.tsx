@@ -123,11 +123,10 @@ export default function Profile() {
         variants={fadeIn}
         transition={{ duration: 0.6, delay: 0.6 }}
       >
-        {blogsData?.length ? (
-          <BlogsGrid blogsData={firstTwoBlogsData} />
-        ) : (
-          <p className="text-sm text-muted-foreground">No blog found.</p>
-        )}
+        <BlogsGrid
+          blogsData={firstTwoBlogsData}
+          isLoading={isLoadingProjectsData}
+        />
       </motion.div>
 
       <SpacedSaperator />

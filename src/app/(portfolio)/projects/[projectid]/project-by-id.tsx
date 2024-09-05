@@ -118,13 +118,15 @@ export default function ProjectById({ projectId }: { projectId: string }) {
               {formattedDate}
             </h6>
           </div>
-          {project.githubLink === "https://na.com" || "" ? (
-            <Button className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground">
-              In Process
-            </Button>
-          ) : (
-            <div className="flex w-full items-center justify-between gap-4">
-              {!project.isPaid && (
+          <div className="flex w-full items-center justify-between gap-4">
+            {project.githubLink === "https://na.com" ||
+            project.githubLink === "" ? (
+              <Button className="flex w-full cursor-not-allowed flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground">
+                No access
+                <PiGithubLogo className="ml-1 h-5 w-5" strokeWidth={2} />
+              </Button>
+            ) : (
+              !project.isPaid && (
                 <ButtonWithLink
                   className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground"
                   href={project.githubLink}
@@ -134,8 +136,16 @@ export default function ProjectById({ projectId }: { projectId: string }) {
                     <PiGithubLogo className="ml-1 h-5 w-5" strokeWidth={2} />
                   }
                 />
-              )}
+              )
+            )}
 
+            {project.liveLink === "https://na.com" ||
+            project.liveLink === "" ? (
+              <Button className="flex w-full cursor-not-allowed flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground">
+                Not Live
+                <PiGlobe className="ml-1 h-5 w-5" strokeWidth={2} />
+              </Button>
+            ) : (
               <ButtonWithLink
                 className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground"
                 href={project.liveLink}
@@ -143,8 +153,8 @@ export default function ProjectById({ projectId }: { projectId: string }) {
                 newTab={true}
                 icon={<PiGlobe className="ml-1 h-5 w-5" strokeWidth={2} />}
               />
-            </div>
-          )}
+            )}
+          </div>
 
           {project.isPaid ? (
             <ButtonWithLink

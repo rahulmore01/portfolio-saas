@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import useDebounce from "@/hooks/useDebounce"; // Import the custom debounce hook
+import useDebounce from "@/hooks/useDebounce";
 import { useGetProjById } from "@/hooks/useGetProjById";
 import ProjectCardSkeleton from "../_components/loading";
 import ProjectCard from "../../_components/project-card";
@@ -17,7 +17,6 @@ import { Button } from "@/components/ui/button";
 export default function ProjectById({ projectId }: { projectId: string }) {
   const { toast } = useToast();
   const { data: project, isLoading } = useGetProjById(projectId);
-
   const [likes, setLikes] = useState<number>(0);
   const [isLiking, setIsLiking] = useState<boolean>(false);
 
@@ -119,26 +118,33 @@ export default function ProjectById({ projectId }: { projectId: string }) {
               {formattedDate}
             </h6>
           </div>
+          {project.githubLink === "https://na.com" || "" ? (
+            <Button className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground">
+              In Process
+            </Button>
+          ) : (
+            <div className="flex w-full items-center justify-between gap-4">
+              {!project.isPaid && (
+                <ButtonWithLink
+                  className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground"
+                  href={project.githubLink}
+                  btnText="Github"
+                  newTab={true}
+                  icon={
+                    <PiGithubLogo className="ml-1 h-5 w-5" strokeWidth={2} />
+                  }
+                />
+              )}
 
-          <div className="flex w-full items-center justify-between gap-4">
-            {!project.isPaid && (
               <ButtonWithLink
                 className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground"
-                href={project.githubLink}
-                btnText="Github"
+                href={project.liveLink}
+                btnText="See Live"
                 newTab={true}
-                icon={<PiGithubLogo className="ml-1 h-5 w-5" strokeWidth={2} />}
+                icon={<PiGlobe className="ml-1 h-5 w-5" strokeWidth={2} />}
               />
-            )}
-
-            <ButtonWithLink
-              className="flex w-full flex-row-reverse items-center justify-center gap-1 rounded-[8px] border-[0.2px] border-border px-2 py-[10px] text-sm font-[500] text-primary hover:bg-muted-foreground"
-              href={project.liveLink}
-              btnText="See Live"
-              newTab={true}
-              icon={<PiGlobe className="ml-1 h-5 w-5" strokeWidth={2} />}
-            />
-          </div>
+            </div>
+          )}
 
           {project.isPaid ? (
             <ButtonWithLink
@@ -169,7 +175,7 @@ export default function ProjectById({ projectId }: { projectId: string }) {
                   {")"}
                 </span>
               </Button>
-              <span className="text-vsm mx-auto font-thin text-secondary">
+              <span className="mx-auto text-vsm font-thin text-secondary">
                 You can add upto 5 likes per min.
               </span>
             </>

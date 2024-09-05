@@ -5,9 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ProjectType } from "@/utils/types/globals";
 import CustomCursor from "./ui/custom-cursor";
-import { PiCurrencyDollarBold } from "react-icons/pi";
-import { VscGithub } from "react-icons/vsc";
-import { AiFillLike } from "react-icons/ai";
 import VideoPlayer from "@/components/common/video-player";
 
 export default function ProjectCard({
@@ -63,7 +60,6 @@ export default function ProjectCard({
         </div>
       </Link>
       <CustomCursor isVisible={isHovered} projectName={projectName} />
-      {/* Additional content like tags can be added here if needed */}
     </div>
   );
 }
